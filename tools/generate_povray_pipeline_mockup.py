@@ -25,8 +25,22 @@ from PIL import Image
 
 
 WEB_ROOT = Path(__file__).resolve().parent.parent
-GAME_ROOT = WEB_ROOT.parent / "Artsy_2000"
-SCREENSHOT_SOURCE_ROOT = Path(r"G:\My Drive\Artsy_2000\Screenshots")
+GITHUB_ROOT = (
+    Path(os.path.expandvars(os.path.expanduser(os.environ["ARTSY_GITHUB_ROOT"]))).resolve()
+    if os.environ.get("ARTSY_GITHUB_ROOT", "").strip()
+    else WEB_ROOT.parent
+)
+GAME_ROOT = (
+    Path(os.path.expandvars(os.path.expanduser(os.environ["ARTSY_2000_ROOT"]))).resolve()
+    if os.environ.get("ARTSY_2000_ROOT", "").strip()
+    else GITHUB_ROOT / "Artsy_2000"
+)
+GDRIVE_ROOT = (
+    Path(os.path.expandvars(os.path.expanduser(os.environ["ARTSY_GDRIVE_ROOT"]))).resolve()
+    if os.environ.get("ARTSY_GDRIVE_ROOT", "").strip()
+    else Path(r"G:\My Drive\Artsy_2000")
+)
+SCREENSHOT_SOURCE_ROOT = GDRIVE_ROOT / "Screenshots"
 OUTPUT_DIR = WEB_ROOT / "tools" / "generated"
 OUTPUT_PNG = OUTPUT_DIR / "artsy_2000_povray_pipeline_win95_1920x1080.png"
 

@@ -90,8 +90,9 @@ def pack_video_to_shards(src_path: str, prefix: str, vault_dir: str, vault_key_w
 
 
 def main():
-    src_path = os.environ.get("B50_VAULT_SRC_MP4", r"C:\Users\Daniel Sawitzki\Desktop\BF_History.mp4")
-    tx_src_path = os.environ.get("B50_TX_SRC_MP4", r"C:\Users\Daniel Sawitzki\Desktop\Transaction.mp4")
+    default_desktop = os.path.join(os.path.expanduser("~"), "Desktop")
+    src_path = os.environ.get("B50_VAULT_SRC_MP4", os.path.join(default_desktop, "BF_History.mp4"))
+    tx_src_path = os.environ.get("B50_TX_SRC_MP4", os.path.join(default_desktop, "Transaction.mp4"))
     repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     vault_key_words = load_vault_key_words(repo_root)
     vault_dir = os.path.join(repo_root, "assets", "vault")

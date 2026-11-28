@@ -484,8 +484,8 @@ def generate_bf_cube_gif(out_gif_path=None):
 
 if __name__ == "__main__":
     frames = generate_bf_cube_gif()
-    scratch_dir = r"C:\Users\Daniel Sawitzki\.gemini\antigravity\brain\809c1c6c-946b-4cd5-a552-fb101168d1af\scratch"
-    if os.path.exists(scratch_dir):
+    scratch_dir = os.environ.get("ARTSY_SCRATCH_DIR", "").strip()
+    if scratch_dir and os.path.exists(scratch_dir):
         sheet = Image.new("RGB", (320 * 4, 240 * 3))
         for idx in range(12):
             sheet.paste(frames[idx * 2], ((idx % 4) * 320, (idx // 4) * 240))

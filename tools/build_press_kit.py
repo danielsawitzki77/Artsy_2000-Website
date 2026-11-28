@@ -8,6 +8,7 @@ Run from anywhere:
 """
 
 import json
+import os
 import shutil
 import zipfile
 from pathlib import Path
@@ -15,9 +16,23 @@ from PIL import Image
 
 
 WEB_ROOT = Path(__file__).resolve().parent.parent
-GAME_ROOT = WEB_ROOT.parent / "Artsy_2000"
-SCREENSHOT_SOURCE_ROOT = Path(r"G:\My Drive\Artsy_2000\Screenshots")
-BIGBOX_SOURCE_ROOT = Path(r"G:\My Drive\Artsy_2000\BigBox")
+GITHUB_ROOT = (
+    Path(os.path.expandvars(os.path.expanduser(os.environ["ARTSY_GITHUB_ROOT"]))).resolve()
+    if os.environ.get("ARTSY_GITHUB_ROOT", "").strip()
+    else WEB_ROOT.parent
+)
+GAME_ROOT = (
+    Path(os.path.expandvars(os.path.expanduser(os.environ["ARTSY_2000_ROOT"]))).resolve()
+    if os.environ.get("ARTSY_2000_ROOT", "").strip()
+    else GITHUB_ROOT / "Artsy_2000"
+)
+GDRIVE_ROOT = (
+    Path(os.path.expandvars(os.path.expanduser(os.environ["ARTSY_GDRIVE_ROOT"]))).resolve()
+    if os.environ.get("ARTSY_GDRIVE_ROOT", "").strip()
+    else Path(r"G:\My Drive\Artsy_2000")
+)
+SCREENSHOT_SOURCE_ROOT = GDRIVE_ROOT / "Screenshots"
+BIGBOX_SOURCE_ROOT = GDRIVE_ROOT / "BigBox"
 PRESS_ROOT = WEB_ROOT / "press"
 MEDIA_SCREENSHOTS_DIR = PRESS_ROOT / "media" / "screenshots"
 MEDIA_BRANDING_DIR = PRESS_ROOT / "media" / "branding"
