@@ -44,9 +44,13 @@ SCREENSHOT_SOURCE_ROOT = GDRIVE_ROOT / "Screenshots"
 OUTPUT_DIR = WEB_ROOT / "tools" / "generated"
 OUTPUT_PNG = OUTPUT_DIR / "artsy_2000_povray_pipeline_win95_1920x1080.png"
 
+_EDGE_PF86 = os.environ.get("ProgramFiles(x86)", "")
+_EDGE_PF = os.environ.get("ProgramFiles", "")
 EDGE_CANDIDATES = [
-    Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
-    Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
+    p for p in (
+        Path(_EDGE_PF86) / "Microsoft" / "Edge" / "Application" / "msedge.exe" if _EDGE_PF86 else None,
+        Path(_EDGE_PF) / "Microsoft" / "Edge" / "Application" / "msedge.exe" if _EDGE_PF else None,
+    ) if p is not None
 ]
 
 

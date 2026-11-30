@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 def load_font(names, size):
     if isinstance(names, str):
         names = [names]
-    fonts_dir = r"C:\Windows\Fonts"
+    fonts_dir = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
     for name in names:
         p = os.path.join(fonts_dir, name)
         if os.path.exists(p):
