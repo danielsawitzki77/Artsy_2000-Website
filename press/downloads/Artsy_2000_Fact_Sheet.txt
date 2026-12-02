@@ -7,7 +7,7 @@ DEVELOPER:         Daniel M Sawitzki
 PUBLISHER / LABEL: Buck-Fifty Innovation Labs
 LOCATION:          Santa Rosa, CA, USA
 RELEASE DATE:      February 2027
-PRICE:             $1.50 USD
+PRICE:             Free (100% Free — No Microtransactions, Ads, or In-Game Monetization)
 PLATFORM:          Windows 10 / 11 (64-bit) — Steam
 STEAM STORE:       https://store.steampowered.com/app/5641470/
 GENRE:             Multi-Genre Retro Arcade / 1990s Sci-Fi Satire /
@@ -27,11 +27,11 @@ OFFICIAL TRAILER:  https://youtu.be/hl4ftXtNqVU
 --------------------------------------------------------------------------------
 ONE-LINE PITCH
 --------------------------------------------------------------------------------
-A $1.50 multi-genre 1990s retro-futuristic arcade escape — and a deep rabbit
-hole of cross-media Buck-Fifty Labs secrets — built entirely in pure C++17 CPU
-software rendering (zero GPU), spanning 11 playable genres, 74 FMV broadcasts,
-and one-click POV-Ray 3.7 export of both user-built and live 3D scenes into
-multi-themed MP4 and animated GIF turntables.
+A truly free (zero monetization) multi-genre 1990s retro-futuristic arcade escape
+— and a deep rabbit hole of cross-media Buck-Fifty Labs secrets — built entirely
+in pure C++17 CPU software rendering (zero GPU), spanning 11 playable genres, 74
+FMV broadcasts, and one-click POV-Ray 3.7 export of both user-built and live 3D
+scenes into multi-themed MP4 and animated GIF turntables.
 
 --------------------------------------------------------------------------------
 SHORT DESCRIPTION
@@ -104,8 +104,9 @@ KEY FEATURES
   Speed Run, and 4 full-campaign visual distortion difficulties (Dog Video Wave,
   Green CRT, Rotating Cube, Hexagonal Tiles).
 
-* Priced Literally at a Buck-Fifty ($1.50):
-  Matching the in-game per diem promised to test volunteers.
+* Truly Free — Zero In-Game Monetization:
+  100% free on Steam with no ads, no microtransactions, and no paid DLC
+  (all 11 genres, 74 FMVs, and 153 achievements included).
 
 * Original Soundtrack by Holon:
   6 original synthwave compositions ("Everything Has Its Cost", "From These
@@ -115,7 +116,7 @@ KEY FEATURES
 --------------------------------------------------------------------------------
 LIMITED PHYSICAL COLLECTOR'S BIG-BOX EDITION (10 NUMBERED COPIES WORLDWIDE)
 --------------------------------------------------------------------------------
-Alongside the $1.50 Steam release, Daniel M Sawitzki hand-assembled an
+Alongside the free Steam release, Daniel M Sawitzki hand-assembled an
 ultra-limited run of TEN (10) numbered 1996-style rigid PC Big-Box Collector's
 Editions ("Phase-I 'Prime Subject' First-Harvest Collector's Edition", #01/10
 through #10/10). Selected press outlets, reviewers, and retro-PC / unboxing

@@ -332,7 +332,7 @@ DEVELOPER:         Daniel M Sawitzki
 PUBLISHER / LABEL: Buck-Fifty Innovation Labs
 LOCATION:          Santa Rosa, CA, USA
 RELEASE DATE:      February 2027
-PRICE:             $1.50 USD
+PRICE:             Free (100% Free — No Microtransactions, Ads, or In-Game Monetization)
 PLATFORM:          Windows 10 / 11 (64-bit) — Steam
 STEAM STORE:       https://store.steampowered.com/app/5641470/
 GENRE:             Multi-Genre Retro Arcade / 1990s Sci-Fi Satire /
@@ -352,11 +352,11 @@ OFFICIAL TRAILER:  https://youtu.be/hl4ftXtNqVU
 --------------------------------------------------------------------------------
 ONE-LINE PITCH
 --------------------------------------------------------------------------------
-A $1.50 multi-genre 1990s retro-futuristic arcade escape — and a deep rabbit
-hole of cross-media Buck-Fifty Labs secrets — built entirely in pure C++17 CPU
-software rendering (zero GPU), spanning 11 playable genres, 74 FMV broadcasts,
-and one-click POV-Ray 3.7 export of both user-built and live 3D scenes into
-multi-themed MP4 and animated GIF turntables.
+A truly free (zero monetization) multi-genre 1990s retro-futuristic arcade escape
+— and a deep rabbit hole of cross-media Buck-Fifty Labs secrets — built entirely
+in pure C++17 CPU software rendering (zero GPU), spanning 11 playable genres, 74
+FMV broadcasts, and one-click POV-Ray 3.7 export of both user-built and live 3D
+scenes into multi-themed MP4 and animated GIF turntables.
 
 --------------------------------------------------------------------------------
 SHORT DESCRIPTION
@@ -429,8 +429,9 @@ KEY FEATURES
   Speed Run, and 4 full-campaign visual distortion difficulties (Dog Video Wave,
   Green CRT, Rotating Cube, Hexagonal Tiles).
 
-* Priced Literally at a Buck-Fifty ($1.50):
-  Matching the in-game per diem promised to test volunteers.
+* Truly Free — Zero In-Game Monetization:
+  100% free on Steam with no ads, no microtransactions, and no paid DLC
+  (all 11 genres, 74 FMVs, and 153 achievements included).
 
 * Original Soundtrack by Holon:
   6 original synthwave compositions ("Everything Has Its Cost", "From These
@@ -440,7 +441,7 @@ KEY FEATURES
 --------------------------------------------------------------------------------
 LIMITED PHYSICAL COLLECTOR'S BIG-BOX EDITION (10 NUMBERED COPIES WORLDWIDE)
 --------------------------------------------------------------------------------
-Alongside the $1.50 Steam release, Daniel M Sawitzki hand-assembled an
+Alongside the free Steam release, Daniel M Sawitzki hand-assembled an
 ultra-limited run of TEN (10) numbered 1996-style rigid PC Big-Box Collector's
 Editions ("Phase-I 'Prime Subject' First-Harvest Collector's Edition", #01/10
 through #10/10). Selected press outlets, reviewers, and retro-PC / unboxing
@@ -514,7 +515,7 @@ FACT_SHEET_MD = """# Artsy_2000 — Official Press Fact Sheet
 | **Publisher / Label** | Buck-Fifty Innovation Labs |
 | **Location** | Santa Rosa, CA, USA |
 | **Release Date** | February 2027 |
-| **Price** | $1.50 USD |
+| **Price** | Free (100% Free — Zero Microtransactions, Ads, or In-Game Monetization) |
 | **Platform** | Windows 10 / 11 (64-bit) via Steam |
 | **Steam Store** | https://store.steampowered.com/app/5641470/ |
 | **Genre** | Multi-Genre Retro Arcade / 1990s Sci-Fi Satire / Software-Raytraced Anthology & Mystery |
@@ -528,7 +529,7 @@ FACT_SHEET_MD = """# Artsy_2000 — Official Press Fact Sheet
 | **Press Contact / Keys** | info@buckfiftylabs.com |
 
 ## One-Line Pitch
-A $1.50 multi-genre 1990s retro-futuristic arcade escape — and a deep well of cross-media Buck-Fifty Labs secrets — built entirely in pure C++17 CPU software rendering (zero GPU), spanning 11 playable genres, 74 FMV broadcasts, and one-click POV-Ray 3.7 export of both user-created and live 3D gameplay scenes into multi-themed MP4/GIF turntables.
+A truly free (zero monetization) multi-genre 1990s retro-futuristic arcade escape — and a deep well of cross-media Buck-Fifty Labs secrets — built entirely in pure C++17 CPU software rendering (zero GPU), spanning 11 playable genres, 74 FMV broadcasts, and one-click POV-Ray 3.7 export of both user-created and live 3D gameplay scenes into multi-themed MP4/GIF turntables.
 
 ## Short Description
 *Artsy_2000* casts you as Subject 13 inside Buck-Fifty Innovation Labs' Sub-Level 4 — a satirical 1996 Salt Lake City cognitive research bunker promising a $1.50 per diem and one personal pan pizza voucher. Built from scratch in pure C++17 and Win32/GDI with zero GPU dependencies, the game shifts seamlessly across 11 narratively connected retro genres, 5 timed CRT interrogations, and 74 archival FMV clips. Beneath its atmospheric arcade anthology lies an unexpectedly deep well of secrets reaching into the hidden corners of the Buck-Fifty Labs universe — from unlockable archival TV spots to clues embedded across the companion 1996 website, Volunteer Manual, and graphic novels, including mysteries that only unlock when game and website are investigated together. Players can also export both their own 3D sculptures and live 3D gameplay scenes into genuine POV-Ray 3.7 scripts and double-click a bundled script to render 360° MP4 videos or animated GIFs across 10 color and lighting schemes.
@@ -541,10 +542,10 @@ A $1.50 multi-genre 1990s retro-futuristic arcade escape — and a deep well of 
 - **74 Archival FMV Clips (50 TV Breaks):** Hosted by Clinical Director Dr. Brad Vance with satirical 1996 commercials, unlockable TV spots, and hidden VHS anomalies.
 - **153 Steam Achievements & 7 Campaign Modes:** Normal (*Joe Six-Pack*), *Perma-Death*, *Speed Run*, and 4 visual distortion campaigns (*Dog Video Wave*, *Green CRT*, *Rotating Cube*, *Hexagonal Tiles*).
 - **Original Soundtrack by Holon:** *Everything Has Its Cost*, *From These Ruins*, *Point Of Origin*, *Coherence Drift*, *Initial State*, and *Afterlight*.
-- **Literally $1.50:** Priced to match Buck-Fifty's legendary per diem.
+- **Truly Free (Zero Monetization):** 100% free on Steam with no ads, no microtransactions, and no in-game purchases.
 
 ## Limited Physical Collector's Big-Box Edition (10 Numbered Copies Worldwide)
-Alongside the $1.50 Steam release, an ultra-limited run of **10 numbered 1996-style rigid PC Big-Box Collector's Editions** (*Phase-I "Prime Subject" First-Harvest Collector's Edition*, `#01/10`–`#10/10`) has been hand-assembled. Selected press outlets, reviewers, and unboxing/retro-PC creators are welcome to inquire about receiving one of the remaining physical boxes for coverage (`info@buckfiftylabs.com`). Physical shipments are primarily limited to the Continental US (select international outlets considered case-by-case); digital Steam review keys remain immediately available worldwide to all press.
+Alongside the free Steam release, an ultra-limited run of **10 numbered 1996-style rigid PC Big-Box Collector's Editions** (*Phase-I "Prime Subject" First-Harvest Collector's Edition*, `#01/10`–`#10/10`) has been hand-assembled. Selected press outlets, reviewers, and unboxing/retro-PC creators are welcome to inquire about receiving one of the remaining physical boxes for coverage (`info@buckfiftylabs.com`). Physical shipments are primarily limited to the Continental US (select international outlets considered case-by-case); digital Steam review keys remain immediately available worldwide to all press.
 
 Each **12.4" × 8.8" × 3"** rigid collector's box contains:
 - **1.44 MB 3.5" Floppy Disk** (working retro 1996 Setup Wizard v1.0) + printed **Steam Key Authorization Slip**
