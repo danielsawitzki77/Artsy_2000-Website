@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>*** BUCK FIFTY INNOVATION LABS - OFFICIAL CORPORATE HOMEPAGE (C) 1996 ***</title>
+  <meta name="description" content="Official 1996 Corporate Homepage of Buck-Fifty Innovation Labs. Play Artsy_2000 — a 100% free retro 1996 arcade escape (0% GPU required, 11 genres, 74 FMV clips) + $1.50 per diem &amp; personal pan pizza voucher!">
+  <link rel="canonical" href="https://buckfiftylabs.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Buck-Fifty Innovation Labs">
+  <meta property="og:url" content="https://buckfiftylabs.com/">
+  <meta property="og:title" content="Buck-Fifty Innovation Labs — Artsy_2000 (100% Free 1996 Retro Arcade Escape)">
+  <meta property="og:description" content="Strap into the Immersion Helmet! Grab Artsy_2000 100% free (0% GPU required, 11 retro genres, 74 FMV clips) or play on Steam. Volunteers receive $1.50 per diem + 1x personal pan pizza voucher!">
+  <meta property="og:image" content="https://buckfiftylabs.com/assets/social_share_card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Artsy_2000 1996 Big-Box Collector's Desk Scene — Buck-Fifty Innovation Labs — Was $1.50, Now $0.00 Free">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Buck-Fifty Innovation Labs — Artsy_2000 (100% Free)">
+  <meta name="twitter:description" content="100% Free 1996 Retro Arcade Escape (0% GPU required, 11 genres, 74 FMV clips). Grab the free installer or play on Steam!">
+  <meta name="twitter:image" content="https://buckfiftylabs.com/assets/social_share_card.jpg">
+  <link rel="preload" as="image" href="assets/free_ad_downloading.gif">
   <link rel="stylesheet" href="style.css">
   <script src="audio.js"></script>
 </head>
@@ -43,14 +60,79 @@
     <!-- Thin Full-Width Free Ad-Supported Edition Promo Banner -->
     <tr>
       <td colspan="2" class="free-ad-banner-cell">
-        <a href="assets/Artsy_2000_Setup_v1.0.zip" download="Artsy_2000_Setup_v1.0.zip" class="free-ad-banner-link" onclick="playModemSound();" title="Download the Ad-Supported Free Edition Setup Archive v1.0 for Windows (.ZIP)">
-          <img src="assets/free_ad_banner.png" alt="Buck-Fifty Innovation Labs — Artsy_2000 — 100% Free Ad-Supported Edition" class="free-ad-banner-img">
-          <span class="free-ad-bottom-row">
-            <span class="free-ad-badge">&#128190; FREE! <span class="blink-fast blink-on-light">[AD-SUPPORTED]</span></span>
-            <span class="free-ad-sub">Authentic 1996 Windows Setup Diskette (.ZIP, 1.3 MB) &bull; 0% GPU &bull; Subsidized by Slab-O-Bull &amp; Fissi-Efficient!</span>
-            <span class="free-ad-cta">&#9658; DOWNLOAD FREE (.ZIP)</span>
-          </span>
-        </a>
+        <div class="free-ad-banner-stage" id="freeAdBannerStage">
+          <a href="assets/Artsy_2000_Setup_v1.0.zip" download="Artsy_2000_Setup_v1.0.zip" id="freeAdBannerLink" class="free-ad-banner-link" onclick="triggerFreeAdDownloadBanner();" title="Download the Ad-Supported Free Edition Setup Archive v1.0 for Windows (.ZIP)">
+            <img src="assets/free_ad_banner.png" alt="Buck-Fifty Innovation Labs — Artsy_2000 — 100% Free Ad-Supported Edition" class="free-ad-banner-img">
+            <span class="free-ad-bottom-row">
+              <span class="free-ad-badge">&#128190; FREE! <span class="blink-fast blink-on-light">[AD-SUPPORTED]</span></span>
+              <span class="free-ad-sub">Authentic 1996 Windows Setup Diskette (.ZIP, 1.3 MB) &bull; 0% GPU &bull; Subsidized by Slab-O-Bull &amp; Fissi-Efficient!</span>
+              <span class="free-ad-cta">&#9658; DOWNLOAD FREE (.ZIP)</span>
+            </span>
+          </a>
+          <div id="freeAdDownloadingBanner" class="free-ad-downloading-overlay" aria-live="polite" aria-hidden="true">
+            <img id="freeAdDownloadingImg" src="assets/free_ad_downloading.gif" alt="Now Downloading! Free Ad-Supported Artsy_2000 Installer — Dr. Brad Vance says: Good Choice! Enjoy the Ads!" class="free-ad-downloading-img">
+          </div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- Thin Full-Width Social Sharing + YouTube Channel Bar -->
+    <tr>
+      <td colspan="2" class="social-share-bar-cell">
+        <div class="social-share-bar" role="toolbar" aria-label="Share Buck-Fifty Innovation Labs and visit YouTube">
+          <!-- 1. Share via Email -->
+          <a id="socialShareEmail" href="mailto:?subject=MANDATORY%20VOLUNTEER%20REFERRAL%3A%20Buck-Fifty%20Innovation%20Labs%20%26%20Artsy_2000%20(100%25%20Free!)&amp;body=Greetings%2C%20fellow%20biological%20meat%20sack!%0D%0A%0D%0AYou%20have%20been%20pre-selected%20for%20voluntary%20cognitive%20stimulation%20at%20Buck-Fifty%20Innovation%20Labs%20(Est.%201993%2C%20Salt%20Lake%20City).%0D%0A%0D%0ACheck%20out%20their%201996%20corporate%20website%20and%20grab%20Artsy_2000%20-%20a%20100%25%20free%20retro%201996%20arcade%20escape%20(0%25%20GPU%20required%2C%2011%20genres%2C%2074%20FMV%20clips%2C%20plus%20a%20%241.50%20per%20diem%20%26%20personal%20pan%20pizza%20voucher*)%3A%0D%0A%0D%0Ahttps%3A%2F%2Fbuckfiftylabs.com%2F%0D%0A%0D%0A*Buck-Fifty%20Innovation%20Labs%20accepts%20zero%20liability%20for%20spontaneous%20enucleation%20or%20involuntary%20pizza%20obsession.%20Remain%20calm%20while%20fixated!" class="social-bar-btn social-btn-email" onclick="return openSocialShareModal(event, 'email');" title="Share Buck-Fifty Innovation Labs via Email" aria-label="Share Buck-Fifty Innovation Labs via Email">
+            <svg class="social-share-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 5v4.2C7.6 10 4.2 13.7 3 19c2.5-3.4 6-5 11-5v4.2L21 11.6 14 5z" fill="#fff6cc"/>
+            </svg>
+            <svg class="social-platform-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.3.5L12 11.4 19.7 6H4.3zm15.7 2.2l-7.4 5.2a1 1 0 0 1-1.2 0L4 8.2V18h16V8.2z" fill="#ffffff"/>
+            </svg>
+          </a>
+
+          <!-- 2. Share on Facebook -->
+          <a id="socialShareFacebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbuckfiftylabs.com%2F&amp;quote=Voluntary%20cognitive%20stimulation%20awaits!%20Check%20out%20Buck-Fifty%20Innovation%20Labs%20%26%20grab%20Artsy_2000%20100%25%20free%20(0%25%20GPU%20required%2C%20%241.50%20per%20diem%20%2B%20personal%20pan%20pizza%20voucher*)!" target="_blank" rel="noopener noreferrer" class="social-bar-btn social-btn-facebook" onclick="playClickSound();" title="Share Buck-Fifty Innovation Labs on Facebook" aria-label="Share Buck-Fifty Innovation Labs on Facebook">
+            <svg class="social-share-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 5v4.2C7.6 10 4.2 13.7 3 19c2.5-3.4 6-5 11-5v4.2L21 11.6 14 5z" fill="#fff6cc"/>
+            </svg>
+            <svg class="social-platform-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8.3v3.2h2.8V21h3.4z" fill="#ffffff"/>
+            </svg>
+          </a>
+
+          <!-- 3. YouTube Channel (Middle — Direct Channel Link, No Share Arrow) -->
+          <a id="socialLinkYouTube" href="https://www.youtube.com/@BuckFiftyLabs" target="_blank" rel="noopener noreferrer" class="social-bar-btn social-btn-youtube" onclick="playClickSound();" title="Visit the Official Buck-Fifty Innovation Labs YouTube Channel" aria-label="Visit the Official Buck-Fifty Innovation Labs YouTube Channel">
+            <svg class="social-platform-icon-yt" viewBox="0 0 28 20" aria-hidden="true">
+              <path d="M27.4 3.1a3.5 3.5 0 0 0-2.5-2.5C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z" fill="#ffffff"/>
+              <path d="M11.2 14.3V5.7L18.5 10l-7.3 4.3z" fill="#8b1d25"/>
+            </svg>
+          </a>
+
+          <!-- 4. Share on Instagram -->
+          <a id="socialShareInstagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-bar-btn social-btn-instagram" onclick="return openSocialShareModal(event, 'instagram');" title="Share Buck-Fifty Innovation Labs on Instagram" aria-label="Share Buck-Fifty Innovation Labs on Instagram">
+            <svg class="social-share-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 5v4.2C7.6 10 4.2 13.7 3 19c2.5-3.4 6-5 11-5v4.2L21 11.6 14 5z" fill="#fff6cc"/>
+            </svg>
+            <svg class="social-platform-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+              <circle cx="12" cy="12" r="4.2" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+              <circle cx="17.4" cy="6.6" r="1.35" fill="#ffffff"/>
+            </svg>
+          </a>
+
+          <!-- 5. Share on TikTok -->
+          <a id="socialShareTikTok" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="social-bar-btn social-btn-tiktok" onclick="return openSocialShareModal(event, 'tiktok');" title="Share Buck-Fifty Innovation Labs on TikTok" aria-label="Share Buck-Fifty Innovation Labs on TikTok">
+            <svg class="social-share-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 5v4.2C7.6 10 4.2 13.7 3 19c2.5-3.4 6-5 11-5v4.2L21 11.6 14 5z" fill="#fff6cc"/>
+            </svg>
+            <svg class="social-platform-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16.2 3c.4 2.2 1.8 3.7 4 4v2.9c-1.5 0-2.9-.5-4-1.3v5.7a5.4 5.4 0 1 1-4.7-5.3v3a2.4 2.4 0 1 0 1.7 2.3V3h3z" fill="#25f4ee" transform="translate(-0.8,-0.6)"/>
+              <path d="M16.2 3c.4 2.2 1.8 3.7 4 4v2.9c-1.5 0-2.9-.5-4-1.3v5.7a5.4 5.4 0 1 1-4.7-5.3v3a2.4 2.4 0 1 0 1.7 2.3V3h3z" fill="#fe2c55" transform="translate(0.8,0.6)"/>
+              <path d="M16.2 3c.4 2.2 1.8 3.7 4 4v2.9c-1.5 0-2.9-.5-4-1.3v5.7a5.4 5.4 0 1 1-4.7-5.3v3a2.4 2.4 0 1 0 1.7 2.3V3h3z" fill="#ffffff"/>
+            </svg>
+          </a>
+        </div>
+        <div id="socialShareToast" class="social-share-toast" role="status" aria-live="polite"></div>
       </td>
     </tr>
 
@@ -4039,6 +4121,251 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
       appendSim("\n[WARNING] RENDER MANUALLY ABORTED BY USER!\nSurgical automaton has noted your impatience and dispatched an electrode technician.");
     }
 
+    // Top Free Ad-Supported Download Banner — swap to 3-frame Dr. Vance downloading graphic for 5 seconds
+    let freeAdDownloadTimer = null;
+    function triggerFreeAdDownloadBanner() {
+      if (typeof playModemSound === 'function') {
+        playModemSound();
+      }
+      const stage = document.getElementById('freeAdBannerStage');
+      const overlay = document.getElementById('freeAdDownloadingBanner');
+      const img = document.getElementById('freeAdDownloadingImg');
+      if (!stage || !overlay) return;
+
+      // Restart the 3-frame GIF from Frame 0 cleanly on each click
+      if (img) {
+        const baseSrc = 'assets/free_ad_downloading.gif';
+        img.src = '';
+        img.src = baseSrc;
+      }
+
+      stage.classList.add('is-downloading');
+      overlay.setAttribute('aria-hidden', 'false');
+
+      if (freeAdDownloadTimer) {
+        clearTimeout(freeAdDownloadTimer);
+      }
+      freeAdDownloadTimer = setTimeout(() => {
+        stage.classList.remove('is-downloading');
+        overlay.setAttribute('aria-hidden', 'true');
+        freeAdDownloadTimer = null;
+      }, 5000);
+    }
+
+    // Social Share Helpers (Win95 Dispatch Dialog for Email, Instagram & TikTok)
+    let socialShareToastTimer = null;
+    let activeSocialShareMode = null;
+
+    function showSocialShareToast(msg) {
+      const toast = document.getElementById('socialShareToast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('is-visible');
+      if (socialShareToastTimer) clearTimeout(socialShareToastTimer);
+      socialShareToastTimer = setTimeout(() => {
+        toast.classList.remove('is-visible');
+        socialShareToastTimer = null;
+      }, 4500);
+    }
+
+    // Synchronous copy first (works reliably on file:// and before focus changes), with async clipboard fallback
+    function copyTextReliable(text) {
+      let copied = false;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        copied = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {
+        copied = false;
+      }
+      if (!copied && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).catch(() => {});
+        return true;
+      }
+      return copied;
+    }
+
+    const B50_SHARE_URL = 'https://buckfiftylabs.com/';
+    const B50_EMAIL_SUBJECT = 'MANDATORY VOLUNTEER REFERRAL: Buck-Fifty Innovation Labs & Artsy_2000 (100% Free!)';
+    const B50_EMAIL_BODY =
+      'Greetings, fellow biological meat sack!\n\n' +
+      'You have been pre-selected for voluntary cognitive stimulation at Buck-Fifty Innovation Labs (Est. 1993, Salt Lake City).\n\n' +
+      'Check out their 1996 corporate website and grab Artsy_2000 - a 100% free retro 1996 arcade escape (0% GPU required, 11 genres, 74 FMV clips, plus a $1.50 per diem & personal pan pizza voucher*):\n\n' +
+      B50_SHARE_URL + '\n\n' +
+      '*Buck-Fifty Innovation Labs accepts zero liability for spontaneous enucleation or involuntary pizza obsession. Remain calm while fixated!';
+
+    const B50_SOCIAL_TEMPLATES = {
+      instagram: {
+        titlebar: 'C:\\B50\\SHARE\\INSTAGRAM_DISPATCH.EXE — SHARE TO INSTAGRAM',
+        intro: '<b>Instagram does not allow websites to pre-fill posts directly</b> — so we auto-copied the Buck-Fifty caption &amp; link to your clipboard! Save the share card below and paste into an Instagram Post, Story, or DM:',
+        caption: 'Voluntary cognitive stimulation awaits! Check out Buck-Fifty Innovation Labs (Est. 1993) & grab Artsy_2000 100% FREE (0% GPU required + $1.50 per diem & personal pan pizza voucher*): https://buckfiftylabs.com/ #Artsy2000 #BuckFiftyLabs #RetroGaming #1996'
+      },
+      tiktok: {
+        titlebar: 'C:\\B50\\SHARE\\TIKTOK_DISPATCH.EXE — SHARE TO TIKTOK',
+        intro: '<b>TikTok does not allow websites to pre-fill posts via URL</b> — so we auto-copied the Buck-Fifty caption &amp; link to your clipboard! Save the share card below, open TikTok Upload, and paste:',
+        caption: 'Dr. Brad Vance approves! Play Artsy_2000 100% FREE - pure CPU 1996 retro arcade escape (11 genres + 74 FMV clips) at https://buckfiftylabs.com/ #Artsy2000 #BuckFiftyLabs #IndieGame #RetroGaming #1996'
+      }
+    };
+
+    function getShareModalText() {
+      const subjEl = document.getElementById('b50ShareSubjectInput');
+      const bodyEl = document.getElementById('b50ShareBodyTextarea');
+      const subject = subjEl ? subjEl.value : B50_EMAIL_SUBJECT;
+      const body = bodyEl ? bodyEl.value : B50_EMAIL_BODY;
+      return { subject, body };
+    }
+
+    function updateEmailComposerLinks() {
+      const { subject, body } = getShareModalText();
+      const bodyCrlf = body.replace(/\r?\n/g, '\r\n');
+      const gmailBtn = document.getElementById('b50EmailGmailBtn');
+      const outlookBtn = document.getElementById('b50EmailOutlookBtn');
+      const mailtoBtn = document.getElementById('b50EmailMailtoBtn');
+      if (gmailBtn) {
+        gmailBtn.href = 'https://mail.google.com/mail/?view=cm&fs=1&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+      if (outlookBtn) {
+        outlookBtn.href = 'https://outlook.live.com/mail/0/deeplink/compose?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+      if (mailtoBtn) {
+        mailtoBtn.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyCrlf);
+      }
+    }
+
+    function setShareCopyStatus(msg) {
+      const el = document.getElementById('b50ShareCopyStatus');
+      if (!el) return;
+      if (!msg) {
+        el.classList.remove('is-visible');
+        el.textContent = '';
+        return;
+      }
+      el.textContent = msg;
+      el.classList.add('is-visible');
+    }
+
+    function copyActiveShareModalText() {
+      if (typeof playClickSound === 'function') playClickSound();
+      const { subject, body } = getShareModalText();
+      const textToCopy = activeSocialShareMode === 'email'
+        ? ('Subject: ' + subject + '\n\n' + body)
+        : body;
+      const ok = copyTextReliable(textToCopy);
+      setShareCopyStatus(ok
+        ? '✔ COPIED TO CLIPBOARD! READY TO PASTE.'
+        : 'SELECT THE TEXT ABOVE AND PRESS CTRL+C TO COPY.');
+    }
+
+    function openSocialShareModal(e, mode) {
+      if (e) e.preventDefault();
+      if (typeof playClickSound === 'function') playClickSound();
+
+      // On mobile phones supporting Web Share API for Instagram/TikTok, open the native OS share sheet first
+      const isMobileTouch = navigator.maxTouchPoints > 0 && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isMobileTouch && navigator.share && (mode === 'instagram' || mode === 'tiktok')) {
+        const tpl = B50_SOCIAL_TEMPLATES[mode];
+        navigator.share({
+          title: 'Buck-Fifty Innovation Labs — Artsy_2000 (100% Free)',
+          text: tpl.caption,
+          url: B50_SHARE_URL
+        }).catch(() => {
+          showSocialShareModalUi(mode);
+        });
+        return false;
+      }
+
+      showSocialShareModalUi(mode);
+      return false;
+    }
+
+    function showSocialShareModalUi(mode) {
+      activeSocialShareMode = mode;
+      const backdrop = document.getElementById('b50ShareModalBackdrop');
+      const titleEl = document.getElementById('b50ShareModalTitle');
+      const introEl = document.getElementById('b50ShareModalIntro');
+      const previewWrap = document.getElementById('b50ShareCardPreviewWrap');
+      const subjGroup = document.getElementById('b50ShareSubjectGroup');
+      const subjInput = document.getElementById('b50ShareSubjectInput');
+      const bodyLabel = document.getElementById('b50ShareBodyLabel');
+      const bodyTa = document.getElementById('b50ShareBodyTextarea');
+      const actionsEl = document.getElementById('b50ShareModalActions');
+      if (!backdrop || !titleEl || !introEl || !bodyTa || !actionsEl) return;
+
+      setShareCopyStatus('');
+
+      if (mode === 'email') {
+        titleEl.textContent = 'C:\\B50\\MAIL\\REFERRAL_COMPOSER.EXE — SHARE VIA EMAIL';
+        introEl.innerHTML = '<b>Choose your email client below</b> to open a pre-filled Buck-Fifty referral email (works with Gmail, Outlook Web, or your default mail app), or edit &amp; copy the template directly:';
+        if (previewWrap) previewWrap.style.display = 'none';
+        if (subjGroup) subjGroup.style.display = 'block';
+        if (subjInput) subjInput.value = B50_EMAIL_SUBJECT;
+        if (bodyLabel) bodyLabel.textContent = 'EMAIL BODY (EDITABLE):';
+        bodyTa.value = B50_EMAIL_BODY;
+        actionsEl.innerHTML =
+          '<a id="b50EmailGmailBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="playClickSound();" class="b50-share-action-btn b50-act-gmail">&#9658; COMPOSE IN GMAIL</a>' +
+          '<a id="b50EmailOutlookBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="playClickSound();" class="b50-share-action-btn b50-act-outlook">&#9658; COMPOSE IN OUTLOOK WEB</a>' +
+          '<a id="b50EmailMailtoBtn" href="#" onclick="playClickSound();" class="b50-share-action-btn b50-act-primary">&#9993; DEFAULT MAIL APP</a>' +
+          '<button type="button" onclick="copyActiveShareModalText();" class="b50-share-action-btn b50-act-win95">&#128203; COPY EMAIL</button>';
+        updateEmailComposerLinks();
+      } else {
+        const tpl = B50_SOCIAL_TEMPLATES[mode];
+        if (!tpl) return;
+        titleEl.textContent = tpl.titlebar;
+        introEl.innerHTML = tpl.intro;
+        if (previewWrap) previewWrap.style.display = 'flex';
+        if (subjGroup) subjGroup.style.display = 'none';
+        if (bodyLabel) bodyLabel.textContent = 'READY-TO-PASTE BUCK-FIFTY CAPTION & LINK:';
+        bodyTa.value = tpl.caption;
+
+        if (mode === 'instagram') {
+          actionsEl.innerHTML =
+            '<button type="button" onclick="copyActiveShareModalText();" class="b50-share-action-btn b50-act-primary">&#128203; COPY CAPTION &amp; LINK</button>' +
+            '<a href="assets/social_share_card.jpg" download="BuckFifty_Artsy_2000_Share.jpg" onclick="playClickSound();" class="b50-share-action-btn b50-act-win95">&#128190; SAVE SHARE IMAGE</a>' +
+            '<a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" onclick="playClickSound();" class="b50-share-action-btn b50-act-instagram">&#9658; OPEN INSTAGRAM</a>' +
+            '<a href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener noreferrer" onclick="playClickSound();" class="b50-share-action-btn b50-act-instagram">&#9658; INSTAGRAM DM</a>';
+        } else {
+          actionsEl.innerHTML =
+            '<button type="button" onclick="copyActiveShareModalText();" class="b50-share-action-btn b50-act-primary">&#128203; COPY CAPTION &amp; LINK</button>' +
+            '<a href="assets/social_share_card.jpg" download="BuckFifty_Artsy_2000_Share.jpg" onclick="playClickSound();" class="b50-share-action-btn b50-act-win95">&#128190; SAVE SHARE IMAGE</a>' +
+            '<a href="https://www.tiktok.com/upload" target="_blank" rel="noopener noreferrer" onclick="playClickSound();" class="b50-share-action-btn b50-act-tiktok">&#9658; OPEN TIKTOK UPLOAD</a>' +
+            '<a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" onclick="playClickSound();" class="b50-share-action-btn b50-act-tiktok">&#9658; OPEN TIKTOK</a>';
+        }
+
+        // Auto-copy caption synchronously right while modal opens so it is immediately on clipboard!
+        const ok = copyTextReliable(tpl.caption);
+        if (ok) {
+          setShareCopyStatus('✔ CAPTION & LINK AUTOMATICALLY COPIED TO CLIPBOARD!');
+        }
+      }
+
+      backdrop.classList.add('is-open');
+      backdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeSocialShareModal() {
+      if (typeof playClickSound === 'function') playClickSound();
+      const backdrop = document.getElementById('b50ShareModalBackdrop');
+      if (!backdrop) return;
+      backdrop.classList.remove('is-open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      activeSocialShareMode = null;
+    }
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && activeSocialShareMode) {
+        closeSocialShareModal();
+      }
+    });
+
     // Handle hash on load (DOMContentLoaded fires immediately without waiting for external YouTube iframes)
     window.addEventListener('DOMContentLoaded', () => {
       const hash = window.location.hash.replace('#', '');
@@ -4053,6 +4380,39 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
       }
     });
   </script>
+
+  <!-- 1996 Win95 Social Share Modal (Email / Instagram / TikTok) -->
+  <div id="b50ShareModalBackdrop" class="b50-share-modal-backdrop" aria-hidden="true" onclick="if (event.target === this) closeSocialShareModal();">
+    <div class="b50-share-modal" role="dialog" aria-modal="true" aria-labelledby="b50ShareModalTitle">
+      <div class="b50-share-modal-titlebar">
+        <span id="b50ShareModalTitle">C:\B50\SHARE\DISPATCH.EXE</span>
+        <button type="button" class="b50-share-modal-close" onclick="closeSocialShareModal();" aria-label="Close share dialog" title="Close">X</button>
+      </div>
+      <div class="b50-share-modal-body">
+        <div id="b50ShareModalIntro" class="b50-share-modal-intro"></div>
+
+        <div id="b50ShareCardPreviewWrap" class="b50-share-card-preview-wrap" style="display: none;">
+          <img src="assets/social_share_card.jpg" alt="Buck-Fifty Innovation Labs / Artsy_2000 Social Share Graphic" class="b50-share-card-preview-img">
+          <div class="b50-share-card-preview-info">
+            <b style="color: #ffff00;">OFFICIAL SHARE CARD (1200&times;630)</b><br>
+            Ready for Instagram Posts, Stories, DMs &amp; TikTok Photo Posts! Click <b>SAVE SHARE IMAGE</b> below to download.
+          </div>
+        </div>
+
+        <div id="b50ShareSubjectGroup" style="display: none;">
+          <label for="b50ShareSubjectInput" class="b50-share-field-label">EMAIL SUBJECT (EDITABLE):</label>
+          <input id="b50ShareSubjectInput" type="text" class="b50-share-input" oninput="updateEmailComposerLinks();">
+        </div>
+
+        <label id="b50ShareBodyLabel" for="b50ShareBodyTextarea" class="b50-share-field-label">MESSAGE:</label>
+        <textarea id="b50ShareBodyTextarea" class="b50-share-textarea" oninput="if (activeSocialShareMode === 'email') updateEmailComposerLinks();"></textarea>
+
+        <div id="b50ShareCopyStatus" class="b50-share-copy-status" role="status" aria-live="polite"></div>
+
+        <div id="b50ShareModalActions" class="b50-share-actions"></div>
+      </div>
+    </div>
+  </div>
 
 </body>
 </html>
