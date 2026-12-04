@@ -190,6 +190,11 @@ a:hover {
   pointer-events: none;
 }
 
+.free-ad-banner-stage.is-downloading {
+  cursor: default;
+  user-select: none;
+}
+
 .free-ad-downloading-overlay {
   position: absolute;
   inset: 0;
@@ -199,6 +204,8 @@ a:hover {
   overflow: hidden;
   background: #070d22;
   z-index: 4;
+  cursor: default;
+  pointer-events: auto;
 }
 
 .free-ad-banner-stage.is-downloading .free-ad-downloading-overlay {
@@ -374,6 +381,8 @@ a:hover {
 .b50-share-modal {
   width: 100%;
   max-width: 540px;
+  max-height: 94vh;
+  overflow-y: auto;
   background: #c0c0c0;
   color: #000000;
   border-top: 3px solid #ffffff;
@@ -383,6 +392,207 @@ a:hover {
   box-shadow: 8px 8px 0 #000000;
   font-family: 'MS Sans Serif', Arial, sans-serif;
   font-size: 12px;
+}
+
+/* Wider variant for the Free Ad-Supported .ZIP Download Gate Popup */
+.b50-dl-modal {
+  max-width: 620px;
+}
+
+.b50-dl-hero-frame {
+  background: #050918;
+  border: 2px inset #808080;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.b50-dl-hero-img {
+  width: 100%;
+  height: auto;
+  max-height: 250px;
+  object-fit: cover;
+  object-position: center 46%;
+  display: block;
+}
+
+.b50-dl-vance-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #0a1433;
+  border: 2px inset #808080;
+  padding: 10px 12px;
+  margin-bottom: 11px;
+}
+
+.b50-dl-vance-portrait-wrap {
+  flex: 0 0 116px;
+  background: #c0c0c0;
+  border: 2px outset #ffffff;
+  padding: 3px;
+  text-align: center;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+.b50-dl-vance-portrait {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #000000;
+}
+
+.b50-dl-vance-tag {
+  margin-top: 3px;
+  background: #000080;
+  color: #ffff00;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 1px 2px;
+}
+
+.b50-dl-vance-copy {
+  flex: 1 1 auto;
+  color: #ffffff;
+  font-family: 'Comic Sans MS', 'MS Sans Serif', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.38;
+}
+
+.b50-dl-vance-quote {
+  color: #ffff99;
+  font-weight: bold;
+  margin: 0 0 7px 0;
+}
+
+.b50-dl-safe-badge {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: bold;
+  color: #55ff99;
+}
+
+@keyframes b50FatDownloadBlink {
+  0%, 32% { color: #ffff00; text-shadow: 2px 2px #003311; }
+  33%, 65% { color: #00ffff; text-shadow: 2px 2px #002244; }
+  66%, 100% { color: #ffffff; text-shadow: 2px 2px #004418; }
+}
+
+.b50-dl-fat-btn,
+.b50-dl-fat-btn:visited {
+  display: grid;
+  grid-template-columns: 30px 1fr 30px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(180deg, #00b844 0%, #007a29 55%, #00581d 100%) !important;
+  border-top: 4px solid #a8ffc8;
+  border-left: 4px solid #a8ffc8;
+  border-right: 4px solid #002e10;
+  border-bottom: 4px solid #002e10;
+  box-shadow: 4px 4px 0 #000000;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.b50-dl-fat-btn:hover,
+.b50-dl-steam-btn:hover {
+  filter: brightness(1.12);
+}
+
+.b50-dl-fat-btn:active {
+  border-top-color: #002e10;
+  border-left-color: #002e10;
+  border-right-color: #a8ffc8;
+  border-bottom-color: #a8ffc8;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.b50-dl-btn-icon {
+  grid-column: 1;
+  width: 30px;
+  height: 30px;
+  display: block;
+  justify-self: center;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.7));
+}
+
+.b50-dl-fat-main {
+  grid-column: 2;
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+  font-family: 'Comic Sans MS', 'Arial Black', sans-serif;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  line-height: 1.15;
+  animation: b50FatDownloadBlink 0.72s step-start infinite;
+}
+
+.b50-dl-steam-btn,
+.b50-dl-steam-btn:visited {
+  display: grid;
+  grid-template-columns: 30px 1fr 30px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(180deg, #2d5578 0%, #1c354d 55%, #122130 100%) !important;
+  color: #b8e4ff !important;
+  border-top: 4px solid #8fd2fa;
+  border-left: 4px solid #8fd2fa;
+  border-right: 4px solid #0a141f;
+  border-bottom: 4px solid #0a141f;
+  box-shadow: 4px 4px 0 #000000;
+  font-family: 'Comic Sans MS', 'Arial Black', sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.15px;
+  line-height: 1.2;
+  text-shadow: 2px 2px #07101a;
+  cursor: pointer;
+}
+
+.b50-dl-steam-label {
+  grid-column: 2;
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.b50-dl-steam-btn:active {
+  border-top-color: #0a141f;
+  border-left-color: #0a141f;
+  border-right-color: #8fd2fa;
+  border-bottom-color: #8fd2fa;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+@media (max-width: 560px) {
+  .b50-dl-vance-row {
+    flex-direction: column;
+    text-align: center;
+  }
+  .b50-dl-vance-portrait-wrap {
+    flex: 0 0 auto;
+    width: 118px;
+  }
+  .b50-dl-fat-btn,
+  .b50-dl-steam-btn {
+    grid-template-columns: 30px 1fr;
+  }
+  .b50-dl-fat-main,
+  .b50-dl-steam-label {
+    white-space: normal;
+  }
 }
 
 .b50-share-modal-titlebar {
@@ -657,6 +867,39 @@ a:hover {
     justify-content: center;
     gap: 6px;
   }
+}
+
+/* Sidebar Artsy_2000 Steam Button */
+.sidebar-steam-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #171a21;
+  color: #66c0f4;
+  border: 1px outset #66c0f4;
+  font-family: Impact, 'Arial Narrow', 'Trebuchet MS', Arial, sans-serif;
+  font-size: 13.5px;
+  font-weight: normal;
+  letter-spacing: 0.2px;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 4px 4px;
+}
+
+.sidebar-steam-icon {
+  width: 19px;
+  height: 19px;
+  display: block;
+  flex-shrink: 0;
+  color: #66c0f4;
+}
+
+.steam-cta-svg {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 /* Left Sidebar Navigation */
