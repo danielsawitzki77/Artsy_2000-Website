@@ -938,48 +938,74 @@ a:hover {
   line-height: 1.35;
 }
 
-.b50-merit-card-preview-row {
-  margin-top: 9px;
-  padding-top: 8px;
-  border-top: 1px dashed #38e8ff;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.b50-merit-card-hero {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  border: 2px solid #38e8ff;
+  background: #070b1f;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.b50-merit-card-hero:hover,
+.b50-merit-card-hero:focus-visible {
+  border-color: #ffff00;
+  box-shadow: 0 0 14px rgba(56, 232, 255, 0.55);
+  outline: none;
 }
 
 .b50-merit-card-canvas {
-  width: 224px;
+  width: 100%;
   height: auto;
   display: block;
-  border: 1px solid #38e8ff;
   background: #070b1f;
-  flex-shrink: 0;
+}
+
+.b50-merit-card-preview-row {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px dashed #38e8ff;
+  background: rgba(6, 16, 40, 0.85);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.b50-merit-card-preview-row:hover,
+.b50-merit-card-preview-row:focus-visible {
+  border-color: #ffff00;
+  background: rgba(12, 28, 66, 0.96);
+  outline: none;
 }
 
 .b50-merit-card-caption {
-  font-size: 10.5px;
+  font-size: 11px;
   color: #cfeaff;
-  line-height: 1.38;
+  line-height: 1.42;
 }
 
 .b50-merit-card-caption b {
   color: #ffff00;
 }
 
+.b50-merit-card-open-hint {
+  display: inline-block;
+  margin-top: 4px;
+  color: #56ff98;
+  font-weight: bold;
+  font-size: 10.5px;
+  text-decoration: underline;
+}
+
 @media (max-width: 560px) {
-  .b50-share-card-preview-wrap,
-  .b50-merit-cert-top,
-  .b50-merit-card-preview-row {
+  .b50-share-card-preview-wrap {
     flex-direction: column;
     text-align: center;
   }
-  .b50-share-card-preview-img,
-  .b50-merit-card-canvas {
+  .b50-share-card-preview-img {
     width: 100%;
     max-width: 280px;
-  }
-  .b50-merit-stats-row {
-    justify-content: center;
   }
 }
 

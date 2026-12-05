@@ -427,6 +427,30 @@
     return null;
   }
 
+  function extractCardTokenFromLocation(hashStr, searchStr) {
+    const rawHash = (typeof hashStr === 'string' ? hashStr : '').replace(/^#/, '');
+    if (rawHash.indexOf('card=') === 0) {
+      const token = rawHash.slice(5).split('&')[0].trim();
+      if (token) return token;
+    }
+    const rawSearch = (typeof searchStr === 'string' ? searchStr : '').replace(/^\?/, '');
+    if (rawSearch) {
+      const parts = rawSearch.split('&');
+      for (let i = 0; i < parts.length; i++) {
+        const kv = parts[i].split('=');
+        if (kv[0] === 'card' && kv[1]) {
+          return decodeURIComponent(kv[1]).trim();
+        }
+      }
+    }
+    return null;
+  }
+
+  function buildPersonalCardUrl(rawToken) {
+    const clean = typeof rawToken === 'string' ? rawToken.trim() : '';
+    return clean ? (SHARE_URL + '?card=' + encodeURIComponent(clean)) : SHARE_URL;
+  }
+
   function formatNumber(n) {
     return (Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
@@ -442,13 +466,14 @@
     return earned;
   }
 
-  function composeTailoredShare(payload) {
+  function composeTailoredShare(payload, rawToken) {
     const tierInfo = TIER_DATA[payload.subjectTier] || TIER_DATA[0];
     const name = payload.playerName || 'SUBJECT #13';
     const pct = Math.min(100, Math.round((payload.unlockedAchievements * 100) / Math.max(1, payload.totalAchievements)));
     const scoreStr = formatNumber(payload.highscore);
     const earnedBadges = buildEarnedBadgesList(payload.badges || []);
     const earnedBadgesTotal = (payload.badges || []).reduce((acc, v) => acc + (v > 0 ? 1 : 0), 0);
+    const cardUrl = buildPersonalCardUrl(rawToken);
 
     const telemetryParts = [];
     if (payload.tvAdsEndured > 0) telemetryParts.push(formatNumber(payload.tvAdsEndured) + ' Mandatory TV Ads Endured');
@@ -483,7 +508,16 @@
       '',
       'CLINICAL HARDCOPY EXCERPT:',
       '  ' + tierInfo.clinicalQuote,
-      '',
+      ''
+    );
+    if (rawToken) {
+      emailLines.push(
+        'VIEW ' + name.toUpperCase() + '\'S PERSONALIZED CERTIFICATION CARD:',
+        cardUrl,
+        ''
+      );
+    }
+    emailLines.push(
       'Think your frontal lobe can beat ' + name + '\'s Buck-Fifty evaluation? Download Artsy_2000 100% FREE (0% GPU required, 11 retro 1996 genres, 74 FMV clips, plus a $1.50 per diem & personal pan pizza voucher*):',
       SHARE_URL,
       '',
@@ -499,7 +533,7 @@
       (earnedBadges.length > 0 ? ' | Badges: ' + earnedBadges.join(', ') : '') +
       (telemetryParts.length > 0 ? ' | ' + telemetryParts.join(' | ') : '') +
       '\n\n' + tierInfo.clinicalQuote +
-      '\n\nTry surviving Artsy_2000 100% FREE (1996 pure-CPU arcade escape, 11 genres + 74 FMV clips): ' + SHARE_URL;
+      '\n\nView my Certification Card & try surviving Artsy_2000 100% FREE (1996 pure-CPU arcade escape, 11 genres + 74 FMV clips): ' + cardUrl;
 
     const instagramCaption =
       'OFFICIAL BUCK-FIFTY CERTIFICATION [' + tierInfo.metal.toUpperCase() + ' MEDAL] — ' +
@@ -526,6 +560,7 @@
       earnedBadges: earnedBadges,
       earnedBadgesTotal: earnedBadgesTotal,
       telemetryParts: telemetryParts,
+      cardUrl: cardUrl,
       emailSubject: emailSubject,
       emailBody: emailLines.join('\n'),
       facebookPost: facebookPost,
@@ -851,6 +886,8 @@
     TIER_DATA: TIER_DATA,
     decodeShareToken: decodeShareToken,
     extractTokenFromLocation: extractTokenFromLocation,
+    extractCardTokenFromLocation: extractCardTokenFromLocation,
+    buildPersonalCardUrl: buildPersonalCardUrl,
     composeTailoredShare: composeTailoredShare,
     renderCertificationCard: renderCertificationCard,
     formatNumber: formatNumber

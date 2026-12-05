@@ -4207,6 +4207,7 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
     let socialShareToastTimer = null;
     let activeSocialShareMode = null;
     let activeMeritocracySharePayload = null;
+    let activeMeritocracyShareToken = null;
     let activeMeritocracyCardDataUrl = null;
 
     function showSocialShareToast(msg) {
@@ -4259,7 +4260,7 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
     const B50_SOCIAL_TEMPLATES = {
       facebook: {
         titlebar: 'C:\\B50\\SHARE\\FACEBOOK_DISPATCH.EXE — SHARE TO FACEBOOK',
-        intro: '<b>Your personalized Buck-Fifty post is ready</b> (and auto-copied to your clipboard)! Download your certification card below to attach, or click <b>POST ON FACEBOOK</b> to launch the Facebook composer:',
+        intro: '<b>Your Buck-Fifty Facebook post is ready</b> (and auto-copied to your clipboard)! Click <b>POST ON FACEBOOK</b> and press <b>Ctrl+V</b> in Facebook to paste it (or download the share card below to attach):',
         caption: 'Voluntary cognitive stimulation awaits! Check out Buck-Fifty Innovation Labs & grab Artsy_2000 100% FREE (0% GPU required, $1.50 per diem + personal pan pizza voucher*): https://buckfiftylabs.com/'
       },
       instagram: {
@@ -4303,7 +4304,145 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
       const fbBtn = document.getElementById('b50FacebookShareBtn');
       if (!fbBtn) return;
       const { body } = getShareModalText();
-      fbBtn.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(B50_SHARE_URL) + '&quote=' + encodeURIComponent(body);
+      const targetUrl = (activeMeritocracyShareToken && window.BuckFiftyMeritocracyShare)
+        ? window.BuckFiftyMeritocracyShare.buildPersonalCardUrl(activeMeritocracyShareToken)
+        : B50_SHARE_URL;
+      fbBtn.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(targetUrl) + '&quote=' + encodeURIComponent(body);
+    }
+
+    function getMeritocracyCardBlob() {
+      return new Promise((resolve) => {
+        const canvas = document.getElementById('b50MeritCardCanvas');
+        if (canvas && typeof canvas.toBlob === 'function') {
+          try {
+            canvas.toBlob((blob) => {
+              if (blob) {
+                resolve(blob);
+                return;
+              }
+              resolve(null);
+            }, 'image/png');
+            return;
+          } catch (_err) {
+            // Tainted canvas fallback (e.g. file://)
+          }
+        }
+        resolve(null);
+      });
+    }
+
+    function copyMeritocracyCardImageToClipboard(silentOnFail) {
+      if (!navigator.clipboard || typeof navigator.clipboard.write !== 'function' || typeof window.ClipboardItem === 'undefined') {
+        return Promise.resolve(false);
+      }
+      return getMeritocracyCardBlob().then((blob) => {
+        if (!blob) return false;
+        return navigator.clipboard.write([new window.ClipboardItem({ 'image/png': blob })])
+          .then(() => true)
+          .catch(() => false);
+      }).catch(() => false).then((ok) => {
+        if (!ok && !silentOnFail) {
+          setShareCopyStatus('BROWSER BLOCKED IMAGE CLIPBOARD COPY — CLICK "SAVE CERTIFICATION CARD" TO DOWNLOAD PNG!');
+        }
+        return ok;
+      });
+    }
+
+    function copyMeritocracyCardImageButton() {
+      if (typeof playClickSound === 'function') playClickSound();
+      copyMeritocracyCardImageToClipboard(false).then((ok) => {
+        if (ok) {
+          setShareCopyStatus('✔ 1200×630 CERTIFICATION CARD IMAGE COPIED! PRESS CTRL+V IN GMAIL, FACEBOOK, OR DM TO PASTE IT!');
+        }
+      });
+    }
+
+    function openFullResCertCardTab() {
+      if (typeof playClickSound === 'function') playClickSound();
+      if (!activeMeritocracySharePayload) return;
+      const canvas = document.getElementById('b50MeritCardCanvas');
+      // Open tab synchronously within user click gesture so popup blockers allow it
+      const win = window.open('', '_blank');
+      if (!win) {
+        setShareCopyStatus('POPUP BLOCKED — ALLOW POPUPS OR CLICK "SAVE CERTIFICATION CARD" BELOW.');
+        return;
+      }
+
+      if (canvas && typeof canvas.toBlob === 'function') {
+        try {
+          canvas.toBlob((blob) => {
+            if (blob) {
+              // Mint a fresh blob URL owned by the opened tab (do not revoke on modal close)
+              const tabBlobUrl = URL.createObjectURL(blob);
+              win.location.replace(tabBlobUrl);
+              return;
+            }
+            renderCertCardFallbackInWindow(win);
+          }, 'image/png');
+          return;
+        } catch (_err) {
+          // Canvas tainted on file:// — fall back cleanly below
+        }
+      }
+      renderCertCardFallbackInWindow(win);
+    }
+
+    function renderCertCardFallbackInWindow(win) {
+      try {
+        const doc = win.document;
+        const safeName = (activeMeritocracySharePayload && activeMeritocracySharePayload.playerName) || 'Subject #13';
+        doc.open();
+        doc.write(
+          '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Buck-Fifty Certification Card — ' +
+          safeName.replace(/[<>&"]/g, '') +
+          '</title><style>html,body{margin:0;padding:0;background:#000;min-height:100vh;display:flex;align-items:center;justify-content:center;}img,canvas{max-width:100vw;max-height:100vh;width:auto;height:auto;display:block;}</style></head><body></body></html>'
+        );
+        doc.close();
+        if (activeMeritocracyCardDataUrl) {
+          const img = doc.createElement('img');
+          img.src = activeMeritocracyCardDataUrl;
+          img.alt = 'Buck-Fifty Personalized Certification Card (1200x630)';
+          doc.body.appendChild(img);
+        } else if (window.BuckFiftyMeritocracyShare && activeMeritocracySharePayload) {
+          const fullCanvas = doc.createElement('canvas');
+          fullCanvas.width = 1200;
+          fullCanvas.height = 630;
+          doc.body.appendChild(fullCanvas);
+          window.BuckFiftyMeritocracyShare.renderCertificationCard(fullCanvas, activeMeritocracySharePayload);
+        }
+      } catch (_e) {}
+    }
+
+    function handleEmailDispatchClick(clientName) {
+      if (typeof playClickSound === 'function') playClickSound();
+      updateEmailComposerLinks();
+      if (!activeMeritocracySharePayload) return true;
+      // Gmail / Outlook / mailto URLs cannot attach binary files directly — copy the 1200x630 PNG card to clipboard so Ctrl+V embeds it inline!
+      copyMeritocracyCardImageToClipboard(true).then((imgCopied) => {
+        if (imgCopied) {
+          setShareCopyStatus('✔ ' + clientName + ' OPENED WITH YOUR CARD LINK + 1200×630 CARD IMAGE COPIED — PRESS CTRL+V IN THE EMAIL TO EMBED IT!');
+        } else {
+          setShareCopyStatus('✔ ' + clientName + ' OPENED WITH YOUR PERSONALIZED CARD LINK! CLICK "SAVE CERTIFICATION CARD" TO ATTACH THE PNG FILE.');
+        }
+      });
+      return true;
+    }
+
+    function handleFacebookPostClick() {
+      if (typeof playClickSound === 'function') playClickSound();
+      updateFacebookSharerLink();
+      const { body } = getShareModalText();
+      copyTextReliable(body);
+      setShareCopyStatus('✔ TAILORED FACEBOOK POST COPIED! FACEBOOK IGNORES AUTO-FILL TEXT — PRESS CTRL+V IN THE FACEBOOK BOX TO PASTE YOUR CUSTOM POST!');
+      return true;
+    }
+
+    function handleSocialPlatformOpenClick(platformLabel) {
+      if (typeof playClickSound === 'function') playClickSound();
+      const { body } = getShareModalText();
+      copyTextReliable(body);
+      setShareCopyStatus('✔ TAILORED ' + platformLabel + ' CAPTION COPIED TO CLIPBOARD — PRESS CTRL+V IN ' + platformLabel + ' TO PASTE!');
+      return true;
     }
 
     function setShareCopyStatus(msg) {
@@ -4365,68 +4504,15 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
     function switchMeritocracyShareChannel(mode) {
       if (typeof playClickSound === 'function') playClickSound();
       if (!activeMeritocracySharePayload) return;
-      showSocialShareModalUi(mode, activeMeritocracySharePayload);
+      showSocialShareModalUi(mode, activeMeritocracySharePayload, activeMeritocracyShareToken);
     }
 
-    function populateMeritocracyCertPanel(payload, composed) {
+    function populateMeritocracyCertPanel(payload) {
       const panel = document.getElementById('b50MeritCertPanel');
-      const medalFrame = document.getElementById('b50MeritMedalFrame');
-      const medalImg = document.getElementById('b50MeritMedalImg');
-      const medalTierEl = document.getElementById('b50MeritMedalTier');
-      const subjectEl = document.getElementById('b50MeritSubjectLine');
-      const judgeEl = document.getElementById('b50MeritJudgement');
-      const statsRow = document.getElementById('b50MeritStatsRow');
-      const quoteEl = document.getElementById('b50MeritQuote');
       const canvas = document.getElementById('b50MeritCardCanvas');
       if (!panel) return;
 
-      const tierInfo = composed.tierInfo;
       panel.classList.add('is-visible');
-      if (medalFrame) {
-        medalFrame.style.borderColor = tierInfo.accent;
-      }
-      if (medalImg) {
-        medalImg.src = tierInfo.badgeFile;
-        medalImg.alt = tierInfo.metal + ' Buck-Fifty Certification Medal — ' + tierInfo.badgeSubject;
-      }
-      if (medalTierEl) {
-        medalTierEl.textContent = 'TIER ' + tierInfo.tier + '/9 • ' + tierInfo.rankTag;
-        medalTierEl.style.color = tierInfo.accentGlow;
-      }
-      if (subjectEl) {
-        subjectEl.textContent = '';
-        const lbl = document.createElement('span');
-        lbl.textContent = 'SUBJECT: ';
-        subjectEl.appendChild(lbl);
-        subjectEl.appendChild(document.createTextNode(payload.playerName + ' — ' + tierInfo.metal + ' Medal'));
-      }
-      if (judgeEl) {
-        judgeEl.textContent = '"' + tierInfo.label + '"';
-      }
-      if (statsRow) {
-        statsRow.textContent = '';
-        const pills = [
-          ['ACHIEVEMENTS', payload.unlockedAchievements + '/' + payload.totalAchievements + ' (' + composed.pct + '%)'],
-          ['HIGHSCORE', composed.scoreStr],
-          ['PLAYTHROUGHS', '#' + String(Math.min(999, payload.playthroughs)).padStart(3, '0')],
-          ['MODE BADGES', composed.earnedBadgesTotal + '/6'],
-          ['TV ADS', '#' + String(Math.min(999, payload.tvAdsEndured)).padStart(3, '0')],
-          ['TAPES', '#' + String(Math.min(999, payload.tapesListened)).padStart(3, '0')],
-          ['DOSSIERS', payload.leakedDossiers + '/4']
-        ];
-        pills.forEach(([k, v]) => {
-          const span = document.createElement('span');
-          span.className = 'b50-merit-stat-pill';
-          span.appendChild(document.createTextNode(k + ': '));
-          const b = document.createElement('b');
-          b.textContent = v;
-          span.appendChild(b);
-          statsRow.appendChild(span);
-        });
-      }
-      if (quoteEl) {
-        quoteEl.textContent = tierInfo.clinicalQuote;
-      }
 
       activeMeritocracyCardDataUrl = null;
       if (canvas && window.BuckFiftyMeritocracyShare) {
@@ -4442,6 +4528,7 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
 
       // Standard top-bar click opens the generic Buck-Fifty referral modal
       activeMeritocracySharePayload = null;
+      activeMeritocracyShareToken = null;
       activeMeritocracyCardDataUrl = null;
 
       // On mobile phones supporting Web Share API for Instagram/TikTok, open the native OS share sheet first
@@ -4453,18 +4540,19 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
           text: tpl.caption,
           url: B50_SHARE_URL
         }).catch(() => {
-          showSocialShareModalUi(mode, null);
+          showSocialShareModalUi(mode, null, null);
         });
         return false;
       }
 
-      showSocialShareModalUi(mode, null);
+      showSocialShareModalUi(mode, null, null);
       return false;
     }
 
-    function showSocialShareModalUi(mode, meritPayload) {
+    function showSocialShareModalUi(mode, meritPayload, meritToken) {
       activeSocialShareMode = mode;
       activeMeritocracySharePayload = meritPayload || null;
+      activeMeritocracyShareToken = meritToken || null;
 
       const backdrop = document.getElementById('b50ShareModalBackdrop');
       const modalBox = document.getElementById('b50ShareModalBox');
@@ -4483,7 +4571,7 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
       setShareCopyStatus('');
 
       const isMerit = !!(meritPayload && window.BuckFiftyMeritocracyShare);
-      const composed = isMerit ? window.BuckFiftyMeritocracyShare.composeTailoredShare(meritPayload) : null;
+      const composed = isMerit ? window.BuckFiftyMeritocracyShare.composeTailoredShare(meritPayload, activeMeritocracyShareToken) : null;
       const safeDownloadName = isMerit
         ? ((meritPayload.playerName || 'Subject13').replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'Subject13')
         : 'Subject13';
@@ -4502,18 +4590,24 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
       }
 
       if (isMerit) {
-        populateMeritocracyCertPanel(meritPayload, composed);
+        populateMeritocracyCertPanel(meritPayload);
         if (previewWrap) previewWrap.style.display = 'none';
       } else {
         if (certPanel) certPanel.classList.remove('is-visible');
       }
+
+      const cardActionBtnsHtml = isMerit
+        ? ('<button type="button" onclick="copyMeritocracyCardImageButton();" class="b50-share-action-btn b50-act-win95">&#128203; COPY CARD IMAGE</button>' +
+           '<button type="button" onclick="downloadMeritocracyCardImage();" class="b50-share-action-btn b50-act-win95">&#128190; SAVE CERTIFICATION CARD</button>' +
+           '<a href="' + composed.tierInfo.badgeFile + '" download="BuckFifty_' + safeDownloadName + '_Medal.png" onclick="playClickSound();" class="b50-share-action-btn b50-act-win95">&#127941; SAVE MEDAL PNG</a>')
+        : '<a href="assets/social_share_card.jpg" download="BuckFifty_Artsy_2000_Share.jpg" onclick="playClickSound();" class="b50-share-action-btn b50-act-win95">&#128190; SAVE SHARE IMAGE</a>';
 
       if (mode === 'email') {
         titleEl.textContent = isMerit
           ? ('C:\\B50\\MAIL\\SUBJECT_DOSSIER.EXE — EMAIL ' + meritPayload.playerName.toUpperCase() + '\'S CERTIFICATION')
           : 'C:\\B50\\MAIL\\REFERRAL_COMPOSER.EXE — SHARE VIA EMAIL';
         introEl.innerHTML = isMerit
-          ? '<b>Dr. Brad Vance cleared your Subject #13 Evaluation for electronic dispatch!</b> Pick your email client below (or copy the dossier + save your certification card to attach):'
+          ? '<b>Dr. Brad Vance cleared your Subject #13 Evaluation for electronic dispatch!</b> Web email links cannot auto-attach files, so we included your direct Certification Card URL inside the draft AND clicking <b>COMPOSE IN GMAIL</b> auto-copies the 1200&times;630 PNG card — just press <b>Ctrl+V</b> in Gmail to embed it inline!'
           : '<b>Choose your email client below</b> to open a pre-filled Buck-Fifty referral email (works with Gmail, Outlook Web, or your default mail app), or edit &amp; copy the template directly:';
         if (!isMerit && previewWrap) previewWrap.style.display = 'none';
         if (subjGroup) subjGroup.style.display = 'block';
@@ -4521,12 +4615,10 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
         if (bodyLabel) bodyLabel.textContent = 'EMAIL BODY (EDITABLE):';
         bodyTa.value = isMerit ? composed.emailBody : B50_EMAIL_BODY;
         actionsEl.innerHTML =
-          '<a id="b50EmailGmailBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="playClickSound();" class="b50-share-action-btn b50-act-gmail">&#9658; COMPOSE IN GMAIL</a>' +
-          '<a id="b50EmailOutlookBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="playClickSound();" class="b50-share-action-btn b50-act-outlook">&#9658; COMPOSE IN OUTLOOK WEB</a>' +
-          '<a id="b50EmailMailtoBtn" href="#" onclick="playClickSound();" class="b50-share-action-btn b50-act-primary">&#9993; DEFAULT MAIL APP</a>' +
-          (isMerit
-            ? '<button type="button" onclick="downloadMeritocracyCardImage();" class="b50-share-action-btn b50-act-win95">&#128190; SAVE CERTIFICATION CARD</button>'
-            : '') +
+          '<a id="b50EmailGmailBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="return handleEmailDispatchClick(\'GMAIL\');" class="b50-share-action-btn b50-act-gmail">&#9658; COMPOSE IN GMAIL</a>' +
+          '<a id="b50EmailOutlookBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="return handleEmailDispatchClick(\'OUTLOOK WEB\');" class="b50-share-action-btn b50-act-outlook">&#9658; COMPOSE IN OUTLOOK WEB</a>' +
+          '<a id="b50EmailMailtoBtn" href="#" onclick="return handleEmailDispatchClick(\'DEFAULT MAIL APP\');" class="b50-share-action-btn b50-act-primary">&#9993; DEFAULT MAIL APP</a>' +
+          (isMerit ? cardActionBtnsHtml : '') +
           '<button type="button" onclick="copyActiveShareModalText();" class="b50-share-action-btn b50-act-win95">&#128203; COPY EMAIL</button>';
         updateEmailComposerLinks();
       } else if (mode === 'facebook') {
@@ -4535,23 +4627,20 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
           ? ('C:\\B50\\SHARE\\FACEBOOK_DOSSIER.EXE — ' + meritPayload.playerName.toUpperCase() + ' ON FACEBOOK')
           : B50_SOCIAL_TEMPLATES.facebook.titlebar;
         introEl.innerHTML = isMerit
-          ? '<b>Your personalized Subject #13 Facebook post is pre-composed &amp; auto-copied!</b> Click <b>POST ON FACEBOOK</b> to share directly (or save your 1200&times;630 Certification Card &amp; upload it with your post):'
+          ? '<b>Facebook no longer lets websites auto-fill post text via URL</b> — so we auto-copied your tailored Subject #13 post to your clipboard and wired <b>POST ON FACEBOOK</b> to link directly to your Certification Card! Click <b>POST ON FACEBOOK</b>, then press <b>Ctrl+V</b> in Facebook (or save/copy the card PNG to attach):'
           : B50_SOCIAL_TEMPLATES.facebook.intro;
         if (!isMerit && previewWrap) previewWrap.style.display = 'flex';
         if (subjGroup) subjGroup.style.display = 'none';
         if (bodyLabel) bodyLabel.textContent = 'TAILORED FACEBOOK POST (EDITABLE):';
         bodyTa.value = postText;
         actionsEl.innerHTML =
-          '<a id="b50FacebookShareBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="playClickSound();" class="b50-share-action-btn b50-act-facebook">&#9658; POST ON FACEBOOK</a>' +
+          '<a id="b50FacebookShareBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="return handleFacebookPostClick();" class="b50-share-action-btn b50-act-facebook">&#9658; POST ON FACEBOOK</a>' +
           '<button type="button" onclick="copyActiveShareModalText();" class="b50-share-action-btn b50-act-primary">&#128203; COPY POST</button>' +
-          (isMerit
-            ? ('<button type="button" onclick="downloadMeritocracyCardImage();" class="b50-share-action-btn b50-act-win95">&#128190; SAVE CERTIFICATION CARD</button>' +
-               '<a href="' + composed.tierInfo.badgeFile + '" download="BuckFifty_' + safeDownloadName + '_Medal.png" onclick="playClickSound();" class="b50-share-action-btn b50-act-win95">&#127941; SAVE MEDAL PNG</a>')
-            : '<a href="assets/social_share_card.jpg" download="BuckFifty_Artsy_2000_Share.jpg" onclick="playClickSound();" class="b50-share-action-btn b50-act-win95">&#128190; SAVE SHARE IMAGE</a>');
+          cardActionBtnsHtml;
         updateFacebookSharerLink();
         const ok = copyTextReliable(postText);
         if (ok) {
-          setShareCopyStatus('✔ TAILORED FACEBOOK POST COPIED TO CLIPBOARD!');
+          setShareCopyStatus('✔ TAILORED FACEBOOK POST COPIED TO CLIPBOARD — PRESS CTRL+V AFTER CLICKING "POST ON FACEBOOK"!');
         }
       } else {
         const tpl = B50_SOCIAL_TEMPLATES[mode];
@@ -4563,7 +4652,7 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
           ? ('C:\\B50\\SHARE\\' + mode.toUpperCase() + '_DOSSIER.EXE — ' + meritPayload.playerName.toUpperCase() + '\'S CERTIFICATION')
           : tpl.titlebar;
         introEl.innerHTML = isMerit
-          ? ('<b>' + (mode === 'instagram' ? 'Instagram' : 'TikTok') + ' does not allow websites to pre-fill posts directly</b> — so we tailored &amp; auto-copied your Subject #13 stats, grade, and link to your clipboard! Save your personalized Certification Card (or Medal PNG) below and paste:')
+          ? ('<b>' + (mode === 'instagram' ? 'Instagram' : 'TikTok') + ' does not allow websites to pre-fill posts directly</b> — so we tailored &amp; auto-copied your Subject #13 stats, grade, and link to your clipboard! Save or copy your Certification Card PNG below, then open ' + (mode === 'instagram' ? 'Instagram' : 'TikTok') + ' and press <b>Ctrl+V</b>:')
           : tpl.intro;
         if (!isMerit && previewWrap) previewWrap.style.display = 'flex';
         if (subjGroup) subjGroup.style.display = 'none';
@@ -4572,29 +4661,24 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
           : 'READY-TO-PASTE BUCK-FIFTY CAPTION & LINK:';
         bodyTa.value = captionText;
 
-        const saveButtonsHtml = isMerit
-          ? ('<button type="button" onclick="downloadMeritocracyCardImage();" class="b50-share-action-btn b50-act-win95">&#128190; SAVE CERTIFICATION CARD</button>' +
-             '<a href="' + composed.tierInfo.badgeFile + '" download="BuckFifty_' + safeDownloadName + '_Medal.png" onclick="playClickSound();" class="b50-share-action-btn b50-act-win95">&#127941; SAVE MEDAL PNG</a>')
-          : '<a href="assets/social_share_card.jpg" download="BuckFifty_Artsy_2000_Share.jpg" onclick="playClickSound();" class="b50-share-action-btn b50-act-win95">&#128190; SAVE SHARE IMAGE</a>';
-
         if (mode === 'instagram') {
           actionsEl.innerHTML =
             '<button type="button" onclick="copyActiveShareModalText();" class="b50-share-action-btn b50-act-primary">&#128203; COPY CAPTION &amp; LINK</button>' +
-            saveButtonsHtml +
-            '<a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" onclick="playClickSound();" class="b50-share-action-btn b50-act-instagram">&#9658; OPEN INSTAGRAM</a>' +
-            '<a href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener noreferrer" onclick="playClickSound();" class="b50-share-action-btn b50-act-instagram">&#9658; INSTAGRAM DM</a>';
+            cardActionBtnsHtml +
+            '<a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" onclick="return handleSocialPlatformOpenClick(\'INSTAGRAM\');" class="b50-share-action-btn b50-act-instagram">&#9658; OPEN INSTAGRAM</a>' +
+            '<a href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener noreferrer" onclick="return handleSocialPlatformOpenClick(\'INSTAGRAM DM\');" class="b50-share-action-btn b50-act-instagram">&#9658; INSTAGRAM DM</a>';
         } else {
           actionsEl.innerHTML =
             '<button type="button" onclick="copyActiveShareModalText();" class="b50-share-action-btn b50-act-primary">&#128203; COPY CAPTION &amp; LINK</button>' +
-            saveButtonsHtml +
-            '<a href="https://www.tiktok.com/upload" target="_blank" rel="noopener noreferrer" onclick="playClickSound();" class="b50-share-action-btn b50-act-tiktok">&#9658; OPEN TIKTOK UPLOAD</a>' +
-            '<a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" onclick="playClickSound();" class="b50-share-action-btn b50-act-tiktok">&#9658; OPEN TIKTOK</a>';
+            cardActionBtnsHtml +
+            '<a href="https://www.tiktok.com/upload" target="_blank" rel="noopener noreferrer" onclick="return handleSocialPlatformOpenClick(\'TIKTOK UPLOAD\');" class="b50-share-action-btn b50-act-tiktok">&#9658; OPEN TIKTOK UPLOAD</a>' +
+            '<a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" onclick="return handleSocialPlatformOpenClick(\'TIKTOK\');" class="b50-share-action-btn b50-act-tiktok">&#9658; OPEN TIKTOK</a>';
         }
 
         // Auto-copy caption synchronously right while modal opens so it is immediately on clipboard!
         const ok = copyTextReliable(captionText);
         if (ok) {
-          setShareCopyStatus('✔ CAPTION & LINK AUTOMATICALLY COPIED TO CLIPBOARD!');
+          setShareCopyStatus('✔ TAILORED CAPTION & LINK AUTOMATICALLY COPIED TO CLIPBOARD!');
         }
       }
 
@@ -4604,15 +4688,27 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
 
     function tryOpenRelayedMeritocracyShare() {
       if (!window.BuckFiftyMeritocracyShare) return false;
-      const token = window.BuckFiftyMeritocracyShare.extractTokenFromLocation(
+      const shareToken = window.BuckFiftyMeritocracyShare.extractTokenFromLocation(
         window.location.hash,
         window.location.search
       );
-      if (!token) return false;
-      const payload = window.BuckFiftyMeritocracyShare.decodeShareToken(token);
-      if (!payload) return false;
-      showSocialShareModalUi(payload.platform, payload);
-      return true;
+      if (shareToken) {
+        const payload = window.BuckFiftyMeritocracyShare.decodeShareToken(shareToken);
+        if (!payload) return false;
+        showSocialShareModalUi(payload.platform, payload, shareToken);
+        return true;
+      }
+      const cardToken = window.BuckFiftyMeritocracyShare.extractCardTokenFromLocation(
+        window.location.hash,
+        window.location.search
+      );
+      if (cardToken) {
+        const payload = window.BuckFiftyMeritocracyShare.decodeShareToken(cardToken);
+        if (!payload) return false;
+        showSocialShareModalUi(payload.platform || 'facebook', payload, cardToken);
+        return true;
+      }
+      return false;
     }
 
     function closeSocialShareModal() {
@@ -4623,6 +4719,7 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
       backdrop.setAttribute('aria-hidden', 'true');
       activeSocialShareMode = null;
       activeMeritocracySharePayload = null;
+      activeMeritocracyShareToken = null;
       activeMeritocracyCardDataUrl = null;
     }
 
@@ -4731,25 +4828,16 @@ plane { y, 0.0 pigment { checker color rgb <0.14,0.02,0.24> color rgb <0.04,0.01
 
         <div id="b50ShareModalIntro" class="b50-share-modal-intro"></div>
 
-        <!-- Personalized Meritocracy Certification Badge & 1200x630 Share Card Panel -->
+        <!-- Personalized Meritocracy 1200x630 Certification Card (single image above + text-only info box below; both open full-res card in a new tab) -->
         <div id="b50MeritCertPanel" class="b50-merit-cert-panel">
-          <div class="b50-merit-cert-top">
-            <div id="b50MeritMedalFrame" class="b50-merit-medal-frame">
-              <img id="b50MeritMedalImg" src="assets/badges/tier_0.png" alt="Buck-Fifty Certification Medal" class="b50-merit-medal-img">
-              <div id="b50MeritMedalTier" class="b50-merit-medal-tier">TIER 0/9</div>
-            </div>
-            <div class="b50-merit-cert-details">
-              <div id="b50MeritSubjectLine" class="b50-merit-subject-line"></div>
-              <div id="b50MeritJudgement" class="b50-merit-judgement"></div>
-              <div id="b50MeritStatsRow" class="b50-merit-stats-row"></div>
-              <div id="b50MeritQuote" class="b50-merit-quote"></div>
-            </div>
-          </div>
-          <div class="b50-merit-card-preview-row">
+          <div id="b50MeritCardHero" class="b50-merit-card-hero" role="button" tabindex="0" onclick="openFullResCertCardTab();" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openFullResCertCardTab(); }" title="Click to open full-resolution 1200x630 Certification Card in a new tab">
             <canvas id="b50MeritCardCanvas" class="b50-merit-card-canvas" width="1200" height="630" aria-label="Personalized Buck-Fifty Subject Certification Share Card"></canvas>
+          </div>
+          <div id="b50MeritCardInfoBox" class="b50-merit-card-preview-row" role="button" tabindex="0" onclick="openFullResCertCardTab();" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openFullResCertCardTab(); }" title="Click to open full-resolution 1200x630 Certification Card in a new tab">
             <div class="b50-merit-card-caption">
               <b>PERSONALIZED CERTIFICATION CARD (1200&times;630 PNG)</b><br>
-              Custom-minted with your Steam alias, metal certification medal, Buck-Fifty clinical grade, and full telemetry ledger. Click <b>SAVE CERTIFICATION CARD</b> or <b>SAVE MEDAL PNG</b> below to attach!
+              Custom-minted with your Steam alias, metal certification medal, Buck-Fifty clinical grade, and full telemetry ledger. Use <b>COPY CARD IMAGE</b> (then press Ctrl+V in Gmail/Facebook) or <b>SAVE CERTIFICATION CARD</b> below to attach.<br>
+              <span class="b50-merit-card-open-hint">&#128269; Click this box or the card above to open the full-resolution 1200&times;630 image in a new tab</span>
             </div>
           </div>
         </div>
