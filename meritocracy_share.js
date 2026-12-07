@@ -9,9 +9,11 @@
   'use strict';
 
   const FORMAT_VERSION_V1 = 1;
-  const FORMAT_VERSION = 2;
+  const FORMAT_VERSION_V2 = 2;
+  const FORMAT_VERSION = 3;
   const LEGACY_V1_HEADER_BYTES = 31;
-  const FIXED_HEADER_BYTES = 33;
+  const LEGACY_V2_HEADER_BYTES = 33;
+  const FIXED_HEADER_BYTES = 35;
   const MAX_NAME_LEN = 24;
   const PLATFORMS = ['email', 'facebook', 'instagram', 'tiktok'];
   const SHARE_URL = 'https://buckfiftylabs.com/';
@@ -369,10 +371,12 @@
       return null;
     }
     const version = plain[0];
-    if (version !== FORMAT_VERSION_V1 && version !== FORMAT_VERSION) {
+    if (version !== FORMAT_VERSION_V1 && version !== FORMAT_VERSION_V2 && version !== FORMAT_VERSION) {
       return null;
     }
-    const headerBytes = (version === FORMAT_VERSION) ? FIXED_HEADER_BYTES : LEGACY_V1_HEADER_BYTES;
+    const headerBytes = (version === FORMAT_VERSION)
+      ? FIXED_HEADER_BYTES
+      : ((version === FORMAT_VERSION_V2) ? LEGACY_V2_HEADER_BYTES : LEGACY_V1_HEADER_BYTES);
     if (plain.length < headerBytes) {
       return null;
     }
@@ -384,7 +388,7 @@
       return null;
     }
 
-    const nameLenOffset = (version === FORMAT_VERSION) ? 32 : 30;
+    const nameLenOffset = headerBytes - 1;
     const nameLen = plain[nameLenOffset];
     if (nameLen > MAX_NAME_LEN || plain.length !== headerBytes + nameLen) {
       return null;
@@ -415,7 +419,8 @@
       tvAdsEndured: readU16LE(plain, 24),
       tapesListened: readU16LE(plain, 26),
       leakedDossiers: readU16LE(plain, 28),
-      bibleQuizzes: (version === FORMAT_VERSION) ? readU16LE(plain, 30) : 0,
+      bibleQuizzes: (version >= FORMAT_VERSION_V2) ? readU16LE(plain, 30) : 0,
+      hackersNailed: (version >= FORMAT_VERSION) ? readU16LE(plain, 32) : 0,
       playerName: playerName
     };
   }
@@ -492,6 +497,7 @@
     if (payload.tapesListened > 0) telemetryParts.push(formatNumber(payload.tapesListened) + ' Declassified Tapes Listened');
     if (payload.leakedDossiers > 0) telemetryParts.push(formatNumber(payload.leakedDossiers) + '/4 Leaked Dossiers Snapped');
     if ((payload.bibleQuizzes || 0) > 0) telemetryParts.push(formatNumber(payload.bibleQuizzes) + ' Unlisted Reference Checks');
+    if ((payload.hackersNailed || 0) > 0) telemetryParts.push(formatNumber(payload.hackersNailed) + '/30 Hackers Nailed');
 
     const badgeSummary = earnedBadges.length > 0
       ? earnedBadges.join(', ')
@@ -834,13 +840,19 @@
       const badgesWrapped = wrapCanvasText(ctx, badgesLine, rw - 28, 1);
       ctx.fillText(badgesWrapped[0], rx + 14, 404);
 
-      ctx.font = 'bold 13.5px "Courier New", monospace';
-      ctx.fillStyle = '#9cf0ff';
       const teleLine =
         'TV ADS: #' + String(Math.min(999, payload.tvAdsEndured)).padStart(3, '0') +
         ' | TAPES: #' + String(Math.min(999, payload.tapesListened)).padStart(3, '0') +
         ' | DOSSIERS: #' + String(Math.min(999, payload.leakedDossiers)).padStart(3, '0') +
-        ' | REF CHECKS: #' + String(Math.min(999, payload.bibleQuizzes || 0)).padStart(3, '0');
+        ' | REF CHECKS: #' + String(Math.min(999, payload.bibleQuizzes || 0)).padStart(3, '0') +
+        ' | HACKERS: #' + String(Math.min(999, payload.hackersNailed || 0)).padStart(3, '0');
+      let teleFontSize = 13.5;
+      ctx.font = 'bold ' + teleFontSize + 'px "Courier New", monospace';
+      while (teleFontSize > 10.0 && ctx.measureText(teleLine).width > rw - 28) {
+        teleFontSize -= 0.5;
+        ctx.font = 'bold ' + teleFontSize + 'px "Courier New", monospace';
+      }
+      ctx.fillStyle = '#9cf0ff';
       ctx.fillText(teleLine, rx + 14, 434);
 
       // Clinical Hardcopy Excerpt Box
