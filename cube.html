@@ -13,15 +13,241 @@
       padding: 0;
     }
 
+    :root {
+      /* Stage 0 (Default): Classic P31 Phosphor Green */
+      --bg-stage: #010703;
+      --panel-bg: rgba(1, 16, 8, 0.88);
+      --panel-bg-soft: rgba(1, 14, 7, 0.80);
+      --panel-bg-deep: rgba(0, 26, 12, 0.90);
+      --panel-row-bg: rgba(2, 24, 12, 0.88);
+      --panel-border: rgba(72, 255, 142, 0.54);
+      --panel-border-dim: rgba(68, 240, 134, 0.36);
+      --panel-border-dashed: rgba(75, 255, 145, 0.40);
+      --panel-glow: rgba(20, 255, 100, 0.18);
+      --panel-inset-glow: rgba(10, 255, 90, 0.08);
+      --accent: #3cff82;
+      --accent-2: #fff266;
+      --accent-3: #6ef9ff;
+      --text-bright: #c4ffd9;
+      --text-mid: rgba(135, 248, 175, 0.86);
+      --text-dim: rgba(120, 232, 160, 0.78);
+      --text-glow: rgba(65, 255, 138, 0.65);
+      --btn-bg: rgba(2, 20, 9, 0.86);
+      --btn-hover-bg: rgba(14, 58, 28, 0.92);
+      --btn-active-bg: rgba(18, 80, 38, 0.94);
+      --btn-border: rgba(65, 245, 130, 0.50);
+      --btn-hover-border: #9cffbf;
+      --btn-active-border: #7dffab;
+      --btn-text: #9effc0;
+      --upg-bg: rgba(2, 18, 9, 0.92);
+      --upg-afford-bg: rgba(7, 42, 20, 0.96);
+      --upg-afford-hover-bg: rgba(14, 66, 32, 0.98);
+      --upg-afford-border: #6aff9e;
+      --upg-afford-left: #fff266;
+      --upg-afford-text: #e2ffec;
+      --upg-pulse-a: rgba(72, 255, 145, 0.25);
+      --upg-pulse-b: rgba(105, 255, 175, 0.54);
+      --upg-cost-bg: rgba(0, 12, 6, 0.85);
+      --upg-cost-afford-bg: rgba(58, 46, 0, 0.92);
+      --upg-cost-afford-border: #ffe855;
+      --upg-cost-afford-text: #fff778;
+      --bar-track: rgba(10, 48, 24, 0.92);
+      --bar-fill: linear-gradient(90deg, #1de068 0%, #9affbe 100%);
+      --bar-fill-next: linear-gradient(90deg, #b59400 0%, #fff066 100%);
+      --bar-fill-upg: linear-gradient(90deg, #1de068 0%, #7ef8ff 65%, #fff266 100%);
+      --badge-bg: rgba(3, 20, 10, 0.92);
+      --badge-unlocked-bg: rgba(8, 48, 22, 0.94);
+      --badge-unlocked-border: #75ffab;
+      --badge-unlocked-glow: rgba(65, 255, 140, 0.42);
+      --toast-bg: rgba(2, 28, 13, 0.96);
+      --toast-border: #ffe855;
+      --toast-glow: rgba(255, 232, 70, 0.5);
+      --toast-kicker: #ffe855;
+      --toast-desc: #beffda;
+      --scroll-thumb: rgba(70, 255, 140, 0.50);
+      --scroll-track: rgba(0, 12, 6, 0.50);
+    }
+
+    /* Stage 1 (After Key #1 at 1K): Buck-Fifty Neon Pink / Blue */
+    body.theme-bf-neon {
+      --bg-stage: #050516;
+      --panel-bg: rgba(9, 10, 32, 0.90);
+      --panel-bg-soft: rgba(10, 12, 36, 0.82);
+      --panel-bg-deep: rgba(14, 14, 48, 0.92);
+      --panel-row-bg: rgba(16, 14, 44, 0.88);
+      --panel-border: rgba(46, 228, 255, 0.62);
+      --panel-border-dim: rgba(255, 68, 174, 0.44);
+      --panel-border-dashed: rgba(255, 80, 184, 0.46);
+      --panel-glow: rgba(255, 48, 168, 0.24);
+      --panel-inset-glow: rgba(42, 224, 255, 0.12);
+      --accent: #2ee8ff;
+      --accent-2: #ff4ab8;
+      --accent-3: #78f6ff;
+      --text-bright: #e0f9ff;
+      --text-mid: rgba(160, 235, 255, 0.90);
+      --text-dim: rgba(255, 152, 218, 0.82);
+      --text-glow: rgba(46, 228, 255, 0.72);
+      --btn-bg: rgba(12, 16, 46, 0.88);
+      --btn-hover-bg: rgba(54, 18, 68, 0.94);
+      --btn-active-bg: rgba(16, 56, 88, 0.95);
+      --btn-border: rgba(46, 228, 255, 0.55);
+      --btn-hover-border: #ff5cc2;
+      --btn-active-border: #5cf2ff;
+      --btn-text: #a4f4ff;
+      --upg-bg: rgba(12, 12, 38, 0.93);
+      --upg-afford-bg: rgba(22, 24, 68, 0.96);
+      --upg-afford-hover-bg: rgba(62, 20, 74, 0.98);
+      --upg-afford-border: #38ecff;
+      --upg-afford-left: #ff42b0;
+      --upg-afford-text: #eefcff;
+      --upg-pulse-a: rgba(46, 228, 255, 0.28);
+      --upg-pulse-b: rgba(255, 64, 178, 0.58);
+      --upg-cost-bg: rgba(8, 8, 28, 0.88);
+      --upg-cost-afford-bg: rgba(78, 12, 54, 0.94);
+      --upg-cost-afford-border: #ff5ac0;
+      --upg-cost-afford-text: #ffb8e8;
+      --bar-track: rgba(18, 16, 52, 0.94);
+      --bar-fill: linear-gradient(90deg, #00d8ff 0%, #ff48b8 100%);
+      --bar-fill-next: linear-gradient(90deg, #ff2e9b 0%, #6ef6ff 100%);
+      --bar-fill-upg: linear-gradient(90deg, #00d8ff 0%, #8f5cff 52%, #ff48b8 100%);
+      --badge-bg: rgba(14, 12, 40, 0.93);
+      --badge-unlocked-bg: rgba(16, 40, 72, 0.95);
+      --badge-unlocked-border: #38ecff;
+      --badge-unlocked-glow: rgba(46, 228, 255, 0.50);
+      --toast-bg: rgba(14, 10, 40, 0.96);
+      --toast-border: #ff4ab8;
+      --toast-glow: rgba(255, 64, 180, 0.58);
+      --toast-kicker: #5cf2ff;
+      --toast-desc: #ffd0ee;
+      --scroll-thumb: rgba(48, 228, 255, 0.55);
+      --scroll-track: rgba(10, 8, 30, 0.55);
+    }
+
+    /* Stage 2 (After Key #2 at 100K): Artsy_2000 Logo Chrome (Yellow / White / Pink / Cyan) */
+    body.theme-artsy {
+      --bg-stage: #0c051a;
+      --panel-bg: rgba(24, 9, 38, 0.90);
+      --panel-bg-soft: rgba(26, 10, 42, 0.82);
+      --panel-bg-deep: rgba(38, 12, 54, 0.92);
+      --panel-row-bg: rgba(34, 12, 48, 0.88);
+      --panel-border: rgba(255, 110, 200, 0.66);
+      --panel-border-dim: rgba(255, 232, 102, 0.44);
+      --panel-border-dashed: rgba(88, 230, 255, 0.46);
+      --panel-glow: rgba(255, 92, 194, 0.25);
+      --panel-inset-glow: rgba(255, 228, 96, 0.12);
+      --accent: #ff6ec7;
+      --accent-2: #ffe866;
+      --accent-3: #52e6ff;
+      --text-bright: #fff7e8;
+      --text-mid: rgba(255, 212, 238, 0.92);
+      --text-dim: rgba(132, 234, 255, 0.84);
+      --text-glow: rgba(255, 110, 199, 0.72);
+      --btn-bg: rgba(36, 14, 52, 0.88);
+      --btn-hover-bg: rgba(84, 24, 72, 0.94);
+      --btn-active-bg: rgba(20, 68, 96, 0.95);
+      --btn-border: rgba(255, 116, 204, 0.58);
+      --btn-hover-border: #ffe866;
+      --btn-active-border: #5ceaff;
+      --btn-text: #ffd4ef;
+      --upg-bg: rgba(30, 11, 46, 0.93);
+      --upg-afford-bg: rgba(68, 20, 66, 0.96);
+      --upg-afford-hover-bg: rgba(94, 28, 78, 0.98);
+      --upg-afford-border: #ff7ad0;
+      --upg-afford-left: #ffe866;
+      --upg-afford-text: #fff9ec;
+      --upg-pulse-a: rgba(255, 110, 199, 0.30);
+      --upg-pulse-b: rgba(255, 232, 102, 0.60);
+      --upg-cost-bg: rgba(20, 6, 32, 0.88);
+      --upg-cost-afford-bg: rgba(84, 58, 0, 0.94);
+      --upg-cost-afford-border: #ffe866;
+      --upg-cost-afford-text: #fff7a0;
+      --bar-track: rgba(34, 14, 54, 0.94);
+      --bar-fill: linear-gradient(90deg, #ffe866 0%, #ff6ec7 55%, #4de2ff 100%);
+      --bar-fill-next: linear-gradient(90deg, #ff5eb8 0%, #ffe866 100%);
+      --bar-fill-upg: linear-gradient(90deg, #ffe866 0%, #ffffff 36%, #ff6ec7 70%, #48e0ff 100%);
+      --badge-bg: rgba(28, 10, 44, 0.93);
+      --badge-unlocked-bg: rgba(74, 22, 66, 0.95);
+      --badge-unlocked-border: #ff7ad0;
+      --badge-unlocked-glow: rgba(255, 110, 199, 0.52);
+      --toast-bg: rgba(32, 10, 48, 0.96);
+      --toast-border: #ffe866;
+      --toast-glow: rgba(255, 110, 199, 0.56);
+      --toast-kicker: #ffe866;
+      --toast-desc: #c8f6ff;
+      --scroll-thumb: rgba(255, 110, 199, 0.58);
+      --scroll-track: rgba(20, 6, 34, 0.55);
+    }
+
+    /* Stage 3 (After Key #3 at 10M): Black & White Monochrome Greyscale */
+    body.theme-mono {
+      --bg-stage: #060606;
+      --panel-bg: rgba(14, 14, 14, 0.92);
+      --panel-bg-soft: rgba(16, 16, 16, 0.86);
+      --panel-bg-deep: rgba(26, 26, 26, 0.94);
+      --panel-row-bg: rgba(22, 22, 22, 0.90);
+      --panel-border: rgba(236, 236, 236, 0.64);
+      --panel-border-dim: rgba(185, 185, 185, 0.40);
+      --panel-border-dashed: rgba(200, 200, 200, 0.42);
+      --panel-glow: rgba(255, 255, 255, 0.16);
+      --panel-inset-glow: rgba(255, 255, 255, 0.08);
+      --accent: #ffffff;
+      --accent-2: #e2e2e2;
+      --accent-3: #bdbdbd;
+      --text-bright: #f5f5f5;
+      --text-mid: rgba(220, 220, 220, 0.90);
+      --text-dim: rgba(175, 175, 175, 0.82);
+      --text-glow: rgba(255, 255, 255, 0.55);
+      --btn-bg: rgba(20, 20, 20, 0.90);
+      --btn-hover-bg: rgba(56, 56, 56, 0.95);
+      --btn-active-bg: rgba(74, 74, 74, 0.96);
+      --btn-border: rgba(215, 215, 215, 0.55);
+      --btn-hover-border: #ffffff;
+      --btn-active-border: #ffffff;
+      --btn-text: #e4e4e4;
+      --upg-bg: rgba(18, 18, 18, 0.94);
+      --upg-afford-bg: rgba(42, 42, 42, 0.96);
+      --upg-afford-hover-bg: rgba(66, 66, 66, 0.98);
+      --upg-afford-border: #efefef;
+      --upg-afford-left: #ffffff;
+      --upg-afford-text: #ffffff;
+      --upg-pulse-a: rgba(255, 255, 255, 0.20);
+      --upg-pulse-b: rgba(255, 255, 255, 0.50);
+      --upg-cost-bg: rgba(10, 10, 10, 0.90);
+      --upg-cost-afford-bg: rgba(62, 62, 62, 0.95);
+      --upg-cost-afford-border: #ffffff;
+      --upg-cost-afford-text: #ffffff;
+      --bar-track: rgba(30, 30, 30, 0.95);
+      --bar-fill: linear-gradient(90deg, #888888 0%, #ffffff 100%);
+      --bar-fill-next: linear-gradient(90deg, #666666 0%, #e0e0e0 100%);
+      --bar-fill-upg: linear-gradient(90deg, #707070 0%, #c8c8c8 60%, #ffffff 100%);
+      --badge-bg: rgba(18, 18, 18, 0.94);
+      --badge-unlocked-bg: rgba(46, 46, 46, 0.96);
+      --badge-unlocked-border: #ededed;
+      --badge-unlocked-glow: rgba(255, 255, 255, 0.42);
+      --toast-bg: rgba(18, 18, 18, 0.97);
+      --toast-border: #ffffff;
+      --toast-glow: rgba(255, 255, 255, 0.42);
+      --toast-kicker: #ffffff;
+      --toast-desc: #d4d4d4;
+      --scroll-thumb: rgba(220, 220, 220, 0.52);
+      --scroll-track: rgba(12, 12, 12, 0.55);
+    }
+
+    /* Full strict greyscale treatment inside HUD when Monochrome stage is active */
+    body.theme-mono .crt-hud {
+      filter: grayscale(1);
+    }
+
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #010703;
-      color: #8affae;
+      background: var(--bg-stage);
+      color: var(--text-bright);
       font-family: 'Courier New', Consolas, monospace;
       user-select: none;
       -webkit-user-select: none;
+      transition: background-color 0.65s ease, color 0.5s ease;
     }
 
     body {
@@ -236,24 +462,25 @@
     .hud-title-box {
       width: 100%;
       padding: 8px 12px;
-      background: rgba(1, 14, 7, 0.78);
-      border-left: 3px solid #3cff82;
-      border-top: 1px solid rgba(60, 255, 130, 0.28);
-      border-right: 1px solid rgba(60, 255, 130, 0.22);
-      border-bottom: 1px solid rgba(60, 255, 130, 0.22);
+      background: var(--panel-bg-soft);
+      border-left: 3px solid var(--accent);
+      border-top: 1px solid var(--panel-border-dim);
+      border-right: 1px solid var(--panel-border-dim);
+      border-bottom: 1px solid var(--panel-border-dim);
+      transition: background 0.55s ease, border-color 0.55s ease;
     }
 
     .hud-title {
       font-size: 13.5px;
       font-weight: bold;
-      color: #b8ffd0;
+      color: var(--text-bright);
       letter-spacing: 0.08em;
-      text-shadow: 0 0 8px rgba(60, 255, 130, 0.55);
+      text-shadow: 0 0 8px var(--text-glow);
     }
 
     .hud-subtitle {
       font-size: 11px;
-      color: rgba(120, 232, 160, 0.84);
+      color: var(--text-dim);
       letter-spacing: 0.05em;
       margin-top: 3px;
     }
@@ -269,11 +496,12 @@
 
     .telemetry-panel {
       width: 100%;
-      background: rgba(1, 14, 7, 0.8);
-      border: 1px solid rgba(60, 255, 130, 0.38);
+      background: var(--panel-bg-soft);
+      border: 1px solid var(--panel-border);
       padding: 8px 12px;
       text-align: right;
-      box-shadow: 0 0 14px rgba(15, 255, 95, 0.12);
+      box-shadow: 0 0 14px var(--panel-glow);
+      transition: background 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease;
     }
 
     .tele-row {
@@ -286,22 +514,22 @@
     }
 
     .tele-label {
-      color: rgba(115, 230, 155, 0.8);
+      color: var(--text-dim);
     }
 
     .tele-val {
-      color: #a6ffc5;
+      color: var(--text-bright);
       font-weight: bold;
     }
 
     .tele-val.hot {
-      color: #fff36b;
-      text-shadow: 0 0 8px rgba(255, 235, 70, 0.7);
+      color: var(--accent-2);
+      text-shadow: 0 0 8px var(--toast-glow);
     }
 
     .tele-val.lock {
-      color: #6ef9ff;
-      text-shadow: 0 0 8px rgba(90, 245, 255, 0.75);
+      color: var(--accent-3);
+      text-shadow: 0 0 8px var(--text-glow);
     }
 
     .hud-controls {
@@ -314,9 +542,9 @@
 
     .hud-btn {
       flex: 1 1 auto;
-      background: rgba(2, 20, 9, 0.86);
-      border: 1px solid rgba(65, 245, 130, 0.48);
-      color: #9effc0;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      color: var(--btn-text);
       font-family: inherit;
       font-size: 11.5px;
       font-weight: bold;
@@ -324,18 +552,18 @@
       padding: 6px 8px;
       cursor: pointer;
       text-transform: uppercase;
-      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
 
     .hud-btn:hover {
-      background: rgba(14, 58, 28, 0.9);
-      border-color: #9cffbf;
+      background: var(--btn-hover-bg);
+      border-color: var(--btn-hover-border);
       color: #ffffff;
     }
 
     .hud-btn.is-active {
-      background: rgba(18, 80, 38, 0.92);
-      border-color: #7dffab;
+      background: var(--btn-active-bg);
+      border-color: var(--btn-active-border);
       color: #ffffff;
     }
 
@@ -343,23 +571,24 @@
        CENTRIFUGE UPGRADE LAB (LEFT SIDEBAR — SPEND SPINS ON PHYSICS UPGRADES)
        ========================================================================= */
     @keyframes upgradePulse {
-      0%, 100% { box-shadow: 0 0 8px rgba(72, 255, 145, 0.25); }
-      50% { box-shadow: 0 0 14px rgba(105, 255, 175, 0.52); }
+      0%, 100% { box-shadow: 0 0 8px var(--upg-pulse-a); }
+      50% { box-shadow: 0 0 15px var(--upg-pulse-b); }
     }
 
     .upgrade-panel {
       pointer-events: auto;
       width: 100%;
-      background: rgba(1, 16, 8, 0.88);
-      border: 2px solid rgba(72, 255, 142, 0.5);
-      box-shadow: 0 0 20px rgba(20, 255, 100, 0.16), inset 0 0 12px rgba(10, 255, 90, 0.07);
+      background: var(--panel-bg);
+      border: 2px solid var(--panel-border);
+      box-shadow: 0 0 20px var(--panel-glow), inset 0 0 12px var(--panel-inset-glow);
       padding: 9px 10px;
       display: flex;
       flex-direction: column;
       gap: 6px;
       overflow-y: auto;
       scrollbar-width: thin;
-      scrollbar-color: rgba(70, 255, 140, 0.45) rgba(0, 12, 6, 0.45);
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+      transition: background 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease;
     }
 
     .upgrade-head {
@@ -367,7 +596,7 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 6px;
-      border-bottom: 1px dashed rgba(75, 255, 145, 0.4);
+      border-bottom: 1px dashed var(--panel-border-dashed);
       padding-bottom: 5px;
     }
 
@@ -375,7 +604,7 @@
       font-size: 11px;
       font-weight: bold;
       letter-spacing: 0.08em;
-      color: #b4ffd0;
+      color: var(--text-bright);
       text-transform: uppercase;
       white-space: nowrap;
     }
@@ -383,8 +612,8 @@
     .upgrade-wallet {
       font-size: 12.5px;
       font-weight: bold;
-      color: #fff266;
-      text-shadow: 0 0 8px rgba(255, 235, 70, 0.5);
+      color: var(--accent-2);
+      text-shadow: 0 0 8px var(--toast-glow);
       white-space: nowrap;
     }
 
@@ -397,28 +626,28 @@
     .upgrade-btn {
       width: 100%;
       text-align: left;
-      background: rgba(2, 18, 9, 0.92);
-      border: 1px solid rgba(72, 200, 120, 0.34);
-      border-left: 3px solid rgba(72, 200, 120, 0.48);
+      background: var(--upg-bg);
+      border: 1px solid var(--panel-border-dim);
+      border-left: 3px solid var(--panel-border);
       padding: 6px 8px;
-      color: rgba(152, 224, 178, 0.72);
+      color: var(--text-dim);
       font-family: inherit;
       cursor: not-allowed;
-      transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.08s ease;
     }
 
     .upgrade-btn.is-affordable {
-      background: rgba(7, 42, 20, 0.96);
-      border-color: #6aff9e;
-      border-left-color: #fff266;
-      color: #e2ffec;
+      background: var(--upg-afford-bg);
+      border-color: var(--upg-afford-border);
+      border-left-color: var(--upg-afford-left);
+      color: var(--upg-afford-text);
       cursor: pointer;
       animation: upgradePulse 2.1s ease-in-out infinite;
     }
 
     .upgrade-btn.is-affordable:hover {
-      background: rgba(14, 66, 32, 0.98);
-      border-color: #fff266;
+      background: var(--upg-afford-hover-bg);
+      border-color: var(--accent-2);
       color: #ffffff;
     }
 
@@ -451,7 +680,7 @@
     .upg-lv {
       font-size: 10.5px;
       font-weight: bold;
-      color: #7ef8ff;
+      color: var(--accent-3);
       white-space: nowrap;
     }
 
@@ -465,7 +694,7 @@
     }
 
     .upg-stat {
-      color: rgba(155, 245, 188, 0.9);
+      color: var(--text-mid);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -475,16 +704,16 @@
       font-size: 11px;
       font-weight: bold;
       padding: 1px 5px;
-      background: rgba(0, 12, 6, 0.85);
-      border: 1px solid rgba(110, 210, 145, 0.35);
-      color: rgba(220, 210, 140, 0.72);
+      background: var(--upg-cost-bg);
+      border: 1px solid var(--panel-border-dim);
+      color: var(--text-dim);
       white-space: nowrap;
     }
 
     .upgrade-btn.is-affordable .upg-cost {
-      background: rgba(58, 46, 0, 0.92);
-      border-color: #ffe855;
-      color: #fff778;
+      background: var(--upg-cost-afford-bg);
+      border-color: var(--upg-cost-afford-border);
+      color: var(--upg-cost-afford-text);
     }
 
     .upgrade-btn.is-maxed .upg-cost {
@@ -497,55 +726,55 @@
       margin-top: 4px;
       height: 4px;
       width: 100%;
-      background: rgba(6, 32, 16, 0.95);
-      border: 1px solid rgba(65, 210, 120, 0.26);
+      background: var(--bar-track);
+      border: 1px solid var(--panel-border-dim);
       overflow: hidden;
     }
 
     .upg-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #1de068 0%, #7ef8ff 65%, #fff266 100%);
+      background: var(--bar-fill-upg);
       transition: width 0.16s ease;
     }
 
     .upgrade-foot {
       font-size: 10px;
       line-height: 1.32;
-      color: rgba(135, 238, 174, 0.78);
-      border-top: 1px dashed rgba(75, 255, 145, 0.28);
+      color: var(--text-dim);
+      border-top: 1px dashed var(--panel-border-dashed);
       padding-top: 4px;
     }
 
     .upgrade-foot b {
-      color: #fff266;
+      color: var(--accent-2);
     }
 
     .tele-val.kick {
-      color: #7efffa;
-      text-shadow: 0 0 10px rgba(95, 255, 245, 0.95);
+      color: var(--accent-3);
+      text-shadow: 0 0 10px var(--text-glow);
     }
 
     /* =========================================================================
        RIDICULOUS BUCK-FIFTY IDLE-GAME PANEL (LARGE, CRISP RIGHT SIDEBAR)
        ========================================================================= */
     @keyframes tierPopIn {
-      0% { transform: translateX(18px) scale(0.95); opacity: 0; box-shadow: 0 0 18px rgba(255, 240, 80, 0.9); border-color: #ffff55; }
-      60% { box-shadow: 0 0 16px rgba(255, 240, 80, 0.6); border-color: #ffff77; }
+      0% { transform: translateX(18px) scale(0.95); opacity: 0; box-shadow: 0 0 18px var(--toast-glow); border-color: var(--accent-2); }
+      60% { box-shadow: 0 0 16px var(--toast-glow); border-color: var(--accent-2); }
       100% { transform: translateX(0) scale(1); opacity: 1; }
     }
 
     @keyframes badgeUnlockPop {
-      0% { transform: scale(1.26); box-shadow: 0 0 20px rgba(255, 245, 90, 0.95); }
+      0% { transform: scale(1.26); box-shadow: 0 0 20px var(--toast-glow); }
       100% { transform: scale(1); }
     }
 
     .idle-panel {
       pointer-events: auto;
       width: 100%;
-      background: rgba(1, 16, 8, 0.88);
-      border: 2px solid rgba(72, 255, 142, 0.54);
-      box-shadow: 0 0 24px rgba(20, 255, 100, 0.18), inset 0 0 14px rgba(10, 255, 90, 0.08);
+      background: var(--panel-bg);
+      border: 2px solid var(--panel-border);
+      box-shadow: 0 0 24px var(--panel-glow), inset 0 0 14px var(--panel-inset-glow);
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
@@ -553,11 +782,12 @@
       overflow-y: auto;
       max-height: calc(100vh - 140px);
       scrollbar-width: thin;
-      scrollbar-color: rgba(70, 255, 140, 0.5) rgba(0, 12, 6, 0.5);
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+      transition: background 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease;
     }
 
     .idle-head {
-      border-bottom: 1px dashed rgba(75, 255, 145, 0.42);
+      border-bottom: 1px dashed var(--panel-border-dashed);
       padding-bottom: 7px;
     }
 
@@ -565,7 +795,7 @@
       font-size: 11.5px;
       font-weight: bold;
       letter-spacing: 0.12em;
-      color: rgba(135, 248, 175, 0.86);
+      color: var(--text-mid);
       text-transform: uppercase;
     }
 
@@ -573,37 +803,38 @@
       margin-top: 3px;
       font-size: 14px;
       font-weight: bold;
-      color: #fff266;
+      color: var(--accent-2);
       letter-spacing: 0.05em;
-      text-shadow: 0 0 10px rgba(255, 235, 70, 0.55);
+      text-shadow: 0 0 10px var(--toast-glow);
     }
 
     .idle-hero-odometer {
-      background: rgba(0, 26, 12, 0.9);
-      border: 1px solid rgba(85, 255, 152, 0.56);
+      background: var(--panel-bg-deep);
+      border: 1px solid var(--panel-border);
       padding: 8px 10px;
       text-align: center;
+      transition: background 0.55s ease, border-color 0.55s ease;
     }
 
     .idle-hero-label {
       font-size: 11.5px;
       font-weight: bold;
-      color: rgba(145, 250, 185, 0.9);
+      color: var(--text-mid);
       letter-spacing: 0.12em;
     }
 
     .idle-hero-num {
       font-size: 34px;
       font-weight: bold;
-      color: #c8ffdc;
+      color: var(--text-bright);
       line-height: 1.12;
       letter-spacing: 0.04em;
-      text-shadow: 0 0 14px rgba(65, 255, 138, 0.72);
+      text-shadow: 0 0 14px var(--text-glow);
     }
 
     .idle-hero-sub {
       font-size: 11.5px;
-      color: rgba(130, 245, 172, 0.84);
+      color: var(--text-dim);
       margin-top: 3px;
     }
 
@@ -614,10 +845,11 @@
     }
 
     .idle-tier-row {
-      background: rgba(2, 24, 12, 0.88);
-      border: 1px solid rgba(68, 248, 138, 0.38);
-      border-left: 4px solid #3cff82;
+      background: var(--panel-row-bg);
+      border: 1px solid var(--panel-border-dim);
+      border-left: 4px solid var(--accent);
       padding: 6px 10px;
+      transition: background 0.5s ease, border-color 0.5s ease;
     }
 
     .idle-tier-row.is-new {
@@ -637,7 +869,7 @@
       overflow-y: auto;
       padding-right: 2px;
       scrollbar-width: thin;
-      scrollbar-color: rgba(70, 255, 140, 0.45) rgba(0, 12, 6, 0.45);
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
     }
 
     .idle-tier-top {
@@ -650,7 +882,7 @@
     .idle-tier-name {
       font-size: 13px;
       font-weight: bold;
-      color: #c4ffd9;
+      color: var(--text-bright);
       letter-spacing: 0.03em;
       white-space: nowrap;
       overflow: hidden;
@@ -659,7 +891,7 @@
 
     .idle-tier-tag {
       font-size: 11px;
-      color: rgba(145, 242, 180, 0.78);
+      color: var(--text-dim);
       font-weight: normal;
       margin-left: 4px;
     }
@@ -667,8 +899,8 @@
     .idle-tier-val {
       font-size: 16.5px;
       font-weight: bold;
-      color: #fff478;
-      text-shadow: 0 0 8px rgba(255, 235, 70, 0.5);
+      color: var(--accent-2);
+      text-shadow: 0 0 8px var(--toast-glow);
       white-space: nowrap;
     }
 
@@ -676,25 +908,25 @@
       margin-top: 5px;
       width: 100%;
       height: 6px;
-      background: rgba(10, 48, 24, 0.9);
-      border: 1px solid rgba(65, 230, 128, 0.32);
+      background: var(--bar-track);
+      border: 1px solid var(--panel-border-dim);
       overflow: hidden;
     }
 
     .idle-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #1de068 0%, #9affbe 100%);
+      background: var(--bar-fill);
       transition: width 0.08s linear;
     }
 
     .idle-tier-next {
-      background: rgba(2, 16, 9, 0.8);
-      border: 1px dashed rgba(98, 240, 152, 0.42);
+      background: var(--panel-bg-soft);
+      border: 1px dashed var(--panel-border-dashed);
       padding: 7px 10px;
       font-size: 12px;
       font-weight: bold;
-      color: rgba(148, 245, 184, 0.88);
+      color: var(--text-mid);
     }
 
     .idle-tier-next-top {
@@ -704,7 +936,7 @@
     }
 
     .idle-tier-next .idle-bar-fill {
-      background: linear-gradient(90deg, #b59400 0%, #fff066 100%);
+      background: var(--bar-fill-next);
     }
 
     .idle-claim-btn {
@@ -735,7 +967,7 @@
     }
 
     .idle-badges-section {
-      border-top: 1px dashed rgba(75, 255, 145, 0.4);
+      border-top: 1px dashed var(--panel-border-dashed);
       padding-top: 8px;
     }
 
@@ -746,7 +978,7 @@
       font-size: 12.5px;
       font-weight: bold;
       letter-spacing: 0.08em;
-      color: #b4ffd0;
+      color: var(--text-bright);
       margin-bottom: 7px;
     }
 
@@ -759,28 +991,28 @@
     .idle-badge {
       position: relative;
       height: 54px;
-      background: rgba(3, 20, 10, 0.92);
-      border: 1px solid rgba(72, 215, 125, 0.36);
+      background: var(--badge-bg);
+      border: 1px solid var(--panel-border-dim);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-size: 22px;
       line-height: 1.05;
-      color: rgba(110, 205, 145, 0.65);
+      color: var(--text-dim);
       filter: grayscale(0.85);
       opacity: 0.64;
       cursor: help;
-      transition: transform 0.14s ease, border-color 0.14s ease, opacity 0.2s ease, filter 0.2s ease;
+      transition: transform 0.14s ease, border-color 0.25s ease, background 0.35s ease, opacity 0.2s ease, filter 0.2s ease;
     }
 
     .idle-badge.is-unlocked {
       filter: none;
       opacity: 1;
-      background: rgba(8, 48, 22, 0.94);
-      border: 2px solid #75ffab;
+      background: var(--badge-unlocked-bg);
+      border: 2px solid var(--badge-unlocked-border);
       color: #ffffff;
-      box-shadow: 0 0 11px rgba(65, 255, 140, 0.4), inset 0 0 8px rgba(100, 255, 160, 0.22);
+      box-shadow: 0 0 11px var(--badge-unlocked-glow), inset 0 0 8px var(--panel-inset-glow);
     }
 
     .idle-badge.is-unlocked.is-gold {
@@ -1007,7 +1239,7 @@
 
     .idle-badge:hover {
       transform: scale(1.1);
-      border-color: #fff278;
+      border-color: var(--accent-2);
       opacity: 1;
       z-index: 4;
     }
@@ -1017,23 +1249,23 @@
       font-weight: bold;
       line-height: 1;
       margin-top: 3px;
-      color: #caffdf;
+      color: var(--text-bright);
       letter-spacing: 0.02em;
     }
 
     .idle-badge-detail {
       margin-top: 7px;
       min-height: 44px;
-      background: rgba(0, 20, 10, 0.88);
-      border: 1px solid rgba(72, 240, 132, 0.34);
+      background: var(--panel-bg-deep);
+      border: 1px solid var(--panel-border-dim);
       padding: 7px 9px;
       font-size: 12.5px;
       line-height: 1.38;
-      color: #c4ffda;
+      color: var(--text-bright);
     }
 
     .idle-badge-detail b {
-      color: #fff266;
+      color: var(--accent-2);
     }
 
     /* Slide-in Achievement / Tier Unlock Toast (Bottom-Center above HUD Hint) */
@@ -1042,15 +1274,15 @@
       left: 50%;
       bottom: 54px;
       width: min(410px, calc(100vw - 40px));
-      background: rgba(2, 28, 13, 0.96);
-      border: 2px solid #ffe855;
-      box-shadow: 0 0 24px rgba(255, 232, 70, 0.5), 4px 4px 0 #000000;
+      background: var(--toast-bg);
+      border: 2px solid var(--toast-border);
+      box-shadow: 0 0 24px var(--toast-glow), 4px 4px 0 #000000;
       padding: 10px 14px;
       z-index: 20;
       pointer-events: none;
       opacity: 0;
       transform: translate(-50%, 14px);
-      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.5s ease, border-color 0.5s ease;
     }
 
     .idle-toast.is-show {
@@ -1062,7 +1294,7 @@
       font-size: 11px;
       font-weight: bold;
       letter-spacing: 0.12em;
-      color: #ffe855;
+      color: var(--toast-kicker);
       text-transform: uppercase;
     }
 
@@ -1071,12 +1303,12 @@
       font-weight: bold;
       color: #ffffff;
       margin-top: 3px;
-      text-shadow: 0 0 8px rgba(90, 255, 160, 0.65);
+      text-shadow: 0 0 8px var(--text-glow);
     }
 
     .idle-toast-desc {
       font-size: 12.5px;
-      color: #beffda;
+      color: var(--toast-desc);
       margin-top: 3px;
       line-height: 1.35;
     }
@@ -1431,14 +1663,15 @@
     }
 
     .hud-hint {
-      background: rgba(1, 14, 7, 0.72);
-      border: 1px solid rgba(60, 255, 130, 0.28);
+      background: var(--panel-bg-soft);
+      border: 1px solid var(--panel-border-dim);
       padding: 6px 14px;
       font-size: 11.5px;
       letter-spacing: 0.08em;
-      color: rgba(135, 248, 175, 0.88);
+      color: var(--text-mid);
       text-align: center;
-      text-shadow: 0 0 6px rgba(45, 255, 115, 0.35);
+      text-shadow: 0 0 6px var(--text-glow);
+      transition: background 0.55s ease, border-color 0.55s ease, color 0.5s ease;
     }
 
     #webglFallback {
@@ -1567,7 +1800,7 @@
         <div class="hud-left">
           <div class="hud-title-box">
             <div class="hud-title">PROTOCOL DELTA // BF HYPERCUBE [WEBGL]</div>
-            <div class="hud-subtitle">REAL-TIME P31 PHOSPHOR TELEMETRY &bull; SUB-LEVEL 4</div>
+            <div id="hudSubtitle" class="hud-subtitle">REAL-TIME P31 PHOSPHOR TELEMETRY &bull; SUB-LEVEL 4</div>
           </div>
 
           <div class="telemetry-panel">
@@ -1607,7 +1840,7 @@
             </div>
             <div id="upgradeList" class="upgrade-list"></div>
             <div class="upgrade-foot">
-              Spend spins to tune physics &amp; unlock <b>+26.6%</b> B50 yield per level. Lifetime total never drops!
+              Spend spins to tune physics &amp; unlock <b>+20.1%</b> B50 yield per level. Lifetime total never drops!
             </div>
           </div>
         </div>
@@ -2439,7 +2672,7 @@
       return p;
     }
 
-    // --- Solid Cube & Extruded Letter Program ---
+    // --- Solid Cube & Extruded Letter Program (4 Key-Unlocked Color Themes w/ Smooth Cross-Fade) ---
     const solidProg = createProgram(
       `
       attribute vec3 aPos;
@@ -2466,11 +2699,132 @@
       `
       precision mediump float;
       uniform vec3 uCamPos;
+      uniform float uThemeA;
+      uniform float uThemeB;
+      uniform float uThemeMix;
       varying vec3 vWorldPos;
       varying vec3 vWorldNorm;
       varying vec3 vLocalNorm;
       varying float vMat;
       varying float vLocalY;
+
+      vec3 shadeSolidTheme(float idx, vec3 N, vec3 V, vec3 L, float facing, float ndotl, float depthF) {
+        vec3 H = normalize(L + V);
+        float spec = pow(max(0.0, dot(N, H)), 24.0) * 0.34;
+        float ty = clamp(vLocalY, 0.0, 1.0);
+        float horizon = exp(-pow((ty - 0.36) / 0.11, 2.0));
+        float botGlow = clamp((ty - 0.55) / 0.45, 0.0, 1.0) * 0.55;
+        float rim = pow(1.0 - facing, 3.0) * depthF;
+
+        if (idx < 0.5) {
+          // STAGE 0: Classic P31 Phosphor Green (exact match to generate_bf_cube_gif.py)
+          if (vMat < 0.5) {
+            float baseG = (abs(vLocalNorm.y) > 0.5) ? (52.0 + 85.0 * ndotl) : (34.0 + 72.0 * ndotl);
+            float g = clamp(baseG * (0.38 + 0.62 * depthF), 16.0, 175.0) / 255.0;
+            vec3 c = vec3(g * 0.14, g, g * 0.30);
+            c += vec3(rim * 0.036, rim * 0.12, rim * 0.066);
+            return c;
+          } else if (vMat < 1.5) {
+            float lum = clamp(0.16 + 0.76 * horizon + botGlow, 0.14, 1.0) * (0.65 + 0.35 * min(1.0, facing * 1.4));
+            return vec3(lum * (50.0 / 255.0), lum * (215.0 / 255.0), lum * (84.0 / 255.0))
+                 + vec3(spec * 0.45, spec, spec * 0.65);
+          } else if (vMat < 2.5) {
+            float s = 0.72 + 0.38 * ndotl;
+            return vec3(14.0, 106.0, 40.0) / 255.0 * s * (0.45 + 0.55 * depthF);
+          } else {
+            float s = 0.70 + 0.30 * ndotl;
+            return vec3(10.0, 78.0, 30.0) / 255.0 * s * (0.45 + 0.55 * depthF);
+          }
+        } else if (idx < 1.5) {
+          // STAGE 1 (After Key #1): Buck-Fifty Neon Pink / Blue (matching buck_fifty_cube_icon.png)
+          float split = clamp(0.50 + vWorldPos.x * 0.44 - vWorldPos.y * 0.22, 0.0, 1.0);
+          vec3 neonCyan = vec3(0.08, 0.90, 1.00);
+          vec3 neonPink = vec3(1.00, 0.20, 0.62);
+          vec3 neonSplit = mix(neonCyan, neonPink, split);
+
+          if (vMat < 0.5) {
+            float lum = clamp(((abs(vLocalNorm.y) > 0.5) ? (0.28 + 0.46 * ndotl) : (0.18 + 0.40 * ndotl)) * (0.42 + 0.58 * depthF), 0.10, 0.82);
+            vec3 baseNavy = mix(vec3(0.06, 0.14, 0.36), vec3(0.26, 0.07, 0.30), split);
+            vec3 c = mix(baseNavy, neonSplit * 0.78, lum * 0.68);
+            c += neonSplit * (rim * 0.34);
+            return c;
+          } else if (vMat < 1.5) {
+            // Glossy royal-indigo metallic B/F with electric cyan upper horizon & magenta lower reflection
+            vec3 topSky = mix(vec3(0.10, 0.22, 0.58), vec3(0.32, 0.96, 1.00), smoothstep(0.05, 0.36, ty));
+            vec3 lowMag = mix(vec3(0.10, 0.12, 0.40), vec3(0.82, 0.20, 0.68), smoothstep(0.45, 0.98, ty));
+            vec3 baseGrad = (ty < 0.40) ? topSky : lowMag;
+            vec3 c = baseGrad * (0.64 + 0.40 * min(1.0, facing * 1.35));
+            c += vec3(0.45, 0.96, 1.00) * (horizon * 0.42);
+            c += mix(vec3(0.45, 0.96, 1.00), vec3(1.00, 0.48, 0.82), split) * (spec * 1.15);
+            return c;
+          } else if (vMat < 2.5) {
+            float s = 0.65 + 0.45 * ndotl;
+            return mix(vec3(0.06, 0.54, 0.76), vec3(0.72, 0.14, 0.48), split) * s * (0.48 + 0.52 * depthF);
+          } else {
+            float s = 0.62 + 0.36 * ndotl;
+            return mix(vec3(0.04, 0.32, 0.52), vec3(0.48, 0.08, 0.36), split) * s * (0.48 + 0.52 * depthF);
+          }
+        } else if (idx < 2.5) {
+          // STAGE 2 (After Key #2): Artsy_2000 Logo Chrome (Yellow -> White -> Hot Pink + Electric Cyan 3D Depth!)
+          if (vMat < 0.5) {
+            // Iconic electric sky-cyan 3D extrusion frame with warm pink/gold subtle rim
+            float lum = clamp(((abs(vLocalNorm.y) > 0.5) ? (0.34 + 0.48 * ndotl) : (0.22 + 0.42 * ndotl)) * (0.45 + 0.55 * depthF), 0.12, 0.90);
+            vec3 deepCyan = vec3(0.06, 0.24, 0.48);
+            vec3 brightCyan = vec3(0.24, 0.84, 0.98);
+            vec3 c = mix(deepCyan, brightCyan, lum);
+            vec3 warmRim = mix(vec3(1.0, 0.88, 0.38), vec3(1.0, 0.40, 0.78), clamp(0.5 - vWorldPos.y * 0.45, 0.0, 1.0));
+            c += warmRim * (rim * 0.28);
+            return c;
+          } else if (vMat < 1.5) {
+            // Signature Artsy_2000 chrome sunset vertical gradient:
+            // sunny yellow top -> blinding white horizon -> deep magenta valley -> bright pink bottom!
+            vec3 cTopYel = vec3(1.00, 0.88, 0.30);
+            vec3 cCream  = vec3(1.00, 0.99, 0.92);
+            vec3 cDeepMg = vec3(0.60, 0.10, 0.44);
+            vec3 cHotPnk = vec3(0.99, 0.40, 0.76);
+            vec3 cSoftPk = vec3(1.00, 0.68, 0.88);
+            vec3 grad;
+            if (ty < 0.33) {
+              grad = mix(cTopYel, cCream, smoothstep(0.02, 0.33, ty));
+            } else if (ty < 0.44) {
+              grad = mix(cCream, cDeepMg, smoothstep(0.35, 0.44, ty));
+            } else if (ty < 0.76) {
+              grad = mix(cDeepMg, cHotPnk, smoothstep(0.44, 0.76, ty));
+            } else {
+              grad = mix(cHotPnk, cSoftPk, smoothstep(0.76, 1.00, ty));
+            }
+            vec3 c = grad * (0.72 + 0.30 * min(1.0, facing * 1.35));
+            c += vec3(1.00, 0.98, 0.90) * (spec * 1.05);
+            return c;
+          } else if (vMat < 2.5) {
+            // Electric turquoise-cyan 3D letter side wall (exact Artsy_2000 logo bevel extrusion!)
+            float s = 0.68 + 0.42 * ndotl;
+            return mix(vec3(0.08, 0.46, 0.72), vec3(0.32, 0.90, 1.00), clamp(ndotl * 0.85 + 0.15, 0.0, 1.0)) * s * (0.50 + 0.50 * depthF);
+          } else {
+            float s = 0.64 + 0.34 * ndotl;
+            return vec3(0.07, 0.38, 0.62) * s * (0.48 + 0.52 * depthF);
+          }
+        } else {
+          // STAGE 3 (After Key #3): Pure Black & White Monochrome Greyscale P4 CRT
+          if (vMat < 0.5) {
+            float baseG = (abs(vLocalNorm.y) > 0.5) ? (58.0 + 96.0 * ndotl) : (38.0 + 82.0 * ndotl);
+            float g = clamp(baseG * (0.38 + 0.62 * depthF), 18.0, 195.0) / 255.0;
+            float v = g + rim * 0.22;
+            return vec3(v);
+          } else if (vMat < 1.5) {
+            float lum = clamp(0.15 + 0.78 * horizon + botGlow * 0.95, 0.14, 1.0) * (0.65 + 0.35 * min(1.0, facing * 1.4));
+            float v = clamp(lum * 0.88 + spec * 1.05, 0.0, 1.0);
+            return vec3(v);
+          } else if (vMat < 2.5) {
+            float s = (0.70 + 0.38 * ndotl) * (0.45 + 0.55 * depthF);
+            return vec3(0.34 * s);
+          } else {
+            float s = (0.68 + 0.30 * ndotl) * (0.45 + 0.55 * depthF);
+            return vec3(0.24 * s);
+          }
+        }
+      }
+
       void main() {
         vec3 N = normalize(vWorldNorm);
         vec3 V = normalize(uCamPos - vWorldPos);
@@ -2479,40 +2833,16 @@
         float ndotl = max(0.0, dot(N, L));
         float depthF = clamp((vWorldPos.z + 1.35) / 2.70, 0.22, 1.0);
 
-        vec3 col;
-        if (vMat < 0.5) {
-          // Hollow cube beam face (exact match to generate_bf_cube_gif.py)
-          float baseG = (abs(vLocalNorm.y) > 0.5) ? (52.0 + 85.0 * ndotl) : (34.0 + 72.0 * ndotl);
-          float g = clamp(baseG * (0.38 + 0.62 * depthF), 16.0, 175.0) / 255.0;
-          col = vec3(g * 0.14, g, g * 0.30);
-          // Subtle fresnel phosphor rim
-          float rim = pow(1.0 - facing, 3.0) * 0.12 * depthF;
-          col += vec3(rim * 0.3, rim, rim * 0.55);
-        } else if (vMat < 1.5) {
-          // Extruded B/F chrome-phosphor front face
-          float ty = clamp(vLocalY, 0.0, 1.0);
-          float horizon = exp(-pow((ty - 0.36) / 0.11, 2.0));
-          float botGlow = clamp((ty - 0.55) / 0.45, 0.0, 1.0) * 0.55;
-          float lum = clamp(0.16 + 0.76 * horizon + botGlow, 0.14, 1.0) * (0.65 + 0.35 * min(1.0, facing * 1.4));
-          // Specular glint on chrome letter when dragging fast
-          vec3 H = normalize(L + V);
-          float spec = pow(max(0.0, dot(N, H)), 24.0) * 0.32;
-          col = vec3(lum * (50.0 / 255.0), lum * (215.0 / 255.0), lum * (84.0 / 255.0)) + vec3(spec * 0.45, spec, spec * 0.65);
-        } else if (vMat < 2.5) {
-          // Extruded outer letter side wall
-          float s = 0.72 + 0.38 * ndotl;
-          col = vec3(14.0, 106.0, 40.0) / 255.0 * s * (0.45 + 0.55 * depthF);
-        } else {
-          // Extruded hole inner side wall
-          float s = 0.70 + 0.30 * ndotl;
-          col = vec3(10.0, 78.0, 30.0) / 255.0 * s * (0.45 + 0.55 * depthF);
-        }
+        vec3 colA = shadeSolidTheme(uThemeA, N, V, L, facing, ndotl, depthF);
+        vec3 col = (uThemeMix > 0.001)
+          ? mix(colA, shadeSolidTheme(uThemeB, N, V, L, facing, ndotl, depthF), uThemeMix)
+          : colA;
         gl_FragColor = vec4(col, 1.0);
       }
       `
     );
 
-    // --- Glowing Wireframe Edge Program ---
+    // --- Glowing Wireframe Edge Program (4 Key-Unlocked Color Themes) ---
     const lineProg = createProgram(
       `
       attribute vec3 aPos;
@@ -2537,28 +2867,54 @@
       precision mediump float;
       uniform vec3 uCamPos;
       uniform float uGlowBoost;
+      uniform float uThemeA;
+      uniform float uThemeB;
+      uniform float uThemeMix;
       varying vec3 vWorldPos;
       varying vec3 vFaceNorm;
       varying float vKind;
+
+      vec3 shadeLineTheme(float idx, float df, float front) {
+        if (idx < 0.5) {
+          // STAGE 0: Classic P31 Green
+          if (vKind > 1.5) return vec3(175.0, 255.0, 200.0) / 255.0 * (0.72 + 0.28 * df);
+          if (vKind > 0.8 && front > 0.5) return vec3(135.0, 255.0, 165.0) / 255.0 * df;
+          if (vKind > 0.5 && front > 0.5) return vec3(95.0, 235.0, 130.0) / 255.0 * df;
+          return vec3(42.0, 180.0, 74.0) / 255.0 * df;
+        } else if (idx < 1.5) {
+          // STAGE 1: Buck-Fifty Neon Cyan-to-Hot-Pink split edges
+          float split = clamp(0.50 + vWorldPos.x * 0.46 - vWorldPos.y * 0.22, 0.0, 1.0);
+          vec3 hi = mix(vec3(0.58, 1.00, 1.00), vec3(1.00, 0.45, 0.80), split);
+          vec3 mid = mix(vec3(0.22, 0.90, 1.00), vec3(1.00, 0.28, 0.68), split);
+          vec3 back = mix(vec3(0.12, 0.55, 0.82), vec3(0.75, 0.14, 0.50), split);
+          if (vKind > 1.5) return mix(hi, vec3(1.0), 0.25) * (0.76 + 0.24 * df);
+          if (vKind > 0.8 && front > 0.5) return hi * df;
+          if (vKind > 0.5 && front > 0.5) return mid * df;
+          return back * df;
+        } else if (idx < 2.5) {
+          // STAGE 2: Artsy_2000 Logo (Champagne-white letter rims + electric cyan/pink frame edges)
+          if (vKind > 1.5) return vec3(1.00, 0.97, 0.84) * (0.76 + 0.24 * df);
+          if (vKind > 0.8 && front > 0.5) return vec3(0.45, 0.96, 1.00) * df;
+          if (vKind > 0.5 && front > 0.5) return vec3(1.00, 0.54, 0.84) * df;
+          return vec3(0.22, 0.68, 0.88) * df;
+        } else {
+          // STAGE 3: Pure Monochrome White/Silver Greyscale
+          if (vKind > 1.5) return vec3(0.98) * (0.75 + 0.25 * df);
+          if (vKind > 0.8 && front > 0.5) return vec3(0.92) * df;
+          if (vKind > 0.5 && front > 0.5) return vec3(0.72) * df;
+          return vec3(0.42) * df;
+        }
+      }
+
       void main() {
         float df = clamp((vWorldPos.z + 1.35) / 2.70, 0.28, 1.0);
         vec3 V = normalize(uCamPos - vWorldPos);
         float front = (length(vFaceNorm) > 0.1) ? step(0.0, dot(normalize(vFaceNorm), V)) : 0.0;
 
-        vec3 col;
-        if (vKind > 1.5) {
-          // Glowing bevel rim on B & F front outlines
-          col = vec3(175.0, 255.0, 200.0) / 255.0 * (0.72 + 0.28 * df);
-        } else if (vKind > 0.8 && front > 0.5) {
-          // Bright front outer cube frame edges
-          col = vec3(135.0, 255.0, 165.0) / 255.0 * df;
-        } else if (vKind > 0.5 && front > 0.5) {
-          // Front inner window edges
-          col = vec3(95.0, 235.0, 130.0) / 255.0 * df;
-        } else {
-          // Back / recessed cube edges
-          col = vec3(42.0, 180.0, 74.0) / 255.0 * df;
-        }
+        vec3 colA = shadeLineTheme(uThemeA, df, front);
+        vec3 col = (uThemeMix > 0.001)
+          ? mix(colA, shadeLineTheme(uThemeB, df, front), uThemeMix)
+          : colA;
         col *= (1.0 + uGlowBoost * 0.28);
         gl_FragColor = vec4(col, 1.0);
       }
@@ -2625,17 +2981,50 @@
       uniform float uScanlines;
       uniform float uTime;
       uniform float uSpinEnergy;
+      uniform float uThemeA;
+      uniform float uThemeB;
+      uniform float uThemeMix;
       varying vec2 vUv;
+
+      vec3 shadeBgTheme(float idx, vec2 centered, float r2, float bgGlow) {
+        if (idx < 0.5) {
+          // Stage 0: Classic Emerald-Black CRT
+          vec3 b = vec3(1.0, 7.0, 3.0) / 255.0;
+          b += vec3(0.008, 0.085 + 0.03 * uSpinEnergy, 0.028 + 0.015 * uSpinEnergy) * bgGlow;
+          return b;
+        } else if (idx < 1.5) {
+          // Stage 1: Buck-Fifty Cyber-Navy w/ split Cyan (left) + Neon Pink (right) radial aura
+          vec3 b = vec3(5.0, 5.0, 22.0) / 255.0;
+          float side = clamp(0.5 + centered.x * 1.15, 0.0, 1.0);
+          vec3 aura = mix(vec3(0.018, 0.095, 0.135), vec3(0.140, 0.020, 0.095), side);
+          b += aura * (1.0 + 0.35 * uSpinEnergy) * bgGlow;
+          return b;
+        } else if (idx < 2.5) {
+          // Stage 2: Artsy_2000 Synthwave Plum w/ Sunset Pink-Gold-Cyan radial aura
+          vec3 b = vec3(12.0, 5.0, 26.0) / 255.0;
+          float vert = clamp(0.5 - centered.y * 1.4, 0.0, 1.0);
+          vec3 aura = mix(vec3(0.135, 0.080, 0.030), vec3(0.135, 0.028, 0.105), vert);
+          aura += vec3(0.010, 0.045, 0.075) * clamp(1.0 - abs(centered.y) * 2.0, 0.0, 1.0);
+          b += aura * (1.0 + 0.32 * uSpinEnergy) * bgGlow;
+          return b;
+        } else {
+          // Stage 3: Pure Obsidian Black & White Silver CRT
+          vec3 b = vec3(6.0, 6.0, 6.0) / 255.0;
+          b += vec3(0.082 + 0.028 * uSpinEnergy) * bgGlow;
+          return b;
+        }
+      }
+
       void main() {
         vec2 centered = (vUv - 0.5) * vec2(uRes.x / max(1.0, uRes.y), 1.0);
         float r2 = dot(centered, centered);
-
-        // Deep emerald-black CRT backdrop + radial phosphor glow behind the cube (matches GIF!)
-        vec3 bg = vec3(1.0, 7.0, 3.0) / 255.0;
         float bgGlow = exp(-r2 * 3.6);
-        bg += vec3(0.008, 0.085 + 0.03 * uSpinEnergy, 0.028 + 0.015 * uSpinEnergy) * bgGlow;
 
-        // Subtle dark phosphor floor/ambient grid ticks
+        vec3 bgA = shadeBgTheme(uThemeA, centered, r2, bgGlow);
+        vec3 bg = (uThemeMix > 0.001)
+          ? mix(bgA, shadeBgTheme(uThemeB, centered, r2, bgGlow), uThemeMix)
+          : bgA;
+
         vec3 sceneCol = texture2D(uScene, vUv).rgb;
         vec3 bloomCol = texture2D(uBloom, vUv).rgb;
         float mask = step(0.004, sceneCol.r + sceneCol.g + sceneCol.b);
@@ -2754,21 +3143,23 @@
     let scanlinesEnabled = true;
 
     // =========================================================================
-    // 5A. CENTRIFUGE PHYSICS PARAMETERS & EXPONENTIAL UPGRADE ECONOMY
+    // 5A. CENTRIFUGE PHYSICS PARAMETERS & 15-MINUTE EXPONENTIAL UPGRADE ECONOMY
     // =========================================================================
-    const MAX_UPGRADE_LV = 12;
-    const YIELD_PER_LEVEL = 1.266; // +26.6% B50 creative spin yield per upgrade level (48 lvs -> ~82.5Kx)
+    const MAX_UPGRADE_LV = 15;
+    const YIELD_PER_LEVEL = 1.201; // +20.1% B50 creative spin yield per upgrade level (60 lvs -> ~59.2Kx)
 
-    // Calibrated across 12 strategies + theoretical 100%-saturated bound:
-    // - Starts very sluggish (50 RPM cap, 3.60/s dry drag, 0.16x whip torque, no auto-whip)
-    // - Strictly caps physical cube speed at 1,250 RPM at Lv 12 (just past the 1,200+ RPM badge)
-    // - Exponential upgrade costs ensure ~5 minutes straight to reach the final 10M Steam Key
-    //   regardless of upgrade path, while making the 100M Godhead tier cleanly achievable.
+    // Calibrated across 13 player strategies + theoretical 100%-saturated speedrun bound:
+    // - Starts sluggish (50 RPM cap, 3.60/s dry drag, 0.16x whip torque, no auto-whip)
+    // - Strictly caps physical cube speed at 1,250 RPM at Lv 15 (just past the 1,200+ RPM badge)
+    // - 15-level smooth exponential ladder targets ~15 minutes of active play to unlock all 3 Steam Keys:
+    //     * Key #1 (1K spins -> Buck-Fifty Neon Pink/Blue):  ~5:15 active
+    //     * Key #2 (100K spins -> Artsy_2000 Logo Chrome):   ~9:50 active
+    //     * Key #3 (10M spins -> Black/White Monochrome):   ~15:15 active (~13m vigorous, ~18.5m casual)
     const UPGRADE_TABLES = {
-      speed:  [50, 85, 130, 185, 250, 330, 425, 535, 660, 795, 940, 1095, 1250],
-      lube:   [3.60, 2.75, 2.10, 1.60, 1.22, 0.92, 0.68, 0.50, 0.36, 0.25, 0.17, 0.12, 0.08],
-      torque: [0.16, 0.24, 0.34, 0.47, 0.64, 0.85, 1.12, 1.45, 1.85, 2.32, 2.86, 3.46, 4.10],
-      auto:   [0.00, 0.60, 1.10, 1.65, 2.25, 2.95, 3.70, 4.55, 5.45, 6.45, 7.55, 8.75, 10.00]
+      speed:  [50, 75, 105, 145, 190, 245, 310, 385, 470, 565, 670, 785, 910, 1045, 1180, 1250],
+      lube:   [3.60, 2.95, 2.40, 1.95, 1.58, 1.28, 1.02, 0.80, 0.62, 0.48, 0.36, 0.27, 0.20, 0.14, 0.10, 0.08],
+      torque: [0.16, 0.22, 0.29, 0.38, 0.49, 0.62, 0.78, 0.98, 1.22, 1.50, 1.84, 2.24, 2.70, 3.22, 3.70, 4.10],
+      auto:   [0.00, 0.45, 0.85, 1.30, 1.80, 2.35, 2.95, 3.60, 4.30, 5.05, 5.85, 6.70, 7.60, 8.55, 9.35, 10.00]
     };
 
     const fmtInt = (n) => Math.floor(n).toLocaleString("en-US");
@@ -2794,9 +3185,9 @@
         hotkey: "1",
         icon: "&#9889;",
         name: "RPM GOVERNOR",
-        baseCost: 12,
-        growth: 3.43,
-        tip: "Raises physical max speed limiter (up to 1,250 RPM hard cap) & +26.6% B50 yield. [Key 1]",
+        baseCost: 16,
+        growth: 2.75,
+        tip: "Raises physical max speed limiter (up to 1,250 RPM hard cap) & +20.1% B50 yield. [Key 1]",
         fmtCur: (lv) => `${fmtInt(UPGRADE_TABLES.speed[lv])} RPM`,
         fmtNext: (lv) => `${fmtInt(UPGRADE_TABLES.speed[lv + 1])} RPM`
       },
@@ -2805,9 +3196,9 @@
         hotkey: "2",
         icon: "&#128167;",
         name: "WHEEL LUBE",
-        baseCost: 13,
-        growth: 3.43,
-        tip: "Lowers rotational bearing friction & resistance so spins coast longer & +26.6% B50 yield. [Key 2]",
+        baseCost: 18,
+        growth: 2.75,
+        tip: "Lowers rotational bearing friction & resistance so spins coast longer & +20.1% B50 yield. [Key 2]",
         fmtCur: (lv) => `${UPGRADE_TABLES.lube[lv].toFixed(2)}/s`,
         fmtNext: (lv) => `${UPGRADE_TABLES.lube[lv + 1].toFixed(2)}/s`
       },
@@ -2816,9 +3207,9 @@
         hotkey: "3",
         icon: "&#128170;",
         name: "WHIP TORQUE",
-        baseCost: 10,
-        growth: 3.43,
-        tip: "Increases acceleration per manual & auto whip kick & +26.6% B50 yield. [Key 3]",
+        baseCost: 14,
+        growth: 2.75,
+        tip: "Increases acceleration per manual & auto whip kick & +20.1% B50 yield. [Key 3]",
         fmtCur: (lv) => `${UPGRADE_TABLES.torque[lv].toFixed(2)}x`,
         fmtNext: (lv) => `${UPGRADE_TABLES.torque[lv + 1].toFixed(2)}x`
       },
@@ -2827,11 +3218,11 @@
         hotkey: "4",
         icon: "&#129302;",
         name: "AUTO-WHIPPER",
-        baseCost: 18,
-        growth: 3.46,
-        tip: "Automated pneumatic whip kicks at rising frequency & +26.6% B50 yield. [Key 4]",
-        fmtCur: (lv) => lv === 0 ? "OFF" : `${UPGRADE_TABLES.auto[lv].toFixed(1)}/s`,
-        fmtNext: (lv) => `${UPGRADE_TABLES.auto[lv + 1].toFixed(1)}/s`
+        baseCost: 24,
+        growth: 2.77,
+        tip: "Automated pneumatic whip kicks at rising frequency & +20.1% B50 yield. [Key 4]",
+        fmtCur: (lv) => lv === 0 ? "OFF" : `${UPGRADE_TABLES.auto[lv].toFixed(2)}/s`,
+        fmtNext: (lv) => `${UPGRADE_TABLES.auto[lv + 1].toFixed(2)}/s`
       }
     ];
 
@@ -2868,11 +3259,11 @@
     }
     function getResistLabel(lv) {
       if (lv <= 1) return "DRY";
-      if (lv <= 3) return "RUSTY";
-      if (lv <= 5) return "OILED";
-      if (lv <= 7) return "SLICK";
-      if (lv <= 9) return "TEFLON";
-      if (lv <= 11) return "MAG-LEV";
+      if (lv <= 4) return "RUSTY";
+      if (lv <= 7) return "OILED";
+      if (lv <= 10) return "SLICK";
+      if (lv <= 12) return "TEFLON";
+      if (lv <= 14) return "MAG-LEV";
       return "ZERO-G";
     }
     function clampOmegaToGovernor() {
@@ -3503,6 +3894,89 @@
       });
     }
 
+    // =========================================================================
+    // 5C. 4-STAGE KEY-UNLOCKED COLOR THEMES (GREEN -> BF NEON -> ARTSY -> MONO)
+    // =========================================================================
+    const THEME_CONFIGS = [
+      {
+        cls: "",
+        name: "P31 PHOSPHOR GREEN",
+        subtitle: "REAL-TIME P31 PHOSPHOR TELEMETRY \u2022 SUB-LEVEL 4",
+        radar: {
+          hoverCore: "88, 255, 148", hoverRing: "60, 255, 130", hoverHot: "225, 255, 235",
+          dragCore: "125, 255, 245", dragRing: "80, 255, 225", dragHot: "255, 255, 170",
+          tetherEnd: "255, 240, 110", flash: "255, 255, 175", shock: "95, 255, 245", tagBg: "1, 18, 12"
+        }
+      },
+      {
+        cls: "theme-bf-neon",
+        name: "BUCK-FIFTY NEON PINK/BLUE",
+        subtitle: "BUCK-FIFTY NEON MATRIX [KEY #1] \u2022 SUB-LEVEL 4",
+        radar: {
+          hoverCore: "55, 238, 255", hoverRing: "35, 220, 255", hoverHot: "225, 252, 255",
+          dragCore: "255, 78, 188", dragRing: "255, 45, 165", dragHot: "255, 224, 245",
+          tetherEnd: "255, 80, 195", flash: "120, 248, 255", shock: "255, 75, 190", tagBg: "14, 8, 36"
+        }
+      },
+      {
+        cls: "theme-artsy",
+        name: "ARTSY_2000 LOGO CHROME",
+        subtitle: "ARTSY_2000 SYNTHWAVE CHROME [KEY #2] \u2022 SUB-LEVEL 4",
+        radar: {
+          hoverCore: "255, 226, 92", hoverRing: "255, 112, 200", hoverHot: "255, 252, 224",
+          dragCore: "255, 110, 212", dragRing: "72, 232, 255", dragHot: "255, 246, 178",
+          tetherEnd: "80, 235, 255", flash: "255, 244, 155", shock: "255, 110, 202", tagBg: "28, 8, 42"
+        }
+      },
+      {
+        cls: "theme-mono",
+        name: "MONOCHROME GREYSCALE",
+        subtitle: "MONOCHROME P4 GREYSCALE [KEY #3] \u2022 SUB-LEVEL 4",
+        radar: {
+          hoverCore: "218, 218, 218", hoverRing: "185, 185, 185", hoverHot: "255, 255, 255",
+          dragCore: "255, 255, 255", dragRing: "228, 228, 228", dragHot: "255, 255, 255",
+          tetherEnd: "220, 220, 220", flash: "255, 255, 255", shock: "240, 240, 240", tagBg: "18, 18, 18"
+        }
+      }
+    ];
+
+    const hudSubtitleEl = document.getElementById("hudSubtitle");
+    let currentThemeStage = 0;
+    let themeFrom = 0;
+    let themeTo = 0;
+    let themeMix = 1.0;
+
+    function computeKeyThemeStage() {
+      if (unlockedBadges.has("b10m")) return 3;
+      if (unlockedBadges.has("b100k")) return 2;
+      if (unlockedBadges.has("b1k")) return 1;
+      return 0;
+    }
+
+    function applyColorThemeStage(stage, instant) {
+      const clamped = Math.max(0, Math.min(3, stage | 0));
+      const cfg = THEME_CONFIGS[clamped];
+      if (clamped !== currentThemeStage || instant) {
+        if (instant) {
+          themeFrom = clamped;
+          themeTo = clamped;
+          themeMix = 1.0;
+        } else {
+          themeFrom = currentThemeStage;
+          themeTo = clamped;
+          themeMix = 0.0;
+        }
+        currentThemeStage = clamped;
+      }
+      document.body.classList.remove("theme-bf-neon", "theme-artsy", "theme-mono");
+      if (cfg.cls) document.body.classList.add(cfg.cls);
+      if (hudSubtitleEl) hudSubtitleEl.textContent = cfg.subtitle;
+    }
+
+    function syncKeyColorTheme(instant) {
+      applyColorThemeStage(computeKeyThemeStage(), !!instant);
+    }
+
     function addSpinRadians(rad, currentRpm, bypassYield) {
       if (rad > 0) {
         const mult = bypassYield ? 1 : getYieldMultiplier();
@@ -3549,6 +4023,7 @@
       if (newlyUnlockedBadge) {
         idleBadgeCountEl.textContent = `${unlockedBadges.size} / ${IDLE_BADGES.length}`;
         idleBadgeDetailEl.innerHTML = `<b>${newlyUnlockedBadge.title}:</b> ${newlyUnlockedBadge.desc}`;
+        syncKeyColorTheme(false);
         showIdleToast(
           typeof newlyUnlockedBadge.steamTier === "number" ? "STEAM KEY BADGE UNLOCKED!" : "ACHIEVEMENT UNLOCKED!",
           newlyUnlockedBadge.title,
@@ -3644,6 +4119,7 @@
         }
         idleBadgeCountEl.textContent = `${unlockedBadges.size} / ${IDLE_BADGES.length}`;
       } catch (_) {}
+      syncKeyColorTheme(true);
     })();
 
     function fmtMult(m) {
@@ -3764,7 +4240,9 @@
         totalBadges: IDLE_BADGES.length,
         popupOpen: dlBackdropEl.classList.contains("is-open"),
         activePopupSteamTier: activePopupSteamBadge ? activePopupSteamBadge.steamTier : null,
-        displayedCode: activePopupSteamBadge ? steamCodeValEl.textContent : null
+        displayedCode: activePopupSteamBadge ? steamCodeValEl.textContent : null,
+        themeStage: currentThemeStage,
+        themeName: THEME_CONFIGS[currentThemeStage].name
       })
     };
 
@@ -3801,6 +4279,8 @@
     function drawRadarBlip(timeSec, viewProj) {
       hudCtx.clearRect(0, 0, hudCanvas.width, hudCanvas.height);
 
+      const rPal = THEME_CONFIGS[currentThemeStage].radar;
+
       // Subtle pneumatic Auto-Whipper shockwave pulse centered on the cube!
       if (autoWhipFlash > 0.03) {
         const centerSp = projectPointToScreen([0, 0, 0], viewProj, cssW, cssH);
@@ -3811,7 +4291,7 @@
           const r = 96 + p * 112;
           hudCtx.beginPath();
           hudCtx.arc(centerSp.x, centerSp.y, r, 0, Math.PI * 2);
-          hudCtx.strokeStyle = `rgba(95, 255, 245, ${(autoWhipFlash * 0.38).toFixed(3)})`;
+          hudCtx.strokeStyle = `rgba(${rPal.shock}, ${(autoWhipFlash * 0.38).toFixed(3)})`;
           hudCtx.lineWidth = 2.2 * autoWhipFlash + 0.6;
           hudCtx.stroke();
           hudCtx.restore();
@@ -3847,10 +4327,10 @@
       const dragAmt = Math.max(0, Math.min(1, blipIntensity - 1.0));
       const baseAlpha = Math.min(1, blipIntensity) * (isBackface ? 0.52 : 1.0);
 
-      // Core radar color transitions from bright CRT emerald-mint (hover) -> intense electric cyan-lime (drag lock!)
-      const coreRgb = dragging ? "125, 255, 245" : "88, 255, 148";
-      const ringRgb = dragging ? "80, 255, 225" : "60, 255, 130";
-      const hotRgb = dragging ? "255, 255, 170" : "225, 255, 235";
+      // Theme-aware radar color (hover -> intense drag lock!)
+      const coreRgb = dragging ? rPal.dragCore : rPal.hoverCore;
+      const ringRgb = dragging ? rPal.dragRing : rPal.hoverRing;
+      const hotRgb = dragging ? rPal.dragHot : rPal.hoverHot;
 
       // 1. Subtle velocity tether from locked pivot to pointer while actively dragging
       if (dragging && pointerInside) {
@@ -3859,7 +4339,7 @@
           hudCtx.save();
           const grad = hudCtx.createLinearGradient(x, y, pointerX, pointerY);
           grad.addColorStop(0, `rgba(${ringRgb}, ${0.72 * baseAlpha})`);
-          grad.addColorStop(1, `rgba(255, 240, 110, ${0.42 * baseAlpha})`);
+          grad.addColorStop(1, `rgba(${rPal.tetherEnd}, ${0.42 * baseAlpha})`);
           hudCtx.strokeStyle = grad;
           hudCtx.lineWidth = 1.6;
           hudCtx.setLineDash([5, 4]);
@@ -3872,12 +4352,12 @@
           // Small pointer anchor pip
           hudCtx.beginPath();
           hudCtx.arc(pointerX, pointerY, 3.2, 0, Math.PI * 2);
-          hudCtx.fillStyle = `rgba(255, 245, 130, ${0.75 * baseAlpha})`;
+          hudCtx.fillStyle = `rgba(${rPal.tetherEnd}, ${0.78 * baseAlpha})`;
           hudCtx.fill();
         }
       }
 
-      // 2. Expanding animated radar sonar rings (2 crisp emerald rings on hover, 3 huge intense rings on drag!)
+      // 2. Expanding animated radar sonar rings (2 crisp rings on hover, 3 huge intense rings on drag!)
       const ringCount = dragging ? 3 : 2;
       const maxRad = (34 + dragAmt * 38) * (1.0 + Math.min(0.45, (currentWhipBoost - 1.0) * 0.12));
       for (let i = 0; i < ringCount; i++) {
@@ -3899,7 +4379,7 @@
         const fr = 12 + (1.0 - dragFlash) * 56;
         hudCtx.beginPath();
         hudCtx.arc(x, y, fr, 0, Math.PI * 2);
-        hudCtx.strokeStyle = `rgba(255, 255, 175, ${(dragFlash * 0.9).toFixed(3)})`;
+        hudCtx.strokeStyle = `rgba(${rPal.flash}, ${(dragFlash * 0.9).toFixed(3)})`;
         hudCtx.lineWidth = 3.0;
         hudCtx.stroke();
       }
@@ -3950,10 +4430,10 @@
       hudCtx.fillStyle = `rgba(${coreRgb}, ${baseAlpha})`;
       hudCtx.fill();
 
-      // Hot white-mint pinpoint center
+      // Hot white pinpoint center
       hudCtx.beginPath();
       hudCtx.arc(x, y, dotR * 0.54, 0, Math.PI * 2);
-      hudCtx.fillStyle = `rgba(255, 255, 240, ${baseAlpha})`;
+      hudCtx.fillStyle = `rgba(255, 255, 255, ${baseAlpha})`;
       hudCtx.fill();
 
       // 6. Compact floating CRT micro-tag next to blip when dragging (extra prominent!)
@@ -3965,7 +4445,7 @@
         const tw = hudCtx.measureText(tag).width;
         const tx = x + reticleR + 12;
         const ty = y - 10;
-        hudCtx.fillStyle = `rgba(1, 18, 12, ${0.82 * baseAlpha})`;
+        hudCtx.fillStyle = `rgba(${rPal.tagBg}, ${0.84 * baseAlpha})`;
         hudCtx.strokeStyle = `rgba(${ringRgb}, ${0.72 * baseAlpha})`;
         hudCtx.lineWidth = 1;
         hudCtx.fillRect(tx - 4, ty - 11, tw + 8, 16);
@@ -3998,9 +4478,14 @@
       lastT = now;
       const timeSec = now * 0.001;
 
-      // Smooth camera zoom & auto-whip visual flash decay
+      // Smooth camera zoom, theme cross-fade & auto-whip visual flash decay
       camDist += (targetCamDist - camDist) * Math.min(1, dt * 10);
       autoWhipFlash = Math.max(0, autoWhipFlash - dt * 3.8);
+      if (themeMix < 1.0) {
+        themeMix = Math.min(1.0, themeMix + dt * 1.15);
+        if (themeMix >= 1.0) themeFrom = themeTo;
+      }
+      const themeBlend = themeMix * themeMix * (3.0 - 2.0 * themeMix);
 
       // Update free-spin physics, pneumatic Auto-Whipper & bearing resistance when not dragging
       if (!isDragging) {
@@ -4080,6 +4565,9 @@
       gl.uniformMatrix4fv(gl.getUniformLocation(solidProg, "uModel"), false, model);
       gl.uniformMatrix4fv(gl.getUniformLocation(solidProg, "uViewProj"), false, viewProj);
       gl.uniform3f(gl.getUniformLocation(solidProg, "uCamPos"), 0, 0, camDist);
+      gl.uniform1f(gl.getUniformLocation(solidProg, "uThemeA"), themeFrom);
+      gl.uniform1f(gl.getUniformLocation(solidProg, "uThemeB"), themeTo);
+      gl.uniform1f(gl.getUniformLocation(solidProg, "uThemeMix"), themeBlend);
 
       gl.bindBuffer(gl.ARRAY_BUFFER, solidVBO);
       const sStride = 8 * 4;
@@ -4108,6 +4596,9 @@
       gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, "uViewProj"), false, viewProj);
       gl.uniform3f(gl.getUniformLocation(lineProg, "uCamPos"), 0, 0, camDist);
       gl.uniform1f(gl.getUniformLocation(lineProg, "uGlowBoost"), spinEnergy);
+      gl.uniform1f(gl.getUniformLocation(lineProg, "uThemeA"), themeFrom);
+      gl.uniform1f(gl.getUniformLocation(lineProg, "uThemeB"), themeTo);
+      gl.uniform1f(gl.getUniformLocation(lineProg, "uThemeMix"), themeBlend);
 
       gl.bindBuffer(gl.ARRAY_BUFFER, lineVBO);
       const lStride = 7 * 4;
@@ -4159,6 +4650,9 @@
       gl.uniform1f(gl.getUniformLocation(compProg, "uScanlines"), scanlinesEnabled ? 1.0 : 0.0);
       gl.uniform1f(gl.getUniformLocation(compProg, "uTime"), timeSec);
       gl.uniform1f(gl.getUniformLocation(compProg, "uSpinEnergy"), spinEnergy);
+      gl.uniform1f(gl.getUniformLocation(compProg, "uThemeA"), themeFrom);
+      gl.uniform1f(gl.getUniformLocation(compProg, "uThemeB"), themeTo);
+      gl.uniform1f(gl.getUniformLocation(compProg, "uThemeMix"), themeBlend);
       drawQuad(compProg);
 
       // --- PASS 5: Draw Animated Radar Blip Pivot Overlay ---
@@ -4175,14 +4669,14 @@
 
         const decay = getDecayRate();
         teleResist.textContent = `${decay.toFixed(2)}/s (${getResistLabel(upgrades.lube)})`;
-        teleResist.className = "tele-val" + (upgrades.lube >= 8 ? " lock" : "");
+        teleResist.className = "tele-val" + (upgrades.lube >= 10 ? " lock" : "");
 
         const torque = getWhipAccel();
         teleBoost.textContent = `${torque.toFixed(2)}x` + (isDragging && currentWhipBoost > 1.25 ? ` (x${currentWhipBoost.toFixed(1)})` : "");
-        teleBoost.className = "tele-val" + ((isDragging && currentWhipBoost > 1.35) || upgrades.torque >= 8 ? " hot" : "");
+        teleBoost.className = "tele-val" + ((isDragging && currentWhipBoost > 1.35) || upgrades.torque >= 10 ? " hot" : "");
 
         const autoFreq = getAutoWhipFreq();
-        teleAuto.textContent = autoFreq > 0 ? `${autoFreq.toFixed(1)} WHIPS/S` : "OFF (0.0/s)";
+        teleAuto.textContent = autoFreq > 0 ? `${autoFreq.toFixed(2)} WHIPS/S` : "OFF (0.00/s)";
         teleAuto.className = "tele-val" + (autoWhipFlash > 0.15 ? " kick" : (autoFreq > 0 ? " lock" : ""));
 
         if (isDragging && dragPivot) {
