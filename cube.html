@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Buck-Fifty Hypercube // Real-Time WebGL Protocol Delta — Buck-Fifty Innovation Labs</title>
+  <meta name="description" content="Interactive real-time WebGL 3D Buck-Fifty Innovation Labs rotating compliance hypercube. Hover to lock a radar pivot, drag to rotate, and whip-drag to accelerate.">
+  <link rel="icon" type="image/png" href="press/media/branding/buck_fifty_cube_icon.png">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #010703;
+      color: #8affae;
+      font-family: 'Courier New', Consolas, monospace;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================================
+       FULL-WIDTH 1996 BUCK-FIFTY RETURN AD BANNER (HOMEPAGE STYLE)
+       ========================================================================= */
+    @keyframes b50BlinkRedBlue {
+      0%, 49% { color: #cc0000; }
+      50%, 100% { color: #0000aa; }
+    }
+
+    @keyframes b50BlinkCyanPink {
+      0%, 49% { color: #ff99ff; }
+      50%, 100% { color: #00ffff; }
+    }
+
+    @keyframes b50AdPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(255, 255, 0, 0.55), 3px 3px 0 #000000; }
+      50% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.85), 3px 3px 0 #000000; }
+    }
+
+    .return-ad-banner,
+    .return-ad-banner:visited {
+      flex: 0 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 9px 22px 10px 22px;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(90deg, #180036 0%, #000080 22%, #000066 50%, #000080 78%, #180036 100%);
+      border-top: 3px ridge #ffff00;
+      border-bottom: 4px ridge #ff00ff;
+      box-shadow: 0 3px 0 #00ffff, 0 8px 24px rgba(0, 0, 0, 0.85);
+      position: relative;
+      z-index: 25;
+      cursor: pointer;
+      transition: filter 0.16s ease, border-bottom-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .return-ad-banner:hover {
+      filter: brightness(1.14);
+      border-bottom-color: #ffff00;
+      box-shadow: 0 3px 0 #00ff66, 0 0 26px rgba(0, 255, 255, 0.55);
+    }
+
+    .return-ad-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .return-ad-logo {
+      height: 44px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.45));
+    }
+
+    .return-ad-sticker {
+      background: #ffff00;
+      color: #000000;
+      border: 3px outset #ffffff;
+      box-shadow: 3px 3px 0 #000000;
+      padding: 4px 9px;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: bold;
+      line-height: 1.15;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .return-ad-sticker-blink {
+      display: block;
+      font-size: 12px;
+      animation: b50BlinkRedBlue 0.55s step-start infinite;
+    }
+
+    .return-ad-center {
+      flex: 1 1 auto;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .return-ad-headline {
+      font-family: 'Comic Sans MS', 'Arial Black', Impact, sans-serif;
+      font-size: clamp(16px, 1.82vw, 26px);
+      font-weight: 900;
+      color: #ffff00;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-shadow: 3px 3px 0 #ff0000, -1px -1px 0 #000000, 0 0 14px rgba(255, 255, 0, 0.45);
+    }
+
+    .return-ad-subline {
+      margin-top: 3px;
+      font-family: 'Courier New', Consolas, monospace;
+      font-size: clamp(10.5px, 0.95vw, 12.5px);
+      font-weight: bold;
+      color: #00ffff;
+      letter-spacing: 0.03em;
+      text-shadow: 1px 1px 0 #000000;
+    }
+
+    .return-ad-subline-blink {
+      animation: b50BlinkCyanPink 1s step-start infinite;
+    }
+
+    .return-ad-cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      background: linear-gradient(180deg, #ffe838 0%, #f5b800 55%, #d69300 100%);
+      color: #000000;
+      border-top: 3px solid #fff9b0;
+      border-left: 3px solid #fff9b0;
+      border-right: 3px solid #5c3c00;
+      border-bottom: 3px solid #5c3c00;
+      font-family: 'Arial Black', 'Comic Sans MS', sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      animation: b50AdPulse 1.8s ease-in-out infinite;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .return-ad-banner:hover .return-ad-cta {
+      background: linear-gradient(180deg, #6cff8e 0%, #19c94e 58%, #0a7a2b 100%);
+      color: #ffffff;
+      text-shadow: 1px 1px 0 #003311;
+      border-top-color: #d4ffe0;
+      border-left-color: #d4ffe0;
+      border-right-color: #043d14;
+      border-bottom-color: #043d14;
+      transform: scale(1.05);
+    }
+
+    #stage {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      touch-action: none;
+      cursor: default;
+      overflow: hidden;
+    }
+
+    #stage.is-hovering {
+      cursor: grab;
+    }
+
+    #stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    #glCanvas, #hudCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #hudCanvas {
+      pointer-events: none;
+    }
+
+    /* Subtle CRT Corner HUD inside stage */
+    .crt-hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hud-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .back-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      background: rgba(2, 22, 10, 0.84);
+      border: 1px solid rgba(72, 255, 132, 0.65);
+      box-shadow: 0 0 14px rgba(30, 255, 100, 0.18), inset 0 0 8px rgba(30, 255, 100, 0.08);
+      color: #b4ffd0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(12, 58, 28, 0.92);
+      border-color: #9effc0;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(70, 255, 140, 0.36);
+    }
+
+    .hud-title-box {
+      padding: 7px 11px;
+      background: rgba(1, 14, 7, 0.72);
+      border-left: 3px solid #3cff82;
+      border-top: 1px solid rgba(60, 255, 130, 0.25);
+      border-right: 1px solid rgba(60, 255, 130, 0.18);
+      border-bottom: 1px solid rgba(60, 255, 130, 0.18);
+    }
+
+    .hud-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #b8ffd0;
+      letter-spacing: 0.1em;
+      text-shadow: 0 0 8px rgba(60, 255, 130, 0.55);
+    }
+
+    .hud-subtitle {
+      font-size: 11px;
+      color: rgba(110, 225, 150, 0.78);
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    .hud-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .telemetry-panel {
+      background: rgba(1, 14, 7, 0.76);
+      border: 1px solid rgba(60, 255, 130, 0.35);
+      padding: 8px 12px;
+      min-width: 228px;
+      text-align: right;
+      box-shadow: 0 0 14px rgba(15, 255, 95, 0.1);
+    }
+
+    .tele-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      letter-spacing: 0.05em;
+    }
+
+    .tele-label {
+      color: rgba(105, 220, 145, 0.72);
+    }
+
+    .tele-val {
+      color: #a6ffc5;
+      font-weight: bold;
+    }
+
+    .tele-val.hot {
+      color: #fff36b;
+      text-shadow: 0 0 8px rgba(255, 235, 70, 0.7);
+    }
+
+    .tele-val.lock {
+      color: #6ef9ff;
+      text-shadow: 0 0 8px rgba(90, 245, 255, 0.75);
+    }
+
+    .hud-controls {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hud-btn {
+      background: rgba(2, 20, 9, 0.82);
+      border: 1px solid rgba(65, 245, 130, 0.45);
+      color: #96ffbb;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.07em;
+      padding: 5px 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .hud-btn:hover {
+      background: rgba(14, 58, 28, 0.9);
+      border-color: #9cffbf;
+      color: #ffffff;
+    }
+
+    .hud-btn.is-active {
+      background: rgba(18, 80, 38, 0.92);
+      border-color: #7dffab;
+      color: #ffffff;
+    }
+
+    .hud-bottom {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hud-hint {
+      background: rgba(1, 14, 7, 0.72);
+      border: 1px solid rgba(60, 255, 130, 0.28);
+      padding: 6px 14px;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: rgba(135, 248, 175, 0.88);
+      text-align: center;
+      text-shadow: 0 0 6px rgba(45, 255, 115, 0.35);
+    }
+
+    #webglFallback {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #010703;
+      color: #9cffbd;
+      z-index: 30;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    #webglFallback.show {
+      display: flex;
+    }
+
+    .fallback-box {
+      max-width: 460px;
+      border: 2px solid #42ff85;
+      background: #03150a;
+      padding: 22px;
+      box-shadow: 0 0 24px rgba(50, 255, 120, 0.25);
+    }
+
+    @media (max-width: 960px) {
+      .return-ad-banner { padding: 7px 12px 8px 12px; gap: 10px; }
+      .return-ad-logo { height: 34px; }
+      .return-ad-sticker { display: none; }
+      .return-ad-cta { padding: 8px 12px; font-size: 12px; }
+    }
+
+    @media (max-width: 640px) {
+      .return-ad-banner { flex-wrap: wrap; justify-content: center; padding: 7px 10px; gap: 6px; }
+      .return-ad-left { display: none; }
+      .return-ad-headline { font-size: 15px; white-space: normal; }
+      .return-ad-subline { display: none; }
+      .return-ad-cta { padding: 6px 12px; font-size: 11.5px; }
+      .crt-hud { padding: 10px 12px; }
+      .telemetry-panel { min-width: 170px; padding: 6px 8px; }
+      .hud-title { font-size: 11.5px; }
+      .hud-hint { font-size: 10px; padding: 5px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-Width 1996 Buck-Fifty Return Ad Banner -->
+  <a href="index.html" class="return-ad-banner" title="Click anywhere on this banner to return to the official Buck-Fifty Innovation Labs homepage!">
+    <div class="return-ad-left">
+      <img src="assets/artsy_2000_logo.png" alt="Artsy_2000" class="return-ad-logo">
+      <div class="return-ad-sticker">
+        <span class="return-ad-sticker-blink">&#9733; OFFICIAL SITE &#9733;</span>
+        MAIN WEB-SITE
+      </div>
+    </div>
+
+    <div class="return-ad-center">
+      <div class="return-ad-headline">&#9668;&nbsp;RETURN TO BUCK FIFTY INNOVATION LABS!&nbsp;&#9658;</div>
+      <div class="return-ad-subline">
+        FREE ARTSY_2000 DOWNLOAD &bull; VOLUNTARY CRANIAL ACCESS &bull;
+        <span class="return-ad-subline-blink">$1.50 PER DIEM + PIZZA VOUCHER!</span>
+      </div>
+    </div>
+
+    <div class="return-ad-cta">&#9668;&#9668; BACK TO WEBSITE</div>
+  </a>
+
+  <div id="stage">
+    <canvas id="glCanvas" aria-label="Interactive Real-Time 3D WebGL Buck-Fifty Hypercube"></canvas>
+    <canvas id="hudCanvas" aria-hidden="true"></canvas>
+
+    <div class="crt-hud">
+      <div class="hud-top">
+        <div class="hud-left">
+          <div class="hud-title-box">
+            <div class="hud-title">PROTOCOL DELTA // BF HYPERCUBE [WEBGL]</div>
+            <div class="hud-subtitle">REAL-TIME P31 PHOSPHOR TELEMETRY &bull; SUB-LEVEL 4</div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="telemetry-panel">
+            <div class="tele-row">
+              <span class="tele-label">SPIN RATE</span>
+              <span id="teleRpm" class="tele-val">11.0 RPM</span>
+            </div>
+            <div class="tele-row">
+              <span class="tele-label">PIVOT LOCK</span>
+              <span id="telePivot" class="tele-val">SCANNING</span>
+            </div>
+            <div class="tele-row">
+              <span class="tele-label">WHIP BOOST</span>
+              <span id="teleBoost" class="tele-val">1.00x</span>
+            </div>
+          </div>
+          <div class="hud-controls">
+            <button type="button" id="btnReset" class="hud-btn" title="Reset cube orientation and speed (R)">Reset [R]</button>
+            <button type="button" id="btnScanlines" class="hud-btn is-active" title="Toggle CRT scanlines (S)">CRT [S]</button>
+            <button type="button" id="btnSpin" class="hud-btn is-active" title="Toggle idle auto-spin (Space)">Auto-Spin</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="hud-hint">
+          HOVER CUBE FOR RADAR PIVOT &bull; DRAG TO ROTATE &bull; FAST-DRAG TO ACCELERATE &bull; SCROLL TO ZOOM
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="webglFallback">
+    <div class="fallback-box">
+      <h2 style="margin-bottom: 10px;">WEBGL CONTEXT UNAVAILABLE</h2>
+      <p style="font-size: 13px; line-height: 1.5; margin-bottom: 14px;">
+        Your browser could not initialize a WebGL context for the real-time Buck-Fifty Hypercube.
+      </p>
+      <img src="assets/bf_cube_rotating.gif" alt="Buck-Fifty Rotating Cube" style="width: 180px; border: 2px solid #42ff85; margin-bottom: 14px;">
+      <div>
+        <a href="index.html" class="back-btn">&larr; Return to Buck-Fifty Labs</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // =========================================================================
+    // 1. VECTOR / QUATERNION / MATRIX MATH
+    // =========================================================================
+    const v3 = {
+      sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+      add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+      scale: (a, s) => [a[0] * s, a[1] * s, a[2] * s],
+      dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+      cross: (a, b) => [
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0]
+      ],
+      len: (a) => Math.hypot(a[0], a[1], a[2]),
+      norm: (a) => {
+        const l = Math.hypot(a[0], a[1], a[2]);
+        return l > 1e-8 ? [a[0] / l, a[1] / l, a[2] / l] : [0, 0, 1];
+      }
+    };
+
+    const quat = {
+      fromAxisAngle: (axis, angle) => {
+        const half = angle * 0.5;
+        const s = Math.sin(half);
+        const n = v3.norm(axis);
+        return [n[0] * s, n[1] * s, n[2] * s, Math.cos(half)];
+      },
+      mul: (a, b) => [
+        a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+        a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+        a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
+        a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]
+      ],
+      norm: (q) => {
+        const l = Math.hypot(q[0], q[1], q[2], q[3]);
+        return l > 1e-8 ? [q[0] / l, q[1] / l, q[2] / l, q[3] / l] : [0, 0, 0, 1];
+      },
+      conj: (q) => [-q[0], -q[1], -q[2], q[3]],
+      rotVec: (q, v) => {
+        const qv = [q[0], q[1], q[2]];
+        const t = v3.scale(v3.cross(qv, v), 2.0);
+        return v3.add(v3.add(v, v3.scale(t, q[3])), v3.cross(qv, t));
+      },
+      toMat4: (q) => {
+        const x = q[0], y = q[1], z = q[2], w = q[3];
+        const xx = x * x, yy = y * y, zz = z * z;
+        const xy = x * y, xz = x * z, yz = y * z;
+        const wx = w * x, wy = w * y, wz = w * z;
+        return new Float32Array([
+          1 - 2 * (yy + zz), 2 * (xy + wz),     2 * (xz - wy),     0,
+          2 * (xy - wz),     1 - 2 * (xx + zz), 2 * (yz + wx),     0,
+          2 * (xz + wy),     2 * (yz - wx),     1 - 2 * (xx + yy), 0,
+          0,                 0,                 0,                 1
+        ]);
+      }
+    };
+
+    function mat4Perspective(fovYRad, aspect, near, far) {
+      const f = 1.0 / Math.tan(fovYRad * 0.5);
+      const nf = 1.0 / (near - far);
+      return new Float32Array([
+        f / aspect, 0, 0, 0,
+        0, f, 0, 0,
+        0, 0, (far + near) * nf, -1,
+        0, 0, (2 * far * near) * nf, 0
+      ]);
+    }
+
+    function mat4Mul(a, b) {
+      const out = new Float32Array(16);
+      for (let col = 0; col < 4; col++) {
+        for (let row = 0; row < 4; row++) {
+          let sum = 0;
+          for (let k = 0; k < 4; k++) sum += a[k * 4 + row] * b[col * 4 + k];
+          out[col * 4 + row] = sum;
+        }
+      }
+      return out;
+    }
+
+    function mat4Translate(tx, ty, tz) {
+      return new Float32Array([
+        1, 0, 0, 0,
+        0, 1, 0, 0,
+        0, 0, 1, 0,
+        tx, ty, tz, 1
+      ]);
+    }
+
+    function projectPointToScreen(worldPos, viewProj, width, height) {
+      const x = worldPos[0], y = worldPos[1], z = worldPos[2];
+      const cx = viewProj[0] * x + viewProj[4] * y + viewProj[8] * z + viewProj[12];
+      const cy = viewProj[1] * x + viewProj[5] * y + viewProj[9] * z + viewProj[13];
+      const cz = viewProj[2] * x + viewProj[6] * y + viewProj[10] * z + viewProj[14];
+      const cw = viewProj[3] * x + viewProj[7] * y + viewProj[11] * z + viewProj[15];
+      if (Math.abs(cw) < 1e-6) return null;
+      const ndcX = cx / cw;
+      const ndcY = cy / cw;
+      const ndcZ = cz / cw;
+      return {
+        x: (ndcX * 0.5 + 0.5) * width,
+        y: (0.5 - ndcY * 0.5) * height,
+        z: ndcZ,
+        w: cw
+      };
+    }
+
+    // =========================================================================
+    // 2. EXACT BUCK-FIFTY HYPERCUBE GEOMETRY (PORTED 1:1 FROM generate_bf_cube_gif.py)
+    // =========================================================================
+    function makeBPolygons() {
+      const outer = [
+        [-0.80,  0.76],
+        [ 0.42,  0.76],
+        [ 0.70,  0.48],
+        [ 0.70,  0.14],
+        [ 0.40,  0.00],
+        [ 0.74, -0.16],
+        [ 0.74, -0.48],
+        [ 0.44, -0.76],
+        [-0.80, -0.76],
+        [-0.62, -0.52],
+        [-0.62,  0.52]
+      ];
+      const holeTop = [
+        [-0.24,  0.46],
+        [ 0.24,  0.46],
+        [ 0.34,  0.35],
+        [ 0.34,  0.22],
+        [ 0.24,  0.13],
+        [-0.24,  0.13]
+      ];
+      const holeBot = [
+        [-0.24, -0.13],
+        [ 0.26, -0.13],
+        [ 0.36, -0.23],
+        [ 0.36, -0.36],
+        [ 0.26, -0.46],
+        [-0.24, -0.46]
+      ];
+      return { outer, holes: [holeTop, holeBot] };
+    }
+
+    function makeFPolygons() {
+      const outer = [
+        [-0.74,  0.76],
+        [ 0.80,  0.76],
+        [ 0.56,  0.34],
+        [-0.22,  0.34],
+        [-0.22,  0.10],
+        [ 0.52,  0.10],
+        [ 0.32, -0.26],
+        [-0.22, -0.26],
+        [-0.22, -0.54],
+        [-0.56, -0.82],
+        [-0.68, -0.60],
+        [-0.68,  0.54]
+      ];
+      return { outer, holes: [] };
+    }
+
+    // Signed 2D area (>0 = CCW, <0 = CW)
+    function polySignedArea(pts) {
+      let a = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i], q = pts[(i + 1) % pts.length];
+        a += p[0] * q[1] - q[0] * p[1];
+      }
+      return a * 0.5;
+    }
+
+    function cross2(a, b, c) {
+      return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    }
+
+    function pointInTri2(p, a, b, c) {
+      const c1 = cross2(a, b, p);
+      const c2 = cross2(b, c, p);
+      const c3 = cross2(c, a, p);
+      return c1 >= -1e-7 && c2 >= -1e-7 && c3 >= -1e-7;
+    }
+
+    function segIntersect2(a, b, c, d) {
+      const d1 = cross2(c, d, a);
+      const d2 = cross2(c, d, b);
+      const d3 = cross2(a, b, c);
+      const d4 = cross2(a, b, d);
+      if (((d1 > 1e-7 && d2 < -1e-7) || (d1 < -1e-7 && d2 > 1e-7)) &&
+          ((d3 > 1e-7 && d4 < -1e-7) || (d3 < -1e-7 && d4 > 1e-7))) {
+        return true;
+      }
+      return false;
+    }
+
+    function pointInPoly2(pt, ring) {
+      let inside = false;
+      const x = pt[0], y = pt[1];
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const xi = ring[i][0], yi = ring[i][1];
+        const xj = ring[j][0], yj = ring[j][1];
+        if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-12) + xi)) {
+          inside = !inside;
+        }
+      }
+      return inside;
+    }
+
+    // Bridge holes into outer CCW ring using disjoint +X visibility bridges, then ear-clip
+    function triangulatePolygonWithHoles(outerIn, holesIn) {
+      let poly = outerIn.map(p => [p[0], p[1]]);
+      if (polySignedArea(poly) < 0) poly.reverse();
+
+      const holes = holesIn.map(h => {
+        const c = h.map(p => [p[0], p[1]]);
+        if (polySignedArea(c) > 0) c.reverse(); // holes must be CW
+        return c;
+      });
+
+      // Process holes from rightmost max-X to leftmost
+      holes.sort((hA, hB) => {
+        const mxA = Math.max(...hA.map(p => p[0]));
+        const mxB = Math.max(...hB.map(p => p[0]));
+        return mxB - mxA;
+      });
+
+      const usedBridgeKeys = new Set();
+      const ptKey = (p) => p[0].toFixed(5) + "," + p[1].toFixed(5);
+
+      for (const hole of holes) {
+        // Rightmost vertex of hole (tie-break toward larger |y| to stay away from center pinch)
+        let hi = 0;
+        for (let i = 1; i < hole.length; i++) {
+          if (hole[i][0] > hole[hi][0] + 1e-6 ||
+              (Math.abs(hole[i][0] - hole[hi][0]) <= 1e-6 && Math.abs(hole[i][1]) > Math.abs(hole[hi][1]))) {
+            hi = i;
+          }
+        }
+        const M = hole[hi];
+
+        // Find mutually visible vertex on outer poly preferring horizontal +X direction and avoiding already-bridged vertices
+        let bestIdx = -1;
+        let bestScore = Infinity;
+        for (let i = 0; i < poly.length; i++) {
+          const P = poly[i];
+          if (usedBridgeKeys.has(ptKey(P))) continue;
+          const dx = P[0] - M[0];
+          const dy = P[1] - M[1];
+          const dist = Math.hypot(dx, dy);
+          if (dist < 1e-5) continue;
+
+          // Midpoint must lie strictly inside outer ring and strictly outside this hole
+          const mid = [(M[0] + P[0]) * 0.5, (M[1] + P[1]) * 0.5];
+          if (!pointInPoly2(mid, outerIn) || pointInPoly2(mid, hole)) continue;
+
+          let blocked = false;
+          // Check against all edges of poly (except incident to i)
+          for (let e = 0; e < poly.length; e++) {
+            const e2 = (e + 1) % poly.length;
+            if (e === i || e2 === i) continue;
+            if (segIntersect2(M, P, poly[e], poly[e2])) { blocked = true; break; }
+          }
+          if (blocked) continue;
+          // Check against all edges of this hole (except incident to hi)
+          for (let e = 0; e < hole.length; e++) {
+            const e2 = (e + 1) % hole.length;
+            if (e === hi || e2 === hi) continue;
+            if (segIntersect2(M, P, hole[e], hole[e2])) { blocked = true; break; }
+          }
+          if (blocked) continue;
+          // Check against all remaining holes too
+          for (const other of holes) {
+            if (other === hole) continue;
+            if (pointInPoly2(mid, other)) { blocked = true; break; }
+            for (let e = 0; e < other.length; e++) {
+              const e2 = (e + 1) % other.length;
+              if (segIntersect2(M, P, other[e], other[e2])) { blocked = true; break; }
+            }
+            if (blocked) break;
+          }
+          if (blocked) continue;
+
+          // Strongly prefer +X horizontal rays (Eberly visibility bridge), tie-break by distance
+          const slopePenalty = dx > 1e-4 ? (Math.abs(dy) / dx) : (100.0 + dist);
+          const score = slopePenalty * 2.0 + dist * 0.35;
+          if (score < bestScore) {
+            bestScore = score;
+            bestIdx = i;
+          }
+        }
+        if (bestIdx < 0) bestIdx = 0;
+        usedBridgeKeys.add(ptKey(poly[bestIdx]));
+        usedBridgeKeys.add(ptKey(M));
+
+        // Splice hole into poly at bestIdx
+        const merged = [];
+        for (let i = 0; i <= bestIdx; i++) merged.push(poly[i]);
+        for (let k = 0; k < hole.length; k++) merged.push(hole[(hi + k) % hole.length]);
+        merged.push(hole[hi]);
+        merged.push(poly[bestIdx]);
+        for (let i = bestIdx + 1; i < poly.length; i++) merged.push(poly[i]);
+        poly = merged;
+      }
+
+      // Ear clipping on simple CCW polygon (handling zero-width bridge edges cleanly)
+      const indices = poly.map((_, i) => i);
+      const tris = [];
+      let guard = 0;
+      while (indices.length > 3 && guard < 4000) {
+        guard++;
+        let clipped = false;
+        const n = indices.length;
+        for (let i = 0; i < n; i++) {
+          const ia = indices[(i + n - 1) % n];
+          const ib = indices[i];
+          const ic = indices[(i + 1) % n];
+          const A = poly[ia], B = poly[ib], C = poly[ic];
+          if (cross2(A, B, C) <= 1e-7) continue;
+
+          let hasInside = false;
+          for (let j = 0; j < n; j++) {
+            const ij = indices[j];
+            if (ij === ia || ij === ib || ij === ic) continue;
+            const P = poly[ij];
+            // Skip duplicate bridge vertices coinciding with A, B, or C
+            if ((Math.abs(P[0] - A[0]) < 1e-6 && Math.abs(P[1] - A[1]) < 1e-6) ||
+                (Math.abs(P[0] - B[0]) < 1e-6 && Math.abs(P[1] - B[1]) < 1e-6) ||
+                (Math.abs(P[0] - C[0]) < 1e-6 && Math.abs(P[1] - C[1]) < 1e-6)) {
+              continue;
+            }
+            if (pointInTri2(P, A, B, C)) {
+              hasInside = true;
+              break;
+            }
+          }
+          if (!hasInside) {
+            tris.push([A, B, C]);
+            indices.splice(i, 1);
+            clipped = true;
+            break;
+          }
+        }
+        if (!clipped) break;
+      }
+      if (indices.length === 3) {
+        const A = poly[indices[0]], B = poly[indices[1]], C = poly[indices[2]];
+        if (cross2(A, B, C) > 1e-7) tris.push([A, B, C]);
+      }
+      return tris;
+    }
+
+    function buildCubeSceneGeometry() {
+      // Interleaved solid vertex format:
+      // pos(3), normal(3), matType(1), localY(1)
+      // matType: 0 = cube beam, 1 = letter front chrome-phosphor, 2 = letter side wall, 3 = hole side wall
+      const solidVerts = [];
+      const rayTris = []; // array of { a, b, c, n } for exact 3D raycasting
+
+      function pushTri(p0, p1, p2, n, matType, y0, y1, y2) {
+        solidVerts.push(
+          p0[0], p0[1], p0[2], n[0], n[1], n[2], matType, y0,
+          p1[0], p1[1], p1[2], n[0], n[1], n[2], matType, y1,
+          p2[0], p2[1], p2[2], n[0], n[1], n[2], matType, y2
+        );
+        rayTris.push({ a: p0, b: p1, c: p2, n });
+      }
+
+      function pushQuad(p0, p1, p2, p3, n, matType) {
+        pushTri(p0, p1, p2, n, matType, p0[1], p1[1], p2[1]);
+        pushTri(p0, p2, p3, n, matType, p0[1], p2[1], p3[1]);
+      }
+
+      function addBox(x0, x1, y0, y1, z0, z1) {
+        const v = [
+          [x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0],
+          [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]
+        ];
+        pushQuad(v[4], v[5], v[6], v[7], [ 0,  0,  1], 0); // +Z
+        pushQuad(v[1], v[0], v[3], v[2], [ 0,  0, -1], 0); // -Z
+        pushQuad(v[5], v[1], v[2], v[6], [ 1,  0,  0], 0); // +X
+        pushQuad(v[0], v[4], v[7], v[3], [-1,  0,  0], 0); // -X
+        pushQuad(v[7], v[6], v[2], v[3], [ 0,  1,  0], 0); // +Y
+        pushQuad(v[0], v[1], v[5], v[4], [ 0, -1,  0], 0); // -Y
+      }
+
+      // 1. 12 solid hollow-cube beams [-1, 1]^3
+      const S = 1.0, b = 0.14, I = S - b;
+      for (const sx of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+          const [x0, x1] = sx < 0 ? [-S, -I] : [I, S];
+          const [z0, z1] = sz < 0 ? [-S, -I] : [I, S];
+          addBox(x0, x1, -S, S, z0, z1);
+        }
+      }
+      for (const sy of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+          const [y0, y1] = sy < 0 ? [-S, -I] : [I, S];
+          const [z0, z1] = sz < 0 ? [-S, -I] : [I, S];
+          addBox(-I, I, y0, y1, z0, z1);
+        }
+      }
+      for (const sy of [-1, 1]) {
+        for (const sx of [-1, 1]) {
+          const [y0, y1] = sy < 0 ? [-S, -I] : [I, S];
+          const [x0, x1] = sx < 0 ? [-S, -I] : [I, S];
+          addBox(x0, x1, y0, y1, -I, I);
+        }
+      }
+
+      // Glowing wireframe edge vertex format:
+      // pos(3), faceNormal(3), isPrimary(1) (1.0 = outer bright, 0.5 = inner bright, 0.0 = subtle/letter)
+      const lineVerts = [];
+      function pushEdge(p0, p1, fn, kind) {
+        lineVerts.push(
+          p0[0], p0[1], p0[2], fn[0], fn[1], fn[2], kind,
+          p1[0], p1[1], p1[2], fn[0], fn[1], fn[2], kind
+        );
+      }
+
+      // 2. 4 Extruded 3D B and F letters
+      const bPoly = makeBPolygons();
+      const fPoly = makeFPolygons();
+      const bTris = triangulatePolygonWithHoles(bPoly.outer, bPoly.holes);
+      const fTris = triangulatePolygonWithHoles(fPoly.outer, fPoly.holes);
+
+      const letterFaces = [
+        { n: [ 0, 0,  1], r: [ 1, 0,  0], u: [0, 1, 0], poly: bPoly, tris: bTris },
+        { n: [ 0, 0, -1], r: [-1, 0,  0], u: [0, 1, 0], poly: bPoly, tris: bTris },
+        { n: [ 1, 0,  0], r: [ 0, 0, -1], u: [0, 1, 0], poly: fPoly, tris: fTris },
+        { n: [-1, 0,  0], r: [ 0, 0,  1], u: [0, 1, 0], poly: fPoly, tris: fTris }
+      ];
+
+      const dBack = 0.75, dFront = 0.94, winScale = 0.84;
+
+      for (const lf of letterFaces) {
+        const toWorld = (uu, vv, dd) => [
+          lf.n[0] * dd + lf.r[0] * (uu * winScale) + lf.u[0] * (vv * winScale),
+          lf.n[1] * dd + lf.r[1] * (uu * winScale) + lf.u[1] * (vv * winScale),
+          lf.n[2] * dd + lf.r[2] * (uu * winScale) + lf.u[2] * (vv * winScale)
+        ];
+
+        // Front & back triangulated letter faces
+        for (const tri of lf.tris) {
+          const pf0 = toWorld(tri[0][0], tri[0][1], dFront);
+          const pf1 = toWorld(tri[1][0], tri[1][1], dFront);
+          const pf2 = toWorld(tri[2][0], tri[2][1], dFront);
+          // Normalized vertical t_y in [0..1] (top=0, bottom=1 matching Python t_y)
+          const ty = (vCoord) => (0.80 - vCoord) / 1.62;
+          pushTri(pf0, pf1, pf2, lf.n, 1, ty(tri[0][1]), ty(tri[1][1]), ty(tri[2][1]));
+
+          const pb0 = toWorld(tri[0][0], tri[0][1], dBack);
+          const pb1 = toWorld(tri[1][0], tri[1][1], dBack);
+          const pb2 = toWorld(tri[2][0], tri[2][1], dBack);
+          const nb = v3.scale(lf.n, -1);
+          pushTri(pb0, pb2, pb1, nb, 2, ty(tri[0][1]), ty(tri[2][1]), ty(tri[1][1]));
+        }
+
+        // Extruded side walls + glowing letter front bevel rim outlines
+        const loops = [
+          { pts: lf.poly.outer, isHole: false },
+          ...lf.poly.holes.map(h => ({ pts: h, isHole: true }))
+        ];
+        for (const lp of loops) {
+          // Ensure outer is CW (as defined) and holes are CW -> compute outward wall normal cleanly
+          const pts = lp.pts;
+          const isCCW = polySignedArea(pts) > 0;
+          for (let i = 0; i < pts.length; i++) {
+            const [u0, v0] = pts[i];
+            const [u1, v1] = pts[(i + 1) % pts.length];
+            const p0f = toWorld(u0, v0, dFront);
+            const p1f = toWorld(u1, v1, dFront);
+            const p1b = toWorld(u1, v1, dBack);
+            const p0b = toWorld(u0, v0, dBack);
+
+            // Compute outward wall normal in world space
+            const edge3 = v3.sub(p1f, p0f);
+            let wn = v3.norm(v3.cross(edge3, lf.n));
+            // Flip normal depending on loop orientation and hole flag
+            if ((!lp.isHole && !isCCW) || (lp.isHole && isCCW)) {
+              wn = v3.scale(wn, -1);
+            }
+            const mat = lp.isHole ? 3 : 2;
+            // Ensure triangle winding matches wn
+            const testN = v3.cross(v3.sub(p1f, p0f), v3.sub(p1b, p0f));
+            if (v3.dot(testN, wn) >= 0) {
+              pushQuad(p0f, p1f, p1b, p0b, wn, mat);
+            } else {
+              pushQuad(p1f, p0f, p0b, p1b, wn, mat);
+            }
+
+            // Bright neon bevel rim outline on front of letters (slight outward push)
+            const e0 = toWorld(u0, v0, dFront + 0.004);
+            const e1 = toWorld(u1, v1, dFront + 0.004);
+            pushEdge(e0, e1, lf.n, 2.0);
+          }
+        }
+      }
+
+      // 3. Cube frame glowing wireframe edges (outer + inner loops + back posts)
+      const cubeFaces = [
+        { n: [ 0,  0,  1], r: [ 1, 0,  0], u: [0, 1,  0] },
+        { n: [ 0,  0, -1], r: [-1, 0,  0], u: [0, 1,  0] },
+        { n: [ 1,  0,  0], r: [ 0, 0, -1], u: [0, 1,  0] },
+        { n: [-1,  0,  0], r: [ 0, 0,  1], u: [0, 1,  0] },
+        { n: [ 0,  1,  0], r: [ 1, 0,  0], u: [0, 0, -1] },
+        { n: [ 0, -1,  0], r: [ 1, 0,  0], u: [0, 0,  1] }
+      ];
+      for (const cf of cubeFaces) {
+        const loops = [[S, S, 1.0], [S, I, 0.7], [I, I, 0.35]];
+        for (const [dSurf, rad, kind] of loops) {
+          const cs = [
+            [-rad, -rad], [rad, -rad], [rad, rad], [-rad, rad]
+          ].map(([ru, uu]) => [
+            cf.n[0] * dSurf + cf.r[0] * ru + cf.u[0] * uu,
+            cf.n[1] * dSurf + cf.r[1] * ru + cf.u[1] * uu,
+            cf.n[2] * dSurf + cf.r[2] * ru + cf.u[2] * uu
+          ]);
+          for (let i = 0; i < 4; i++) {
+            pushEdge(cs[i], cs[(i + 1) % 4], cf.n, kind);
+          }
+        }
+      }
+      // 4 inner vertical post edges
+      for (const sx of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+          pushEdge([sx * I, -I, sz * I], [sx * I, I, sz * I], [0, 0, 0], 0.35);
+        }
+      }
+
+      return {
+        solidData: new Float32Array(solidVerts),
+        solidCount: solidVerts.length / 8,
+        lineData: new Float32Array(lineVerts),
+        lineCount: lineVerts.length / 7,
+        rayTris
+      };
+    }
+
+    // =========================================================================
+    // 3. EXACT RAY-MESH INTERSECTION (FOR HOVER & CLICK PIVOT RADAR BLIP)
+    // =========================================================================
+    function raycastCube(screenX, screenY, cssW, cssH, qCube, camDist, fovYRad, rayTris) {
+      const aspect = cssW / Math.max(1, cssH);
+      const tanHalf = Math.tan(fovYRad * 0.5);
+      const ndcX = (screenX / cssW) * 2.0 - 1.0;
+      const ndcY = 1.0 - (screenY / cssH) * 2.0;
+
+      // World ray from camera (0, 0, camDist) looking toward -Z
+      const rayOrigW = [0, 0, camDist];
+      const rayDirW = v3.norm([ndcX * aspect * tanHalf, ndcY * tanHalf, -1.0]);
+
+      // Transform ray into cube's local coordinate frame using conjugate(qCube)
+      const qInv = quat.conj(qCube);
+      const origL = quat.rotVec(qInv, rayOrigW);
+      const dirL = quat.rotVec(qInv, rayDirW);
+
+      // Fast bounding-sphere early reject (cube [-1,1]^3 has radius sqrt(3) ~ 1.732)
+      const ocDotD = v3.dot(origL, dirL);
+      const oc2 = v3.dot(origL, origL);
+      if (ocDotD * ocDotD - (oc2 - 3.15) < 0) return null;
+
+      // Exact Möller–Trumbore ray-triangle test against every cube beam & B/F letter triangle
+      let bestT = Infinity;
+      let bestHit = null;
+      const EPS = 1e-6;
+      for (let i = 0; i < rayTris.length; i++) {
+        const tri = rayTris[i];
+        const e1 = v3.sub(tri.b, tri.a);
+        const e2 = v3.sub(tri.c, tri.a);
+        const h = v3.cross(dirL, e2);
+        const a = v3.dot(e1, h);
+        if (Math.abs(a) < EPS) continue;
+        const f = 1.0 / a;
+        const s = v3.sub(origL, tri.a);
+        const u = f * v3.dot(s, h);
+        if (u < -1e-4 || u > 1.0001) continue;
+        const q = v3.cross(s, e1);
+        const v = f * v3.dot(dirL, q);
+        if (v < -1e-4 || u + v > 1.0001) continue;
+        const t = f * v3.dot(e2, q);
+        if (t > 0.05 && t < bestT) {
+          bestT = t;
+          const pLocal = v3.add(origL, v3.scale(dirL, t));
+          const nLocal = v3.dot(tri.n, dirL) < 0 ? tri.n : v3.scale(tri.n, -1);
+          bestHit = { t, pLocal, nLocal, isSolid: true };
+        }
+      }
+      if (bestHit) return bestHit;
+
+      // Fallback: ray vs outer [-1, 1]^3 hypercube bounding box so hovering hollow windows
+      // still holds a smooth, flicker-free radar pivot on the cube surface!
+      let tmin = -Infinity, tmax = Infinity;
+      let hitAxis = 0, hitSign = 1;
+      for (let axis = 0; axis < 3; axis++) {
+        const d = dirL[axis];
+        const o = origL[axis];
+        if (Math.abs(d) < 1e-7) {
+          if (o < -1.0 || o > 1.0) return null;
+        } else {
+          let t1 = (-1.0 - o) / d;
+          let t2 = ( 1.0 - o) / d;
+          let s1 = -1;
+          if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; s1 = 1; }
+          if (t1 > tmin) { tmin = t1; hitAxis = axis; hitSign = s1; }
+          if (t2 < tmax) { tmax = t2; }
+          if (tmin > tmax) return null;
+        }
+      }
+      if (tmin > 0.05) {
+        const pLocal = v3.add(origL, v3.scale(dirL, tmin));
+        const nLocal = [0, 0, 0];
+        nLocal[hitAxis] = hitSign;
+        return { t: tmin, pLocal, nLocal, isSolid: false };
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 4. WEBGL RENDERER WITH MULTI-PASS PHOSPHOR BLOOM & CRT SCANLINES
+    // =========================================================================
+    const glCanvas = document.getElementById("glCanvas");
+    const hudCanvas = document.getElementById("hudCanvas");
+    const stageEl = document.getElementById("stage");
+    const gl = glCanvas.getContext("webgl", {
+      antialias: true,
+      alpha: false,
+      powerPreference: "high-performance",
+      preserveDrawingBuffer: true
+    }) || glCanvas.getContext("experimental-webgl", { antialias: true, alpha: false, preserveDrawingBuffer: true });
+
+    if (!gl) {
+      document.getElementById("webglFallback").classList.add("show");
+      return;
+    }
+
+    function compileShader(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        console.error("Shader compile error:", gl.getShaderInfoLog(sh));
+        throw new Error(gl.getShaderInfoLog(sh));
+      }
+      return sh;
+    }
+
+    function createProgram(vsSrc, fsSrc) {
+      const p = gl.createProgram();
+      gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vsSrc));
+      gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fsSrc));
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+        throw new Error(gl.getProgramInfoLog(p));
+      }
+      return p;
+    }
+
+    // --- Solid Cube & Extruded Letter Program ---
+    const solidProg = createProgram(
+      `
+      attribute vec3 aPos;
+      attribute vec3 aNorm;
+      attribute float aMat;
+      attribute float aLocalY;
+      uniform mat4 uModel;
+      uniform mat4 uViewProj;
+      varying vec3 vWorldPos;
+      varying vec3 vWorldNorm;
+      varying vec3 vLocalNorm;
+      varying float vMat;
+      varying float vLocalY;
+      void main() {
+        vec4 wp = uModel * vec4(aPos, 1.0);
+        vWorldPos = wp.xyz;
+        vWorldNorm = normalize((uModel * vec4(aNorm, 0.0)).xyz);
+        vLocalNorm = aNorm;
+        vMat = aMat;
+        vLocalY = aLocalY;
+        gl_Position = uViewProj * wp;
+      }
+      `,
+      `
+      precision mediump float;
+      uniform vec3 uCamPos;
+      varying vec3 vWorldPos;
+      varying vec3 vWorldNorm;
+      varying vec3 vLocalNorm;
+      varying float vMat;
+      varying float vLocalY;
+      void main() {
+        vec3 N = normalize(vWorldNorm);
+        vec3 V = normalize(uCamPos - vWorldPos);
+        vec3 L = normalize(vec3(-0.42, 0.68, 0.60));
+        float facing = max(0.0, dot(N, V));
+        float ndotl = max(0.0, dot(N, L));
+        float depthF = clamp((vWorldPos.z + 1.35) / 2.70, 0.22, 1.0);
+
+        vec3 col;
+        if (vMat < 0.5) {
+          // Hollow cube beam face (exact match to generate_bf_cube_gif.py)
+          float baseG = (abs(vLocalNorm.y) > 0.5) ? (52.0 + 85.0 * ndotl) : (34.0 + 72.0 * ndotl);
+          float g = clamp(baseG * (0.38 + 0.62 * depthF), 16.0, 175.0) / 255.0;
+          col = vec3(g * 0.14, g, g * 0.30);
+          // Subtle fresnel phosphor rim
+          float rim = pow(1.0 - facing, 3.0) * 0.12 * depthF;
+          col += vec3(rim * 0.3, rim, rim * 0.55);
+        } else if (vMat < 1.5) {
+          // Extruded B/F chrome-phosphor front face
+          float ty = clamp(vLocalY, 0.0, 1.0);
+          float horizon = exp(-pow((ty - 0.36) / 0.11, 2.0));
+          float botGlow = clamp((ty - 0.55) / 0.45, 0.0, 1.0) * 0.55;
+          float lum = clamp(0.16 + 0.76 * horizon + botGlow, 0.14, 1.0) * (0.65 + 0.35 * min(1.0, facing * 1.4));
+          // Specular glint on chrome letter when dragging fast
+          vec3 H = normalize(L + V);
+          float spec = pow(max(0.0, dot(N, H)), 24.0) * 0.32;
+          col = vec3(lum * (50.0 / 255.0), lum * (215.0 / 255.0), lum * (84.0 / 255.0)) + vec3(spec * 0.45, spec, spec * 0.65);
+        } else if (vMat < 2.5) {
+          // Extruded outer letter side wall
+          float s = 0.72 + 0.38 * ndotl;
+          col = vec3(14.0, 106.0, 40.0) / 255.0 * s * (0.45 + 0.55 * depthF);
+        } else {
+          // Extruded hole inner side wall
+          float s = 0.70 + 0.30 * ndotl;
+          col = vec3(10.0, 78.0, 30.0) / 255.0 * s * (0.45 + 0.55 * depthF);
+        }
+        gl_FragColor = vec4(col, 1.0);
+      }
+      `
+    );
+
+    // --- Glowing Wireframe Edge Program ---
+    const lineProg = createProgram(
+      `
+      attribute vec3 aPos;
+      attribute vec3 aFaceNorm;
+      attribute float aKind;
+      uniform mat4 uModel;
+      uniform mat4 uViewProj;
+      varying vec3 vWorldPos;
+      varying vec3 vFaceNorm;
+      varying float vKind;
+      void main() {
+        vec4 wp = uModel * vec4(aPos, 1.0);
+        vWorldPos = wp.xyz;
+        vFaceNorm = (uModel * vec4(aFaceNorm, 0.0)).xyz;
+        vKind = aKind;
+        vec4 cp = uViewProj * wp;
+        cp.z -= 0.0022 * cp.w; // crisp depth bias so neon edges never z-fight
+        gl_Position = cp;
+      }
+      `,
+      `
+      precision mediump float;
+      uniform vec3 uCamPos;
+      uniform float uGlowBoost;
+      varying vec3 vWorldPos;
+      varying vec3 vFaceNorm;
+      varying float vKind;
+      void main() {
+        float df = clamp((vWorldPos.z + 1.35) / 2.70, 0.28, 1.0);
+        vec3 V = normalize(uCamPos - vWorldPos);
+        float front = (length(vFaceNorm) > 0.1) ? step(0.0, dot(normalize(vFaceNorm), V)) : 0.0;
+
+        vec3 col;
+        if (vKind > 1.5) {
+          // Glowing bevel rim on B & F front outlines
+          col = vec3(175.0, 255.0, 200.0) / 255.0 * (0.72 + 0.28 * df);
+        } else if (vKind > 0.8 && front > 0.5) {
+          // Bright front outer cube frame edges
+          col = vec3(135.0, 255.0, 165.0) / 255.0 * df;
+        } else if (vKind > 0.5 && front > 0.5) {
+          // Front inner window edges
+          col = vec3(95.0, 235.0, 130.0) / 255.0 * df;
+        } else {
+          // Back / recessed cube edges
+          col = vec3(42.0, 180.0, 74.0) / 255.0 * df;
+        }
+        col *= (1.0 + uGlowBoost * 0.28);
+        gl_FragColor = vec4(col, 1.0);
+      }
+      `
+    );
+
+    // --- Fullscreen Quad Post-Processing (Bright-Extract, Separable Gaussian Bloom, CRT Composite) ---
+    const quadVS = `
+      attribute vec2 aQuad;
+      varying vec2 vUv;
+      void main() {
+        vUv = aQuad * 0.5 + 0.5;
+        gl_Position = vec4(aQuad, 0.0, 1.0);
+      }
+    `;
+
+    const blurProg = createProgram(
+      quadVS,
+      `
+      precision mediump float;
+      uniform sampler2D uTex;
+      uniform vec2 uDir;
+      uniform float uExtract;
+      varying vec2 vUv;
+      void main() {
+        // 9-tap smooth Gaussian phosphor bloom
+        float w0 = 0.227027;
+        float w1 = 0.1945946;
+        float w2 = 0.1216216;
+        float w3 = 0.054054;
+        float w4 = 0.016216;
+
+        vec3 c0 = texture2D(uTex, vUv).rgb;
+        vec3 c1 = texture2D(uTex, vUv + uDir * 1.0).rgb + texture2D(uTex, vUv - uDir * 1.0).rgb;
+        vec3 c2 = texture2D(uTex, vUv + uDir * 2.0).rgb + texture2D(uTex, vUv - uDir * 2.0).rgb;
+        vec3 c3 = texture2D(uTex, vUv + uDir * 3.0).rgb + texture2D(uTex, vUv - uDir * 3.0).rgb;
+        vec3 c4 = texture2D(uTex, vUv + uDir * 4.0).rgb + texture2D(uTex, vUv - uDir * 4.0).rgb;
+
+        if (uExtract > 0.5) {
+          c0 = max(c0 - vec3(0.32), vec3(0.0));
+          c1 = max(texture2D(uTex, vUv + uDir * 1.0).rgb - vec3(0.32), vec3(0.0))
+             + max(texture2D(uTex, vUv - uDir * 1.0).rgb - vec3(0.32), vec3(0.0));
+          c2 = max(texture2D(uTex, vUv + uDir * 2.0).rgb - vec3(0.32), vec3(0.0))
+             + max(texture2D(uTex, vUv - uDir * 2.0).rgb - vec3(0.32), vec3(0.0));
+          c3 = max(texture2D(uTex, vUv + uDir * 3.0).rgb - vec3(0.32), vec3(0.0))
+             + max(texture2D(uTex, vUv - uDir * 3.0).rgb - vec3(0.32), vec3(0.0));
+          c4 = max(texture2D(uTex, vUv + uDir * 4.0).rgb - vec3(0.32), vec3(0.0))
+             + max(texture2D(uTex, vUv - uDir * 4.0).rgb - vec3(0.32), vec3(0.0));
+        }
+
+        vec3 sum = c0 * w0 + c1 * w1 + c2 * w2 + c3 * w3 + c4 * w4;
+        gl_FragColor = vec4(sum, 1.0);
+      }
+      `
+    );
+
+    const compProg = createProgram(
+      quadVS,
+      `
+      precision mediump float;
+      uniform sampler2D uScene;
+      uniform sampler2D uBloom;
+      uniform vec2 uRes;
+      uniform float uScanlines;
+      uniform float uTime;
+      uniform float uSpinEnergy;
+      varying vec2 vUv;
+      void main() {
+        vec2 centered = (vUv - 0.5) * vec2(uRes.x / max(1.0, uRes.y), 1.0);
+        float r2 = dot(centered, centered);
+
+        // Deep emerald-black CRT backdrop + radial phosphor glow behind the cube (matches GIF!)
+        vec3 bg = vec3(1.0, 7.0, 3.0) / 255.0;
+        float bgGlow = exp(-r2 * 3.6);
+        bg += vec3(0.008, 0.085 + 0.03 * uSpinEnergy, 0.028 + 0.015 * uSpinEnergy) * bgGlow;
+
+        // Subtle dark phosphor floor/ambient grid ticks
+        vec3 sceneCol = texture2D(uScene, vUv).rgb;
+        vec3 bloomCol = texture2D(uBloom, vUv).rgb;
+        float mask = step(0.004, sceneCol.r + sceneCol.g + sceneCol.b);
+        vec3 col = mix(bg, sceneCol, mask) + bloomCol * (0.78 + 0.25 * uSpinEnergy);
+
+        // Authentic CRT scanlines (matching generate_bf_cube_gif.py 0.82 alternate row factor)
+        if (uScanlines > 0.5) {
+          float py = gl_FragCoord.y;
+          float scan = mix(1.0, 0.84, step(0.5, fract(py * 0.3333)));
+          col *= scan;
+        }
+
+        // Gentle CRT glass corner vignette
+        float vig = 1.0 - smoothstep(0.45, 1.35, length(vUv - 0.5) * 1.42) * 0.42;
+        col *= vig;
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+      `
+    );
+
+    // Upload geometry
+    const geom = buildCubeSceneGeometry();
+    const solidVBO = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, solidVBO);
+    gl.bufferData(gl.ARRAY_BUFFER, geom.solidData, gl.STATIC_DRAW);
+
+    const lineVBO = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, lineVBO);
+    gl.bufferData(gl.ARRAY_BUFFER, geom.lineData, gl.STATIC_DRAW);
+
+    const quadVBO = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadVBO);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+    // Framebuffers for scene + half-res separable bloom
+    function createFBO(w, h, withDepth) {
+      const fb = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+
+      let rb = null;
+      if (withDepth) {
+        rb = gl.createRenderbuffer();
+        gl.bindRenderbuffer(gl.RENDERBUFFER, rb);
+        gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, w, h);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return { fb, tex, rb, w, h };
+    }
+
+    let sceneFBO = null, bloomA = null, bloomB = null;
+    let cssW = 1, cssH = 1, dpr = 1;
+
+    function destroyFBO(f) {
+      if (!f) return;
+      gl.deleteFramebuffer(f.fb);
+      gl.deleteTexture(f.tex);
+      if (f.rb) gl.deleteRenderbuffer(f.rb);
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cssW = Math.max(1, stageEl.clientWidth || window.innerWidth);
+      cssH = Math.max(1, stageEl.clientHeight || window.innerHeight);
+      const pw = Math.max(2, Math.floor(cssW * dpr));
+      const ph = Math.max(2, Math.floor(cssH * dpr));
+      glCanvas.width = pw;
+      glCanvas.height = ph;
+      hudCanvas.width = pw;
+      hudCanvas.height = ph;
+
+      destroyFBO(sceneFBO);
+      destroyFBO(bloomA);
+      destroyFBO(bloomB);
+      sceneFBO = createFBO(pw, ph, true);
+      const bw = Math.max(2, pw >> 1);
+      const bh = Math.max(2, ph >> 1);
+      bloomA = createFBO(bw, bh, false);
+      bloomB = createFBO(bw, bh, false);
+    }
+    window.addEventListener("resize", resize);
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(resize).observe(stageEl);
+    }
+    resize();
+
+    // =========================================================================
+    // 5. INTERACTION, PHYSICS, FAST-DRAG ACCELERATION & RADAR PIVOT STATE
+    // =========================================================================
+    const FOV_Y = (38 * Math.PI) / 180;
+    const DEFAULT_CAM_DIST = 5.55;
+    let camDist = DEFAULT_CAM_DIST;
+    let targetCamDist = DEFAULT_CAM_DIST;
+
+    // Initial orientation matches generate_bf_cube_gif.py (tilt 24 deg, yaw -42 deg)
+    function makeInitialQuat() {
+      const qTilt = quat.fromAxisAngle([1, 0, 0], (24 * Math.PI) / 180);
+      const qYaw = quat.fromAxisAngle([0, 1, 0], (-42 * Math.PI) / 180);
+      return quat.norm(quat.mul(qTilt, qYaw));
+    }
+
+    let qCube = makeInitialQuat();
+    // Smooth, hypnotic default idle cruise speed (50% slower: ~11.0 RPM)
+    const IDLE_SPEED = (2.0 * Math.PI) / 5.44; // ~11.0 RPM
+    let omega = [0, IDLE_SPEED, 0]; // world-space angular velocity vector (rad/s)
+    let autoSpinEnabled = true;
+    let scanlinesEnabled = true;
+
+    // Pointer & Radar Blip State
+    let pointerX = -9999, pointerY = -9999;
+    let pointerInside = false;
+    let isDragging = false;
+    let activePointerId = null;
+    let lastDragX = 0, lastDragY = 0, lastDragT = 0;
+
+    // Smoothed velocity ring buffer for responsive whip/fast-drag acceleration
+    let dragSamples = [];
+    let currentWhipBoost = 1.0;
+
+    // Hover & Locked 3D pivot on cube surface
+    let hoverHit = null;          // { pLocal, nLocal } when hovering cube
+    let dragPivot = null;         // { pLocal, nLocal } locked when clicking on cube
+    let dragPivotScreen = null;   // live projected screen pos of locked pivot
+    let blipIntensity = 0.0;      // smooth animated intensity (0=off, 1=hover, 2=active drag)
+    let dragFlash = 0.0;          // transient radar lock-on flash on pointerdown
+    let radarRingPhase = 0.0;     // continuous radar pulse clock
+
+    function resetCube() {
+      qCube = makeInitialQuat();
+      const upTilted = quat.rotVec(quat.fromAxisAngle([1, 0, 0], (24 * Math.PI) / 180), [0, 1, 0]);
+      omega = autoSpinEnabled ? v3.scale(upTilted, IDLE_SPEED) : [0, 0, 0];
+      targetCamDist = DEFAULT_CAM_DIST;
+      currentWhipBoost = 1.0;
+    }
+    resetCube();
+
+    function updateHoverRaycast() {
+      if (!pointerInside || isDragging) return;
+      hoverHit = raycastCube(pointerX, pointerY, cssW, cssH, qCube, camDist, FOV_Y, geom.rayTris);
+      stageEl.classList.toggle("is-hovering", !!hoverHit);
+    }
+
+    stageEl.addEventListener("pointermove", (e) => {
+      const rect = stageEl.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      pointerX = x;
+      pointerY = y;
+      pointerInside = true;
+
+      if (!isDragging) {
+        updateHoverRaycast();
+        return;
+      }
+      if (e.pointerId !== activePointerId) return;
+
+      const now = performance.now();
+      const dx = x - lastDragX;
+      const dy = y - lastDragY;
+      const dtMs = Math.max(4, now - lastDragT);
+      const dt = dtMs / 1000.0;
+      lastDragX = x;
+      lastDragY = y;
+      lastDragT = now;
+
+      const distPx = Math.hypot(dx, dy);
+      if (distPx < 0.05) return;
+
+      // Record sample for smoothed fast-drag acceleration detection
+      dragSamples.push({ t: now, dx, dy, dt });
+      while (dragSamples.length > 0 && now - dragSamples[0].t > 75) {
+        dragSamples.shift();
+      }
+
+      // Compute smoothed pointer speed in px/sec
+      let sumDx = 0, sumDy = 0, sumDt = 0;
+      for (const s of dragSamples) {
+        sumDx += s.dx;
+        sumDy += s.dy;
+        sumDt += s.dt;
+      }
+      const speedPxSec = Math.hypot(sumDx, sumDy) / Math.max(0.014, sumDt);
+
+      // Nonlinear fast-drag acceleration curve:
+      // Slow careful drags (< 280 px/s) -> ~1.0x surgical precision
+      // Fast drags / whips (> 400..2800 px/s) -> accelerates dramatically up to ~5.2x!
+      const normSpeed = Math.max(0, (speedPxSec - 220) / 720);
+      const whipBoost = Math.min(5.2, 1.0 + Math.pow(normSpeed, 1.45) * 1.85);
+      currentWhipBoost = currentWhipBoost * 0.55 + whipBoost * 0.45;
+
+      // Convert screen drag (dx, dy) into 3D rotation axis & angle
+      // Dragging right (+dx) rotates around +Y; dragging down (+dy) rotates around +X
+      const baseSens = 2.6 / Math.min(cssW, cssH);
+      const angle = distPx * baseSens * currentWhipBoost;
+      const axis = v3.norm([dy, dx, 0]);
+
+      // Subtle roll component when grabbing near outer corners of the cube for extra physical 3D feel
+      if (dragPivot) {
+        const pWorld = quat.rotVec(qCube, dragPivot.pLocal);
+        const tangentZ = (pWorld[0] * (-dy) - pWorld[1] * dx) * 0.14;
+        const axisFull = v3.norm([dy, dx, tangentZ]);
+        const dq = quat.fromAxisAngle(axisFull, angle);
+        qCube = quat.norm(quat.mul(dq, qCube));
+
+        // Update flywheel angular velocity (and allow repeated fast whips to compound!)
+        const instOmega = v3.scale(axisFull, angle / Math.max(0.008, dt));
+        const align = v3.dot(v3.norm(omega), axisFull);
+        if (v3.len(omega) > 2.5 && align > 0.35 && currentWhipBoost > 1.35) {
+          // Compounding whip acceleration!
+          omega = v3.add(v3.scale(omega, 0.72), v3.scale(instOmega, 0.55));
+        } else {
+          omega = v3.add(v3.scale(omega, 0.35), v3.scale(instOmega, 0.65));
+        }
+      } else {
+        const dq = quat.fromAxisAngle(axis, angle);
+        qCube = quat.norm(quat.mul(dq, qCube));
+        const instOmega = v3.scale(axis, angle / Math.max(0.008, dt));
+        omega = v3.add(v3.scale(omega, 0.35), v3.scale(instOmega, 0.65));
+      }
+
+      // Clamp peak RPM gracefully (max ~42 rad/s ~ 400 RPM!)
+      const sp = v3.len(omega);
+      if (sp > 42.0) omega = v3.scale(omega, 42.0 / sp);
+    });
+
+    stageEl.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      const rect = stageEl.getBoundingClientRect();
+      pointerX = e.clientX - rect.left;
+      pointerY = e.clientY - rect.top;
+      pointerInside = true;
+
+      // Exact raycast to anchor drag pivot right on the cube surface
+      const hit = raycastCube(pointerX, pointerY, cssW, cssH, qCube, camDist, FOV_Y, geom.rayTris);
+      hoverHit = hit;
+      dragPivot = hit ? { pLocal: [...hit.pLocal], nLocal: [...hit.nLocal] } : null;
+
+      isDragging = true;
+      activePointerId = e.pointerId;
+      lastDragX = pointerX;
+      lastDragY = pointerY;
+      lastDragT = performance.now();
+      dragSamples = [];
+      currentWhipBoost = 1.0;
+      dragFlash = 1.0;
+
+      stageEl.classList.add("is-dragging");
+      stageEl.classList.remove("is-hovering");
+      try { stageEl.setPointerCapture(e.pointerId); } catch (_) {}
+
+      // Damp existing spin slightly when grabbing the cube firmly
+      if (dragPivot) {
+        omega = v3.scale(omega, 0.25);
+      }
+    });
+
+    function endDrag(e) {
+      if (!isDragging || (e && e.pointerId !== activePointerId)) return;
+      const now = performance.now();
+      // If user held still for > 110ms before releasing, stop momentum cleanly
+      if (now - lastDragT > 110) {
+        omega = [0, 0, 0];
+      } else if (dragSamples.length >= 2) {
+        // Launch boost on fast release flick!
+        let sumDx = 0, sumDy = 0, sumDt = 0;
+        for (const s of dragSamples) { sumDx += s.dx; sumDy += s.dy; sumDt += s.dt; }
+        const flickSpeed = Math.hypot(sumDx, sumDy) / Math.max(0.015, sumDt);
+        if (flickSpeed > 500) {
+          const extra = Math.min(1.85, 1.0 + (flickSpeed - 500) / 1400);
+          omega = v3.scale(omega, extra);
+          const sp = v3.len(omega);
+          if (sp > 42.0) omega = v3.scale(omega, 42.0 / sp);
+        }
+      }
+      isDragging = false;
+      activePointerId = null;
+      dragPivot = null;
+      stageEl.classList.remove("is-dragging");
+      updateHoverRaycast();
+    }
+
+    stageEl.addEventListener("pointerup", endDrag);
+    stageEl.addEventListener("pointercancel", endDrag);
+    stageEl.addEventListener("pointerleave", () => {
+      if (!isDragging) {
+        pointerInside = false;
+        hoverHit = null;
+        stageEl.classList.remove("is-hovering");
+      }
+    });
+
+    stageEl.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      targetCamDist = Math.max(2.9, Math.min(8.5, targetCamDist + e.deltaY * 0.0032));
+    }, { passive: false });
+
+    stageEl.addEventListener("dblclick", resetCube);
+
+    // Buttons & Keyboard shortcuts
+    const btnReset = document.getElementById("btnReset");
+    const btnScanlines = document.getElementById("btnScanlines");
+    const btnSpin = document.getElementById("btnSpin");
+    const teleRpm = document.getElementById("teleRpm");
+    const telePivot = document.getElementById("telePivot");
+    const teleBoost = document.getElementById("teleBoost");
+
+    btnReset.addEventListener("click", resetCube);
+    btnScanlines.addEventListener("click", () => {
+      scanlinesEnabled = !scanlinesEnabled;
+      btnScanlines.classList.toggle("is-active", scanlinesEnabled);
+    });
+    btnSpin.addEventListener("click", () => {
+      autoSpinEnabled = !autoSpinEnabled;
+      btnSpin.classList.toggle("is-active", autoSpinEnabled);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "r" || e.key === "R") resetCube();
+      else if (e.key === "s" || e.key === "S") btnScanlines.click();
+      else if (e.key === " ") { e.preventDefault(); btnSpin.click(); }
+    });
+
+    // =========================================================================
+    // 6. RADAR BLIP 2D OVERLAY RENDERER (HOVER TARGET & PROMINENT DRAG LOCK)
+    // =========================================================================
+    const hudCtx = hudCanvas.getContext("2d");
+
+    function drawRadarBlip(timeSec, viewProj) {
+      hudCtx.clearRect(0, 0, hudCanvas.width, hudCanvas.height);
+
+      // Choose active 3D pivot (locked drag pivot > hover surface hit)
+      const activePivot = isDragging ? dragPivot : hoverHit;
+      const targetIntensity = isDragging ? (dragPivot ? 2.0 : 0.0) : (hoverHit ? 1.0 : 0.0);
+      blipIntensity += (targetIntensity - blipIntensity) * 0.24;
+      dragFlash *= 0.86;
+
+      if (!activePivot || blipIntensity < 0.02) {
+        dragPivotScreen = null;
+        return;
+      }
+
+      const pWorld = quat.rotVec(qCube, activePivot.pLocal);
+      const nWorld = quat.rotVec(qCube, activePivot.nLocal);
+      const viewDir = v3.norm(v3.sub([0, 0, camDist], pWorld));
+      const isBackface = v3.dot(nWorld, viewDir) < -0.05;
+
+      const sp = projectPointToScreen(pWorld, viewProj, cssW, cssH);
+      if (!sp || sp.w <= 0) return;
+      dragPivotScreen = sp;
+
+      hudCtx.save();
+      hudCtx.scale(dpr, dpr);
+
+      const x = sp.x;
+      const y = sp.y;
+      const dragging = isDragging && !!dragPivot;
+      const dragAmt = Math.max(0, Math.min(1, blipIntensity - 1.0));
+      const baseAlpha = Math.min(1, blipIntensity) * (isBackface ? 0.52 : 1.0);
+
+      // Core radar color transitions from bright CRT emerald-mint (hover) -> intense electric cyan-lime (drag lock!)
+      const coreRgb = dragging ? "125, 255, 245" : "88, 255, 148";
+      const ringRgb = dragging ? "80, 255, 225" : "60, 255, 130";
+      const hotRgb = dragging ? "255, 255, 170" : "225, 255, 235";
+
+      // 1. Subtle velocity tether from locked pivot to pointer while actively dragging
+      if (dragging && pointerInside) {
+        const tdist = Math.hypot(pointerX - x, pointerY - y);
+        if (tdist > 8) {
+          hudCtx.save();
+          const grad = hudCtx.createLinearGradient(x, y, pointerX, pointerY);
+          grad.addColorStop(0, `rgba(${ringRgb}, ${0.72 * baseAlpha})`);
+          grad.addColorStop(1, `rgba(255, 240, 110, ${0.42 * baseAlpha})`);
+          hudCtx.strokeStyle = grad;
+          hudCtx.lineWidth = 1.6;
+          hudCtx.setLineDash([5, 4]);
+          hudCtx.beginPath();
+          hudCtx.moveTo(x, y);
+          hudCtx.lineTo(pointerX, pointerY);
+          hudCtx.stroke();
+          hudCtx.restore();
+
+          // Small pointer anchor pip
+          hudCtx.beginPath();
+          hudCtx.arc(pointerX, pointerY, 3.2, 0, Math.PI * 2);
+          hudCtx.fillStyle = `rgba(255, 245, 130, ${0.75 * baseAlpha})`;
+          hudCtx.fill();
+        }
+      }
+
+      // 2. Expanding animated radar sonar rings (2 crisp emerald rings on hover, 3 huge intense rings on drag!)
+      const ringCount = dragging ? 3 : 2;
+      const maxRad = (34 + dragAmt * 38) * (1.0 + Math.min(0.45, (currentWhipBoost - 1.0) * 0.12));
+      for (let i = 0; i < ringCount; i++) {
+        const p = (radarRingPhase + i / ringCount) % 1.0;
+        const r = 6 + p * maxRad;
+        const alpha = Math.pow(1.0 - p, 1.55) * (0.82 + dragAmt * 0.18) * baseAlpha;
+        hudCtx.beginPath();
+        hudCtx.arc(x, y, r, 0, Math.PI * 2);
+        hudCtx.strokeStyle = `rgba(${ringRgb}, ${alpha.toFixed(3)})`;
+        hudCtx.lineWidth = (1.75 + dragAmt * 1.65) * (1.0 - p * 0.38);
+        if (isBackface) hudCtx.setLineDash([4, 4]);
+        else hudCtx.setLineDash([]);
+        hudCtx.stroke();
+      }
+      hudCtx.setLineDash([]);
+
+      // 3. Click lock-on burst ring
+      if (dragFlash > 0.03) {
+        const fr = 12 + (1.0 - dragFlash) * 56;
+        hudCtx.beginPath();
+        hudCtx.arc(x, y, fr, 0, Math.PI * 2);
+        hudCtx.strokeStyle = `rgba(255, 255, 175, ${(dragFlash * 0.9).toFixed(3)})`;
+        hudCtx.lineWidth = 3.0;
+        hudCtx.stroke();
+      }
+
+      // 4. Orbiting radar sweep arc + tactical crosshair ticks
+      const reticleR = 13 + dragAmt * 9;
+      const rot = timeSec * (dragging ? 4.0 : 1.65);
+
+      // Rotating radar sweep wedge glow
+      hudCtx.save();
+      hudCtx.translate(x, y);
+      hudCtx.rotate(rot);
+      hudCtx.beginPath();
+      hudCtx.arc(0, 0, reticleR, 0, Math.PI * 0.72);
+      hudCtx.strokeStyle = `rgba(${coreRgb}, ${(0.72 + dragAmt * 0.28) * baseAlpha})`;
+      hudCtx.lineWidth = 1.9 + dragAmt * 1.4;
+      hudCtx.stroke();
+
+      // 4 crisp tactical bracket ticks around pivot
+      const tickIn = reticleR - 2.5;
+      const tickOut = reticleR + (4.5 + dragAmt * 6.5);
+      hudCtx.strokeStyle = `rgba(${hotRgb}, ${(0.72 + dragAmt * 0.28) * baseAlpha})`;
+      hudCtx.lineWidth = 1.5 + dragAmt * 1.2;
+      for (let k = 0; k < 4; k++) {
+        const a = (k * Math.PI) / 2;
+        hudCtx.beginPath();
+        hudCtx.moveTo(Math.cos(a) * tickIn, Math.sin(a) * tickIn);
+        hudCtx.lineTo(Math.cos(a) * tickOut, Math.sin(a) * tickOut);
+        hudCtx.stroke();
+      }
+      hudCtx.restore();
+
+      // 5. Outer phosphor glow halo + glowing radar blip core dot
+      const haloR = 20 + dragAmt * 22;
+      const halo = hudCtx.createRadialGradient(x, y, 0, x, y, haloR);
+      halo.addColorStop(0, `rgba(${hotRgb}, ${(0.88 + dragAmt * 0.12) * baseAlpha})`);
+      halo.addColorStop(0.34, `rgba(${coreRgb}, ${(0.62 + dragAmt * 0.34) * baseAlpha})`);
+      halo.addColorStop(1, `rgba(${ringRgb}, 0)`);
+      hudCtx.fillStyle = halo;
+      hudCtx.beginPath();
+      hudCtx.arc(x, y, haloR, 0, Math.PI * 2);
+      hudCtx.fill();
+
+      // Solid crisp center dot
+      const dotR = (4.8 + dragAmt * 3.8) * (1.0 + 0.09 * Math.sin(timeSec * (dragging ? 16 : 6.5)));
+      hudCtx.beginPath();
+      hudCtx.arc(x, y, dotR, 0, Math.PI * 2);
+      hudCtx.fillStyle = `rgba(${coreRgb}, ${baseAlpha})`;
+      hudCtx.fill();
+
+      // Hot white-mint pinpoint center
+      hudCtx.beginPath();
+      hudCtx.arc(x, y, dotR * 0.54, 0, Math.PI * 2);
+      hudCtx.fillStyle = `rgba(255, 255, 240, ${baseAlpha})`;
+      hudCtx.fill();
+
+      // 6. Compact floating CRT micro-tag next to blip when dragging (extra prominent!)
+      if (dragging) {
+        const tag = currentWhipBoost > 1.25
+          ? `PIVOT LOCK // ${currentWhipBoost.toFixed(1)}x`
+          : "PIVOT LOCK";
+        hudCtx.font = "bold 11px 'Courier New', Consolas, monospace";
+        const tw = hudCtx.measureText(tag).width;
+        const tx = x + reticleR + 12;
+        const ty = y - 10;
+        hudCtx.fillStyle = `rgba(1, 18, 12, ${0.82 * baseAlpha})`;
+        hudCtx.strokeStyle = `rgba(${ringRgb}, ${0.72 * baseAlpha})`;
+        hudCtx.lineWidth = 1;
+        hudCtx.fillRect(tx - 4, ty - 11, tw + 8, 16);
+        hudCtx.strokeRect(tx - 4, ty - 11, tw + 8, 16);
+        hudCtx.fillStyle = `rgba(${hotRgb}, ${baseAlpha})`;
+        hudCtx.fillText(tag, tx, ty + 1);
+      }
+
+      hudCtx.restore();
+    }
+
+    // =========================================================================
+    // 7. MAIN REAL-TIME RENDER LOOP
+    // =========================================================================
+    let lastT = performance.now();
+    let lastTeleUpdate = 0;
+
+    function drawQuad(prog) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadVBO);
+      const loc = gl.getAttribLocation(prog, "aQuad");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      gl.disableVertexAttribArray(loc);
+    }
+
+    function frame(now) {
+      requestAnimationFrame(frame);
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000.0));
+      lastT = now;
+      const timeSec = now * 0.001;
+
+      // Smooth camera zoom
+      camDist += (targetCamDist - camDist) * Math.min(1, dt * 10);
+
+      // Update free-spin physics when not dragging
+      if (!isDragging) {
+        currentWhipBoost += (1.0 - currentWhipBoost) * Math.min(1, dt * 5.0);
+        const speed = v3.len(omega);
+        if (speed > 1e-4) {
+          const dq = quat.fromAxisAngle(omega, speed * dt);
+          qCube = quat.norm(quat.mul(dq, qCube));
+        }
+
+        if (autoSpinEnabled) {
+          // Decay excess velocity smoothly toward the classic tilted Buck-Fifty idle cruise speed
+          const idleAxis = quat.rotVec(quat.fromAxisAngle([1, 0, 0], (24 * Math.PI) / 180), [0, 1, 0]);
+          const targetOmega = v3.scale(idleAxis, IDLE_SPEED);
+          const diff = v3.sub(omega, targetOmega);
+          const decayRate = speed > 6.0 ? 0.92 : 1.15;
+          omega = v3.add(targetOmega, v3.scale(diff, Math.exp(-decayRate * dt)));
+        } else if (speed > 1e-4) {
+          const damp = speed > 6.0 ? 0.88 : 0.72;
+          omega = v3.scale(omega, Math.exp(-damp * dt));
+        }
+        // Keep hover raycast live as the cube rotates beneath a stationary mouse!
+        if (pointerInside) updateHoverRaycast();
+      }
+
+      const spinSpeed = v3.len(omega);
+      const spinEnergy = Math.min(1.0, Math.max(0.0, (spinSpeed - IDLE_SPEED) / 16.0));
+      radarRingPhase = (radarRingPhase + dt * (isDragging ? 1.65 + spinEnergy * 1.1 : 0.85)) % 1.0;
+
+      // Build transforms
+      const aspect = cssW / Math.max(1, cssH);
+      const proj = mat4Perspective(FOV_Y, aspect, 0.2, 40.0);
+      const view = mat4Translate(0, 0, -camDist);
+      const viewProj = mat4Mul(proj, view);
+      const model = quat.toMat4(qCube);
+
+      // --- PASS 1: Render 3D Solid Cube + Glowing Wireframes into sceneFBO ---
+      gl.bindFramebuffer(gl.FRAMEBUFFER, sceneFBO.fb);
+      gl.viewport(0, 0, sceneFBO.w, sceneFBO.h);
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.enable(gl.CULL_FACE);
+      gl.cullFace(gl.BACK);
+
+      // Draw solid beams & extruded B/F letters
+      gl.useProgram(solidProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(solidProg, "uModel"), false, model);
+      gl.uniformMatrix4fv(gl.getUniformLocation(solidProg, "uViewProj"), false, viewProj);
+      gl.uniform3f(gl.getUniformLocation(solidProg, "uCamPos"), 0, 0, camDist);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, solidVBO);
+      const sStride = 8 * 4;
+      const aPosS = gl.getAttribLocation(solidProg, "aPos");
+      const aNormS = gl.getAttribLocation(solidProg, "aNorm");
+      const aMatS = gl.getAttribLocation(solidProg, "aMat");
+      const aLocalYS = gl.getAttribLocation(solidProg, "aLocalY");
+      gl.enableVertexAttribArray(aPosS);
+      gl.vertexAttribPointer(aPosS, 3, gl.FLOAT, false, sStride, 0);
+      gl.enableVertexAttribArray(aNormS);
+      gl.vertexAttribPointer(aNormS, 3, gl.FLOAT, false, sStride, 12);
+      gl.enableVertexAttribArray(aMatS);
+      gl.vertexAttribPointer(aMatS, 1, gl.FLOAT, false, sStride, 24);
+      gl.enableVertexAttribArray(aLocalYS);
+      gl.vertexAttribPointer(aLocalYS, 1, gl.FLOAT, false, sStride, 28);
+      gl.drawArrays(gl.TRIANGLES, 0, geom.solidCount);
+      gl.disableVertexAttribArray(aPosS);
+      gl.disableVertexAttribArray(aNormS);
+      gl.disableVertexAttribArray(aMatS);
+      gl.disableVertexAttribArray(aLocalYS);
+
+      // Draw depth-tested glowing 3D edge lines
+      gl.disable(gl.CULL_FACE);
+      gl.useProgram(lineProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, "uModel"), false, model);
+      gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, "uViewProj"), false, viewProj);
+      gl.uniform3f(gl.getUniformLocation(lineProg, "uCamPos"), 0, 0, camDist);
+      gl.uniform1f(gl.getUniformLocation(lineProg, "uGlowBoost"), spinEnergy);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, lineVBO);
+      const lStride = 7 * 4;
+      const aPosL = gl.getAttribLocation(lineProg, "aPos");
+      const aFnL = gl.getAttribLocation(lineProg, "aFaceNorm");
+      const aKindL = gl.getAttribLocation(lineProg, "aKind");
+      gl.enableVertexAttribArray(aPosL);
+      gl.vertexAttribPointer(aPosL, 3, gl.FLOAT, false, lStride, 0);
+      gl.enableVertexAttribArray(aFnL);
+      gl.vertexAttribPointer(aFnL, 3, gl.FLOAT, false, lStride, 12);
+      gl.enableVertexAttribArray(aKindL);
+      gl.vertexAttribPointer(aKindL, 1, gl.FLOAT, false, lStride, 24);
+      gl.drawArrays(gl.LINES, 0, geom.lineCount);
+      gl.disableVertexAttribArray(aPosL);
+      gl.disableVertexAttribArray(aFnL);
+      gl.disableVertexAttribArray(aKindL);
+
+      // --- PASS 2: Horizontal Bright-Extract + Bloom into bloomA ---
+      gl.disable(gl.DEPTH_TEST);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bloomA.fb);
+      gl.viewport(0, 0, bloomA.w, bloomA.h);
+      gl.useProgram(blurProg);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, sceneFBO.tex);
+      gl.uniform1i(gl.getUniformLocation(blurProg, "uTex"), 0);
+      gl.uniform2f(gl.getUniformLocation(blurProg, "uDir"), 2.4 / bloomA.w, 0.0);
+      gl.uniform1f(gl.getUniformLocation(blurProg, "uExtract"), 1.0);
+      drawQuad(blurProg);
+
+      // --- PASS 3: Vertical Bloom into bloomB ---
+      gl.bindFramebuffer(gl.FRAMEBUFFER, bloomB.fb);
+      gl.viewport(0, 0, bloomB.w, bloomB.h);
+      gl.bindTexture(gl.TEXTURE_2D, bloomA.tex);
+      gl.uniform2f(gl.getUniformLocation(blurProg, "uDir"), 0.0, 2.4 / bloomB.h);
+      gl.uniform1f(gl.getUniformLocation(blurProg, "uExtract"), 0.0);
+      drawQuad(blurProg);
+
+      // --- PASS 4: Final CRT Composite to Screen ---
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+      gl.useProgram(compProg);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, sceneFBO.tex);
+      gl.uniform1i(gl.getUniformLocation(compProg, "uScene"), 0);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, bloomB.tex);
+      gl.uniform1i(gl.getUniformLocation(compProg, "uBloom"), 1);
+      gl.uniform2f(gl.getUniformLocation(compProg, "uRes"), glCanvas.width, glCanvas.height);
+      gl.uniform1f(gl.getUniformLocation(compProg, "uScanlines"), scanlinesEnabled ? 1.0 : 0.0);
+      gl.uniform1f(gl.getUniformLocation(compProg, "uTime"), timeSec);
+      gl.uniform1f(gl.getUniformLocation(compProg, "uSpinEnergy"), spinEnergy);
+      drawQuad(compProg);
+
+      // --- PASS 5: Draw Animated Radar Blip Pivot Overlay ---
+      drawRadarBlip(timeSec, viewProj);
+
+      // Update live HUD telemetry (~15 Hz)
+      if (now - lastTeleUpdate > 65) {
+        lastTeleUpdate = now;
+        const rpm = (spinSpeed * 60) / (2 * Math.PI);
+        teleRpm.textContent = rpm.toFixed(1) + " RPM";
+        teleRpm.className = "tele-val" + (rpm > 65 ? " hot" : "");
+
+        if (isDragging && dragPivot) {
+          telePivot.textContent = "ACTIVE LOCK";
+          telePivot.className = "tele-val lock";
+        } else if (hoverHit) {
+          telePivot.textContent = "TARGET READY";
+          telePivot.className = "tele-val";
+        } else {
+          telePivot.textContent = "SCANNING";
+          telePivot.className = "tele-val";
+        }
+
+        teleBoost.textContent = currentWhipBoost.toFixed(2) + "x";
+        teleBoost.className = "tele-val" + (currentWhipBoost > 1.35 ? " hot" : "");
+      }
+    }
+
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>

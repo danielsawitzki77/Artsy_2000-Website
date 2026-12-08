@@ -140,6 +140,9 @@ a:hover {
   border: 3px inset #808080;
   padding: 12px;
   text-align: center;
+  position: relative;
+  overflow: visible;
+  z-index: 5;
 }
 
 .header-banner-layout {
@@ -147,6 +150,23 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  overflow: visible;
+}
+
+.cube-gif-link,
+.cube-gif-link:visited,
+.cube-gif-link:hover {
+  display: inline-block;
+  position: relative;
+  z-index: 10;
+  line-height: 0;
+  text-decoration: none;
+  background: transparent !important;
+  cursor: pointer;
+}
+
+.cube-gif-link:hover {
+  z-index: 50;
 }
 
 .cube-gif-header {
@@ -154,6 +174,19 @@ a:hover {
   height: 60px;
   border: 2px solid #ffff00;
   object-fit: cover;
+  display: block;
+  position: relative;
+  transform: scale(1);
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.28s ease;
+}
+
+.cube-gif-link:hover .cube-gif-header,
+.cube-gif-header:hover {
+  border-color: #66ffaa;
+  box-shadow: 0 0 18px rgba(70, 255, 145, 0.9), 0 6px 18px rgba(0, 0, 0, 0.7);
+  transform: scale(1.5);
 }
 
 /* Thin Full-Width Free Ad-Supported Edition Promo Banner (under Header) */
