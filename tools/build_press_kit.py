@@ -82,18 +82,18 @@ SCREENSHOT_SPECS = [
         "Subject 13 striding down a glossy raytraced checkerboard runway flanked by floating 3D geometric primitives, green wireframe ridges, and a synthwave sun.",
     ),
     (
-        SCREENSHOT_SOURCE_ROOT / "Gps_1.png",
-        "artsy_2000_06_gps_utah_triangulation.png",
-        "GPS Mode — Utah Orbital Satellite Triangulation",
+        SCREENSHOT_SOURCE_ROOT / "Rolodex.png",
+        "artsy_2000_06_sec09_hacker_rolodex.png",
+        "Sec-09 Hacker Rolodex — Underground Dossier #04 (ASH_VORTEX)",
         "crt",
-        "'Grid-Locked & Pepperoni-Shocked': zooming across public-domain USGS/USDA Utah aerial imagery to triangulate Site Alpha-4 before the pass expires.",
+        "ROLO-DEX // SEC-09 Digital Index profiling 30 underground Salt Lake BBS hackers with exploit payloads, mail spools, and vintage rigs (Nadine 'Soot' Delgado's 1989 Sun SPARCstation), framed by scrolling C++ source code.",
     ),
     (
-        SCREENSHOT_SOURCE_ROOT / "Rise_2.png",
-        "artsy_2000_07_the_rise_cpu_raytracer.png",
-        "The Rise — Real-Time CPU Raytracer & Reflections",
+        SCREENSHOT_SOURCE_ROOT / "HackerTerminal_1.png",
+        "artsy_2000_07_irix_terminal_soundtrack_crt.png",
+        "Chase Mode — Live IRIX 6.5 Hacker Terminal & Holon Soundtrack CRT",
         "3d",
-        "Multi-threaded CPU raytracing with reflective crystal monoliths, mirrored checkerboard ocean, floating horizon sphere, and live ECG vitals.",
+        "Buck-Fifty CRT monitor mid-Chase Mode: an active green-phosphor IRIX 6.5 Unix exploit terminal ('BeefSupreme') overlays the wireframe skyline and red Spike Sphere above the live Holon soundtrack equalizer.",
     ),
     (
         SCREENSHOT_SOURCE_ROOT / "B-50.png",
@@ -103,18 +103,18 @@ SCREENSHOT_SPECS = [
         "16mm commercial footage of a Model B-50 pickup ripping donuts outside Buck-Fifty Innovation Labs' brutalist rooftop concrete hypercube.",
     ),
     (
-        SCREENSHOT_SOURCE_ROOT / "Conversation.png",
-        "artsy_2000_09_conversation_prep_ward.png",
-        "Terminal Interrogation — Surgical Prep Ward (Stall 03)",
+        SCREENSHOT_SOURCE_ROOT / "Gps_1.png",
+        "artsy_2000_09_gps_utah_triangulation.png",
+        "GPS Mode — Utah Orbital Satellite Triangulation",
         "crt",
-        "High-pressure CRT dialogue bluffing the Prep Orderly while pre-sedative interference scrambles reply options under a ticking suspicion meter.",
+        "'Grid-Locked & Pepperoni-Shocked': zooming across public-domain USGS/USDA Utah aerial imagery to triangulate Site Alpha-4 before the pass expires.",
     ),
     (
-        SCREENSHOT_SOURCE_ROOT / "Isolate_2.png",
-        "artsy_2000_10_isolate_containment_grid.png",
-        "Iso-Lation Ward — 14x14 Stepped Isometric Grid",
+        SCREENSHOT_SOURCE_ROOT / "Rise_2.png",
+        "artsy_2000_10_the_rise_cpu_raytracer.png",
+        "The Rise — Real-Time CPU Raytracer & Reflections",
         "3d",
-        "Tactical 3D raytraced containment board with five elevation tiers, glowing patrol trails, and R/G/B sentinel drones hunting Subject 13.",
+        "Multi-threaded CPU raytracing with reflective crystal monoliths, mirrored checkerboard ocean, floating horizon sphere, and live ECG vitals.",
     ),
     (
         SCREENSHOT_SOURCE_ROOT / "Surgeon.png",
@@ -124,18 +124,18 @@ SCREENSHOT_SPECS = [
         "Live-action TV Break transmission introducing Chief Neurocompliance Officer Dr. Sterling outside Theatre 04's operating bay.",
     ),
     (
-        SCREENSHOT_SOURCE_ROOT / "Surgery_1.png",
-        "artsy_2000_12_surgery_just_let_go.png",
-        "Brain Surgery ('Just Let Go') — Operating Theater",
+        SCREENSHOT_SOURCE_ROOT / "Conversation.png",
+        "artsy_2000_12_conversation_prep_ward.png",
+        "Terminal Interrogation — Surgical Prep Ward (Stall 03)",
         "crt",
-        "1990s point-and-click operating theater with surgical tool inventory, verb actions, and flashing crimson alert cues.",
+        "High-pressure CRT dialogue bluffing the Prep Orderly while pre-sedative interference scrambles reply options under a ticking suspicion meter.",
     ),
     (
-        SCREENSHOT_SOURCE_ROOT / "Chase3D_7.png",
-        "artsy_2000_13_chase_crt_shatter.png",
-        "Chase Mode — CRT Distortion & Spike Sphere Shatter",
+        SCREENSHOT_SOURCE_ROOT / "Isolate_2.png",
+        "artsy_2000_13_isolate_containment_grid.png",
+        "Iso-Lation Ward — 14x14 Stepped Isometric Grid",
         "3d",
-        "Full Buck-Fifty CRT bezel presentation of Chase Mode mid-chaos: chromatic scanline distortion rippling across a detonating pink Fibonacci Spike Sphere and debris storm over a reflective checkerboard floor.",
+        "Tactical 3D raytraced containment board with five elevation tiers, glowing patrol trails, and R/G/B sentinel drones hunting Subject 13.",
     ),
     (
         SCREENSHOT_SOURCE_ROOT / "Archives.png",
@@ -152,18 +152,18 @@ SCREENSHOT_SPECS = [
         "1990s Saturday-morning animated TV Break hijack showing armored nemesis Skullthor breaching the Sub-Level 4 green-CRT server room.",
     ),
     (
-        SCREENSHOT_SOURCE_ROOT / "Edge_1.png",
-        "artsy_2000_16_edge_pipe_hypercube.png",
-        "Edge Computing — 3D Aluminum Pipe Hypercube",
+        SCREENSHOT_SOURCE_ROOT / "Chase3D_7.png",
+        "artsy_2000_16_chase_crt_shatter.png",
+        "Chase Mode — CRT Distortion & Spike Sphere Shatter",
         "3d",
-        "High-speed banking traversal along metallic conduit pipes wrapping a massive 3D hypercube, complete with manifold key radar HUD.",
+        "Full Buck-Fifty CRT bezel presentation of Chase Mode mid-chaos: chromatic scanline distortion rippling across a detonating pink Fibonacci Spike Sphere and debris storm over a reflective checkerboard floor.",
     ),
     (
-        SCREENSHOT_SOURCE_ROOT / "Loading.png",
-        "artsy_2000_17_loading_raytracing_irl.png",
-        "CRT Intermission — 'Raytracing IRL' Animated Bumper",
+        SCREENSHOT_SOURCE_ROOT / "Surgery_1.png",
+        "artsy_2000_17_surgery_just_let_go.png",
+        "Brain Surgery ('Just Let Go') — Operating Theater",
         "crt",
-        "Green phosphor retro rubber-hose cartoon playing on the Buck-Fifty CRT monitor between cognitive evaluation protocols.",
+        "1990s point-and-click operating theater with surgical tool inventory, verb actions, and flashing crimson alert cues.",
     ),
     (
         SCREENSHOT_SOURCE_ROOT / "Vouchers.png",
@@ -173,29 +173,43 @@ SCREENSHOT_SPECS = [
         "Dr. Brad Vance pitching the 1990s Value Pack of complimentary personal pan pizza vouchers during a mandatory Sub-Level 4 TV Break.",
     ),
     (
+        SCREENSHOT_SOURCE_ROOT / "Edge_1.png",
+        "artsy_2000_19_edge_pipe_hypercube.png",
+        "Edge Computing — 3D Aluminum Pipe Hypercube",
+        "3d",
+        "High-speed banking traversal along metallic conduit pipes wrapping a massive 3D hypercube, complete with manifold key radar HUD.",
+    ),
+    (
+        SCREENSHOT_SOURCE_ROOT / "Loading.png",
+        "artsy_2000_20_loading_raytracing_irl.png",
+        "CRT Intermission — 'Raytracing IRL' Animated Bumper",
+        "crt",
+        "Green phosphor retro rubber-hose cartoon playing on the Buck-Fifty CRT monitor between cognitive evaluation protocols.",
+    ),
+    (
         SCREENSHOT_SOURCE_ROOT / "Editor_2.png",
-        "artsy_2000_19_editor_sculpt_chain.png",
+        "artsy_2000_21_editor_sculpt_chain.png",
         "Ascend Mode 3D Editor — Sculpted Reflective Sphere Chain",
         "3d",
         "User-sculpted curving chain of checkered emerald, cyan, and violet reflective spheres built in Ascend Mode and ready for instant POV-Ray 3.7 turntable export.",
     ),
     (
         SCREENSHOT_SOURCE_ROOT / "Labyrinth_1.png",
-        "artsy_2000_20_labyrinth_emerald_crt.png",
+        "artsy_2000_22_labyrinth_emerald_crt.png",
         "The Labyrinth — Emerald Phosphor Maze & ECG HUD",
         "crt",
         "Dual-panel phosphor CRT maze and first-person wireframe corridor with live electrocardiogram readout and scanline sprite-catching.",
     ),
     (
         SCREENSHOT_SOURCE_ROOT / "Chase3D_4.png",
-        "artsy_2000_21_chase_checkerboard_horizon.png",
+        "artsy_2000_23_chase_checkerboard_horizon.png",
         "Chase Mode — Reflective Checkerboard Pursuit",
         "3d",
         "High-velocity software-rendered 3D pursuit across a rippling blue checkerboard plane with reflective geometric projectiles and skyline peaks.",
     ),
     (
         SCREENSHOT_SOURCE_ROOT / "PizzaRace_1.png",
-        "artsy_2000_22_pizza_delivery_race.png",
+        "artsy_2000_24_pizza_delivery_race.png",
         "Pizza Delivery Race — 16-Bit Desert Highway Run",
         "crt",
         "OutRun-inspired 5-lane desert highway escape featuring roadside brick barriers, oncoming traffic, and a cosmic rotating pizza skybox.",
@@ -700,6 +714,17 @@ def build():
     MEDIA_THUMBS_DIR.mkdir(parents=True, exist_ok=True)
     DOWNLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
+    # Pre-validate branding sources BEFORE clearing directories; if an intermediate generated
+    # asset under tools/generated/ is absent, preserve the already-built copy in media/branding/.
+    preserved_branding: dict[str, bytes] = {}
+    for src, dst_name, *_ in BRANDING_SPECS:
+        if not src.exists():
+            existing = MEDIA_BRANDING_DIR / dst_name
+            if existing.exists():
+                preserved_branding[dst_name] = existing.read_bytes()
+            else:
+                raise FileNotFoundError(f"Missing branding source: {src}")
+
     # Clear old generated files in target folders so re-runs stay clean
     for d in (MEDIA_SCREENSHOTS_DIR, MEDIA_BRANDING_DIR, MEDIA_THUMBS_DIR, DOWNLOADS_DIR):
         for child in d.iterdir():
@@ -708,18 +733,20 @@ def build():
 
     manifest = {"screenshots": [], "branding": [], "downloads": {}}
 
-    # 1. Copy curated screenshots + generate lightweight web thumbnails (640x400 JPG)
-    #    ZIPs and direct downloads always serve the untouched lossless 1920x1200 PNGs.
+    # 1. Export lossless 1920x1200 RGB PNGs (stripping unused opaque alpha channels
+    #    with zlib level 9 so Artsy_2000_Press_Kit.zip stays well under GitHub's 100 MB limit)
+    #    + generate lightweight web thumbnails (640x400 JPG).
     for src, dst_name, title, category, caption in SCREENSHOT_SPECS:
         if not src.exists():
             raise FileNotFoundError(f"Missing screenshot source: {src}")
         dst = MEDIA_SCREENSHOTS_DIR / dst_name
-        shutil.copy2(src, dst)
         thumb_name = Path(dst_name).stem + ".jpg"
         thumb_dst = MEDIA_THUMBS_DIR / thumb_name
-        with Image.open(dst) as im:
+        with Image.open(src) as im:
             w, h = im.size
-            thumb = im.convert("RGB").resize((640, 400), Image.Resampling.LANCZOS)
+            rgb = im.convert("RGB")
+            rgb.save(dst, format="PNG", optimize=True, compress_level=9)
+            thumb = rgb.resize((640, 400), Image.Resampling.LANCZOS)
             thumb.save(thumb_dst, format="JPEG", quality=84, optimize=True, progressive=True)
         size = dst.stat().st_size
         manifest["screenshots"].append({
@@ -738,13 +765,16 @@ def build():
 
     # 2. Copy curated branding / logos / key art / renders / collector box art (+ preview thumb for heavy assets)
     for src, dst_name, title, kind, transparent in BRANDING_SPECS:
-        if not src.exists():
-            raise FileNotFoundError(f"Missing branding source: {src}")
         dst = MEDIA_BRANDING_DIR / dst_name
 
         # Smart format conversion & optimization for large 300-DPI Collector's Edition source PNGs
         # so Artsy_2000_Press_Kit.zip stays well under GitHub's 100 MB file limit while staying print/editorial crisp!
-        if dst_name == "artsy_2000_bigbox_3d_transparent.png":
+        if not src.exists():
+            if dst_name in preserved_branding:
+                dst.write_bytes(preserved_branding[dst_name])
+            else:
+                raise FileNotFoundError(f"Missing branding source: {src}")
+        elif dst_name == "artsy_2000_bigbox_3d_transparent.png":
             with Image.open(src) as im_rgba:
                 tw = 1500
                 th = max(1, round(im_rgba.height * (tw / im_rgba.width)))
