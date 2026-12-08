@@ -499,7 +499,8 @@ a:hover {
 }
 
 .b50-dl-fat-btn:hover,
-.b50-dl-steam-btn:hover {
+.b50-dl-steam-btn:hover,
+.b50-dl-wallpapers-btn:hover {
   filter: brightness(1.12);
 }
 
@@ -558,6 +559,7 @@ a:hover {
   line-height: 1.2;
   text-shadow: 2px 2px #07101a;
   cursor: pointer;
+  margin-bottom: 10px;
 }
 
 .b50-dl-steam-label {
@@ -576,6 +578,52 @@ a:hover {
   box-shadow: 2px 2px 0 #000000;
 }
 
+.b50-dl-wallpapers-btn,
+.b50-dl-wallpapers-btn:visited {
+  display: grid;
+  grid-template-columns: 30px 1fr 30px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(180deg, #fff05a 0%, #f2be00 55%, #c78d00 100%) !important;
+  color: #1a1100 !important;
+  border-top: 4px solid #fffbd1;
+  border-left: 4px solid #fffbd1;
+  border-right: 4px solid #5c3e00;
+  border-bottom: 4px solid #5c3e00;
+  box-shadow: 4px 4px 0 #000000;
+  font-family: 'Comic Sans MS', 'Arial Black', sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.15px;
+  line-height: 1.2;
+  text-shadow: 1px 1px rgba(255, 250, 200, 0.72);
+  cursor: pointer;
+}
+
+.b50-dl-wallpapers-btn .b50-dl-btn-icon {
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.45));
+}
+
+.b50-dl-wallpapers-label {
+  grid-column: 2;
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.b50-dl-wallpapers-btn:active {
+  border-top-color: #5c3e00;
+  border-left-color: #5c3e00;
+  border-right-color: #fffbd1;
+  border-bottom-color: #fffbd1;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
 @media (max-width: 560px) {
   .b50-dl-vance-row {
     flex-direction: column;
@@ -586,11 +634,13 @@ a:hover {
     width: 118px;
   }
   .b50-dl-fat-btn,
-  .b50-dl-steam-btn {
+  .b50-dl-steam-btn,
+  .b50-dl-wallpapers-btn {
     grid-template-columns: 30px 1fr;
   }
   .b50-dl-fat-main,
-  .b50-dl-steam-label {
+  .b50-dl-steam-label,
+  .b50-dl-wallpapers-label {
     white-space: normal;
   }
 }

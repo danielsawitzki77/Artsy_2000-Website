@@ -7,6 +7,8 @@ Run from anywhere:
     python tools/build_press_kit.py
 """
 
+import argparse
+import io
 import json
 import os
 import shutil
@@ -33,6 +35,7 @@ GDRIVE_ROOT = (
 )
 SCREENSHOT_SOURCE_ROOT = GDRIVE_ROOT / "Screenshots"
 BIGBOX_SOURCE_ROOT = GDRIVE_ROOT / "BigBox"
+WALLPAPERS_SOURCE_ROOT = GDRIVE_ROOT / "Wallpapers"
 PRESS_ROOT = WEB_ROOT / "press"
 MEDIA_SCREENSHOTS_DIR = PRESS_ROOT / "media" / "screenshots"
 MEDIA_BRANDING_DIR = PRESS_ROOT / "media" / "branding"
@@ -600,6 +603,67 @@ Thank you for covering Artsy_2000!
 """
 
 
+README_WALLPAPERS_TXT = """ARTSY_2000 & BUCK-FIFTY INNOVATION LABS — OFFICIAL DESKTOP WALLPAPER PACK
+=========================================================================
+
+Includes 20 distinct desktop wallpapers spanning the website, press kit,
+Steam store & library themes, Collector's Big-Box art, POV-Ray 3.7 renders,
+Sub-Level 4 CRT terminals, and Buck-Fifty-Verse lore.
+
+Every design is natively composed for 4 standard desktop resolutions (80 files):
+  - 1920x1200_16x10_WUXGA/      (16:10 WUXGA)
+  - 2560x1440_16x9_QHD/         (16:9 QHD / 1440p — scales cleanly to 1080p)
+  - 3840x2160_16x9_4K/          (16:9 4K UHD)
+  - 3440x1440_21x9_Ultrawide/   (21:9 UWQHD Ultrawide)
+
+Also includes Preview_Sheet_01_to_10.jpg and Preview_Sheet_11_to_20.jpg for
+quick browsing. Cleared for personal desktop use and editorial/stream coverage.
+
+- Steam Store:    https://store.steampowered.com/app/5641470/
+- Official Site:  https://buckfiftylabs.com/
+- Press Kit:      https://buckfiftylabs.com/press/
+- Press Contact:  info@buckfiftylabs.com
+"""
+
+
+def build_wallpapers_zip() -> Path:
+    """Packages all 20 wallpapers x 4 resolutions as crisp 4:4:4 Q92 JPGs under GitHub's 100 MB limit."""
+    if not WALLPAPERS_SOURCE_ROOT.exists():
+        raise FileNotFoundError(f"Missing wallpapers source folder: {WALLPAPERS_SOURCE_ROOT}")
+    DOWNLOADS_DIR.mkdir(parents=True, exist_ok=True)
+    zip_wallpapers = DOWNLOADS_DIR / "Artsy_2000_Wallpapers.zip"
+    res_folders = [
+        "1920x1200_16x10_WUXGA",
+        "2560x1440_16x9_QHD",
+        "3840x2160_16x9_4K",
+        "3440x1440_21x9_Ultrawide",
+    ]
+    count = 0
+    with zipfile.ZipFile(zip_wallpapers, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        zf.writestr("Artsy_2000_Wallpapers/README_WALLPAPERS.txt", README_WALLPAPERS_TXT)
+        for sheet_name in ("Preview_Sheet_01_to_10.jpg", "Preview_Sheet_11_to_20.jpg"):
+            sp = WALLPAPERS_SOURCE_ROOT / sheet_name
+            if sp.exists():
+                zf.write(sp, arcname=f"Artsy_2000_Wallpapers/{sheet_name}")
+        for fld in res_folders:
+            sub = WALLPAPERS_SOURCE_ROOT / fld
+            if not sub.exists():
+                raise FileNotFoundError(f"Missing wallpaper resolution folder: {sub}")
+            for png in sorted(sub.glob("*.png")):
+                buf = io.BytesIO()
+                with Image.open(png) as im:
+                    im.convert("RGB").save(
+                        buf, format="JPEG", quality=92, subsampling=0, optimize=True, progressive=True
+                    )
+                arc = f"Artsy_2000_Wallpapers/{fld}/{png.stem}.jpg"
+                zf.writestr(arc, buf.getvalue())
+                count += 1
+    sz = zip_wallpapers.stat().st_size
+    assert sz < 98 * 1024 * 1024, f"Wallpapers ZIP too close to GitHub 100MB limit: {sz:,} B"
+    print(f"Wallpapers ZIP: {zip_wallpapers.name} -> {count} wallpapers, {sz:,} B ({fmt_size(sz)})")
+    return zip_wallpapers
+
+
 def fmt_size(num_bytes: int) -> str:
     if num_bytes >= 1024 * 1024:
         return f"{num_bytes / (1024 * 1024):.1f} MB"
@@ -759,10 +823,13 @@ def build():
             src_file = PRESS_ROOT / item["file"]
             zf.write(src_file, arcname=f"Artsy_2000_Press_Kit/branding/{item['filename']}")
 
+    zip_wallpapers = build_wallpapers_zip()
+
     for key, p in [
         ("full", zip_full),
         ("screenshots", zip_screenshots),
         ("branding", zip_branding),
+        ("wallpapers", zip_wallpapers),
         ("factsheet_txt", fs_txt_path),
         ("factsheet_md", fs_md_path),
     ]:
@@ -783,4 +850,10 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--wallpapers-only", action="store_true", help="Only rebuild Artsy_2000_Wallpapers.zip")
+    args = parser.parse_args()
+    if args.wallpapers_only:
+        build_wallpapers_zip()
+    else:
+        build()
