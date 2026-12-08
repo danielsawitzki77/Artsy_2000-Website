@@ -227,9 +227,10 @@
     .hud-left {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       align-items: flex-start;
-      width: 272px;
+      width: 312px;
+      max-height: calc(100vh - 135px);
     }
 
     .hud-title-box {
@@ -336,6 +337,193 @@
       background: rgba(18, 80, 38, 0.92);
       border-color: #7dffab;
       color: #ffffff;
+    }
+
+    /* =========================================================================
+       CENTRIFUGE UPGRADE LAB (LEFT SIDEBAR — SPEND SPINS ON PHYSICS UPGRADES)
+       ========================================================================= */
+    @keyframes upgradePulse {
+      0%, 100% { box-shadow: 0 0 8px rgba(72, 255, 145, 0.25); }
+      50% { box-shadow: 0 0 14px rgba(105, 255, 175, 0.52); }
+    }
+
+    .upgrade-panel {
+      pointer-events: auto;
+      width: 100%;
+      background: rgba(1, 16, 8, 0.88);
+      border: 2px solid rgba(72, 255, 142, 0.5);
+      box-shadow: 0 0 20px rgba(20, 255, 100, 0.16), inset 0 0 12px rgba(10, 255, 90, 0.07);
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(70, 255, 140, 0.45) rgba(0, 12, 6, 0.45);
+    }
+
+    .upgrade-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      border-bottom: 1px dashed rgba(75, 255, 145, 0.4);
+      padding-bottom: 5px;
+    }
+
+    .upgrade-title {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      color: #b4ffd0;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .upgrade-wallet {
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #fff266;
+      text-shadow: 0 0 8px rgba(255, 235, 70, 0.5);
+      white-space: nowrap;
+    }
+
+    .upgrade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .upgrade-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(2, 18, 9, 0.92);
+      border: 1px solid rgba(72, 200, 120, 0.34);
+      border-left: 3px solid rgba(72, 200, 120, 0.48);
+      padding: 6px 8px;
+      color: rgba(152, 224, 178, 0.72);
+      font-family: inherit;
+      cursor: not-allowed;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+    }
+
+    .upgrade-btn.is-affordable {
+      background: rgba(7, 42, 20, 0.96);
+      border-color: #6aff9e;
+      border-left-color: #fff266;
+      color: #e2ffec;
+      cursor: pointer;
+      animation: upgradePulse 2.1s ease-in-out infinite;
+    }
+
+    .upgrade-btn.is-affordable:hover {
+      background: rgba(14, 66, 32, 0.98);
+      border-color: #fff266;
+      color: #ffffff;
+    }
+
+    .upgrade-btn.is-affordable:active {
+      transform: translateY(1px);
+    }
+
+    .upgrade-btn.is-maxed {
+      background: rgba(34, 28, 4, 0.92);
+      border-color: rgba(255, 232, 85, 0.7);
+      border-left-color: #ffe855;
+      color: #fff4aa;
+      cursor: default;
+    }
+
+    .upg-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .upg-name {
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      color: inherit;
+    }
+
+    .upg-lv {
+      font-size: 10.5px;
+      font-weight: bold;
+      color: #7ef8ff;
+      white-space: nowrap;
+    }
+
+    .upg-row-mid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 10.5px;
+    }
+
+    .upg-stat {
+      color: rgba(155, 245, 188, 0.9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .upg-cost {
+      font-size: 11px;
+      font-weight: bold;
+      padding: 1px 5px;
+      background: rgba(0, 12, 6, 0.85);
+      border: 1px solid rgba(110, 210, 145, 0.35);
+      color: rgba(220, 210, 140, 0.72);
+      white-space: nowrap;
+    }
+
+    .upgrade-btn.is-affordable .upg-cost {
+      background: rgba(58, 46, 0, 0.92);
+      border-color: #ffe855;
+      color: #fff778;
+    }
+
+    .upgrade-btn.is-maxed .upg-cost {
+      background: rgba(70, 56, 0, 0.95);
+      border-color: #ffe855;
+      color: #ffe855;
+    }
+
+    .upg-bar {
+      margin-top: 4px;
+      height: 4px;
+      width: 100%;
+      background: rgba(6, 32, 16, 0.95);
+      border: 1px solid rgba(65, 210, 120, 0.26);
+      overflow: hidden;
+    }
+
+    .upg-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1de068 0%, #7ef8ff 65%, #fff266 100%);
+      transition: width 0.16s ease;
+    }
+
+    .upgrade-foot {
+      font-size: 10px;
+      line-height: 1.32;
+      color: rgba(135, 238, 174, 0.78);
+      border-top: 1px dashed rgba(75, 255, 145, 0.28);
+      padding-top: 4px;
+    }
+
+    .upgrade-foot b {
+      color: #fff266;
+    }
+
+    .tele-val.kick {
+      color: #7efffa;
+      text-shadow: 0 0 10px rgba(95, 255, 245, 0.95);
     }
 
     /* =========================================================================
@@ -848,12 +1036,12 @@
       color: #fff266;
     }
 
-    /* Slide-in Achievement / Tier Unlock Toast (Bottom-Left) */
+    /* Slide-in Achievement / Tier Unlock Toast (Bottom-Center above HUD Hint) */
     .idle-toast {
       position: absolute;
-      left: 20px;
-      bottom: 58px;
-      max-width: 410px;
+      left: 50%;
+      bottom: 54px;
+      width: min(410px, calc(100vw - 40px));
       background: rgba(2, 28, 13, 0.96);
       border: 2px solid #ffe855;
       box-shadow: 0 0 24px rgba(255, 232, 70, 0.5), 4px 4px 0 #000000;
@@ -861,13 +1049,13 @@
       z-index: 20;
       pointer-events: none;
       opacity: 0;
-      transform: translateY(14px);
+      transform: translate(-50%, 14px);
       transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .idle-toast.is-show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate(-50%, 0);
     }
 
     .idle-toast-kicker {
@@ -1294,8 +1482,22 @@
     }
 
     @media (max-width: 1120px) {
-      .hud-left { width: 235px; }
+      .hud-left { width: 278px; }
       .hud-right { width: 340px; }
+      .upgrade-title { font-size: 10px; letter-spacing: 0.04em; }
+      .upgrade-wallet { font-size: 11.5px; }
+    }
+
+    @media (max-height: 780px) {
+      .hud-left { gap: 6px; }
+      .hud-title-box { padding: 6px 9px; }
+      .telemetry-panel { padding: 6px 9px; }
+      .upgrade-panel { padding: 7px 8px; gap: 4px; }
+      .upgrade-list { gap: 4px; }
+      .upgrade-btn { padding: 4px 7px; }
+      .upg-row-mid { margin-top: 2px; }
+      .upg-bar { margin-top: 3px; }
+      .upgrade-foot { font-size: 9.5px; padding-top: 3px; }
     }
 
     @media (max-width: 960px) {
@@ -1303,7 +1505,7 @@
       .return-ad-logo { height: 34px; }
       .return-ad-sticker { display: none; }
       .return-ad-cta { padding: 8px 12px; font-size: 12px; }
-      .hud-left { width: 210px; }
+      .hud-left { width: 238px; }
       .hud-right { width: 300px; }
     }
 
@@ -1371,15 +1573,23 @@
           <div class="telemetry-panel">
             <div class="tele-row">
               <span class="tele-label">SPIN RATE</span>
-              <span id="teleRpm" class="tele-val">11.0 RPM</span>
+              <span id="teleRpm" class="tele-val">11.0 / 50 RPM</span>
+            </div>
+            <div class="tele-row">
+              <span class="tele-label">RESISTANCE</span>
+              <span id="teleResist" class="tele-val">3.60/s (DRY)</span>
+            </div>
+            <div class="tele-row">
+              <span class="tele-label">WHIP TORQUE</span>
+              <span id="teleBoost" class="tele-val">0.16x</span>
+            </div>
+            <div class="tele-row">
+              <span class="tele-label">AUTO-WHIP</span>
+              <span id="teleAuto" class="tele-val">OFF (0.0/s)</span>
             </div>
             <div class="tele-row">
               <span class="tele-label">PIVOT LOCK</span>
               <span id="telePivot" class="tele-val">SCANNING</span>
-            </div>
-            <div class="tele-row">
-              <span class="tele-label">WHIP BOOST</span>
-              <span id="teleBoost" class="tele-val">1.00x</span>
             </div>
           </div>
 
@@ -1387,6 +1597,18 @@
             <button type="button" id="btnReset" class="hud-btn" title="Reset cube orientation and speed (R)">Reset [R]</button>
             <button type="button" id="btnScanlines" class="hud-btn is-active" title="Toggle CRT scanlines (S)">CRT [S]</button>
             <button type="button" id="btnSpin" class="hud-btn is-active" title="Toggle idle auto-spin (Space)">Auto-Spin</button>
+          </div>
+
+          <!-- Centrifuge Physics & Automation Upgrade Lab -->
+          <div id="upgradePanel" class="upgrade-panel" aria-label="Centrifuge Upgrades Shop">
+            <div class="upgrade-head">
+              <span class="upgrade-title">&#9881; CENTRIFUGE UPGRADES</span>
+              <span id="upgWallet" class="upgrade-wallet">0 SPINS</span>
+            </div>
+            <div id="upgradeList" class="upgrade-list"></div>
+            <div class="upgrade-foot">
+              Spend spins to tune physics &amp; unlock <b>+26.6%</b> B50 yield per level. Lifetime total never drops!
+            </div>
           </div>
         </div>
 
@@ -2531,6 +2753,136 @@
     let autoSpinEnabled = true;
     let scanlinesEnabled = true;
 
+    // =========================================================================
+    // 5A. CENTRIFUGE PHYSICS PARAMETERS & EXPONENTIAL UPGRADE ECONOMY
+    // =========================================================================
+    const MAX_UPGRADE_LV = 12;
+    const YIELD_PER_LEVEL = 1.266; // +26.6% B50 creative spin yield per upgrade level (48 lvs -> ~82.5Kx)
+
+    // Calibrated across 12 strategies + theoretical 100%-saturated bound:
+    // - Starts very sluggish (50 RPM cap, 3.60/s dry drag, 0.16x whip torque, no auto-whip)
+    // - Strictly caps physical cube speed at 1,250 RPM at Lv 12 (just past the 1,200+ RPM badge)
+    // - Exponential upgrade costs ensure ~5 minutes straight to reach the final 10M Steam Key
+    //   regardless of upgrade path, while making the 100M Godhead tier cleanly achievable.
+    const UPGRADE_TABLES = {
+      speed:  [50, 85, 130, 185, 250, 330, 425, 535, 660, 795, 940, 1095, 1250],
+      lube:   [3.60, 2.75, 2.10, 1.60, 1.22, 0.92, 0.68, 0.50, 0.36, 0.25, 0.17, 0.12, 0.08],
+      torque: [0.16, 0.24, 0.34, 0.47, 0.64, 0.85, 1.12, 1.45, 1.85, 2.32, 2.86, 3.46, 4.10],
+      auto:   [0.00, 0.60, 1.10, 1.65, 2.25, 2.95, 3.70, 4.55, 5.45, 6.45, 7.55, 8.75, 10.00]
+    };
+
+    const fmtInt = (n) => Math.floor(n).toLocaleString("en-US");
+    function roundNiceCost(raw) {
+      if (raw < 1000) return Math.round(raw);
+      if (raw < 100000) return Math.round(raw / 100) * 100;
+      if (raw < 1000000) return Math.round(raw / 1000) * 1000;
+      if (raw < 10000000) return Math.round(raw / 10000) * 10000;
+      return Math.round(raw / 100000) * 100000;
+    }
+    function fmtCompact(n) {
+      const v = Math.floor(Math.max(0, n));
+      if (v < 10000) return v.toLocaleString("en-US");
+      if (v < 100000) return (Math.floor(v / 100) / 10).toFixed(1) + "K";
+      if (v < 1000000) return Math.floor(v / 1000) + "K";
+      if (v < 10000000) return (Math.floor(v / 10000) / 100).toFixed(2) + "M";
+      return (Math.floor(v / 100000) / 10).toFixed(1) + "M";
+    }
+
+    const UPGRADE_DEFS = [
+      {
+        id: "speed",
+        hotkey: "1",
+        icon: "&#9889;",
+        name: "RPM GOVERNOR",
+        baseCost: 12,
+        growth: 3.43,
+        tip: "Raises physical max speed limiter (up to 1,250 RPM hard cap) & +26.6% B50 yield. [Key 1]",
+        fmtCur: (lv) => `${fmtInt(UPGRADE_TABLES.speed[lv])} RPM`,
+        fmtNext: (lv) => `${fmtInt(UPGRADE_TABLES.speed[lv + 1])} RPM`
+      },
+      {
+        id: "lube",
+        hotkey: "2",
+        icon: "&#128167;",
+        name: "WHEEL LUBE",
+        baseCost: 13,
+        growth: 3.43,
+        tip: "Lowers rotational bearing friction & resistance so spins coast longer & +26.6% B50 yield. [Key 2]",
+        fmtCur: (lv) => `${UPGRADE_TABLES.lube[lv].toFixed(2)}/s`,
+        fmtNext: (lv) => `${UPGRADE_TABLES.lube[lv + 1].toFixed(2)}/s`
+      },
+      {
+        id: "torque",
+        hotkey: "3",
+        icon: "&#128170;",
+        name: "WHIP TORQUE",
+        baseCost: 10,
+        growth: 3.43,
+        tip: "Increases acceleration per manual & auto whip kick & +26.6% B50 yield. [Key 3]",
+        fmtCur: (lv) => `${UPGRADE_TABLES.torque[lv].toFixed(2)}x`,
+        fmtNext: (lv) => `${UPGRADE_TABLES.torque[lv + 1].toFixed(2)}x`
+      },
+      {
+        id: "auto",
+        hotkey: "4",
+        icon: "&#129302;",
+        name: "AUTO-WHIPPER",
+        baseCost: 18,
+        growth: 3.46,
+        tip: "Automated pneumatic whip kicks at rising frequency & +26.6% B50 yield. [Key 4]",
+        fmtCur: (lv) => lv === 0 ? "OFF" : `${UPGRADE_TABLES.auto[lv].toFixed(1)}/s`,
+        fmtNext: (lv) => `${UPGRADE_TABLES.auto[lv + 1].toFixed(1)}/s`
+      }
+    ];
+
+    const upgrades = { speed: 0, lube: 0, torque: 0, auto: 0 };
+    let spendableTurns = 0.0;
+    let autoWhipAccum = 0.0;
+    let autoWhipFlash = 0.0;
+
+    function getUpgradeCost(def) {
+      const lv = upgrades[def.id] || 0;
+      if (lv >= MAX_UPGRADE_LV) return Infinity;
+      return roundNiceCost(def.baseCost * Math.pow(def.growth, lv));
+    }
+    function getMaxRpm() {
+      return UPGRADE_TABLES.speed[Math.min(MAX_UPGRADE_LV, upgrades.speed || 0)];
+    }
+    function getMaxOmega() {
+      return (getMaxRpm() * 2 * Math.PI) / 60.0;
+    }
+    function getDecayRate() {
+      return UPGRADE_TABLES.lube[Math.min(MAX_UPGRADE_LV, upgrades.lube || 0)];
+    }
+    function getWhipAccel() {
+      return UPGRADE_TABLES.torque[Math.min(MAX_UPGRADE_LV, upgrades.torque || 0)];
+    }
+    function getAutoWhipFreq() {
+      return UPGRADE_TABLES.auto[Math.min(MAX_UPGRADE_LV, upgrades.auto || 0)];
+    }
+    function getTotalUpgradeLevels() {
+      return (upgrades.speed || 0) + (upgrades.lube || 0) + (upgrades.torque || 0) + (upgrades.auto || 0);
+    }
+    function getYieldMultiplier() {
+      return Math.pow(YIELD_PER_LEVEL, getTotalUpgradeLevels());
+    }
+    function getResistLabel(lv) {
+      if (lv <= 1) return "DRY";
+      if (lv <= 3) return "RUSTY";
+      if (lv <= 5) return "OILED";
+      if (lv <= 7) return "SLICK";
+      if (lv <= 9) return "TEFLON";
+      if (lv <= 11) return "MAG-LEV";
+      return "ZERO-G";
+    }
+    function clampOmegaToGovernor() {
+      const maxOmega = getMaxOmega();
+      const sp = v3.len(omega);
+      if (sp > maxOmega && sp > 1e-6) {
+        omega = v3.scale(omega, maxOmega / sp);
+      }
+    }
+
     // Pointer & Radar Blip State
     let pointerX = -9999, pointerY = -9999;
     let pointerInside = false;
@@ -2606,53 +2958,53 @@
       }
       const speedPxSec = Math.hypot(sumDx, sumDy) / Math.max(0.014, sumDt);
 
-      // Nonlinear fast-drag acceleration curve:
-      // Slow careful drags (< 280 px/s) -> ~1.0x surgical precision
-      // Fast drags / whips (> 400..2800 px/s) -> accelerates dramatically up to ~5.2x!
+      // Nonlinear fast-drag whip velocity curve scaled by Whip Torque upgrade parameter:
+      // Starts heavy & sluggish (0.16x torque at Lv 0) and ramps into crisp hyper-centrifuge whips!
       const normSpeed = Math.max(0, (speedPxSec - 220) / 720);
-      const whipBoost = Math.min(5.2, 1.0 + Math.pow(normSpeed, 1.45) * 1.85);
+      const whipBoost = Math.min(4.8, 1.0 + Math.pow(normSpeed, 1.45) * 1.65);
       currentWhipBoost = currentWhipBoost * 0.55 + whipBoost * 0.45;
 
-      // Convert screen drag (dx, dy) into 3D rotation axis & angle
+      const maxOmega = getMaxOmega();
+      const whipAccel = getWhipAccel();
+
+      // Convert screen drag (dx, dy) into 3D rotation axis & angle (capped strictly to governor maxOmega!)
       // Dragging right (+dx) rotates around +Y; dragging down (+dy) rotates around +X
       const baseSens = 2.6 / Math.min(cssW, cssH);
-      const angle = distPx * baseSens * currentWhipBoost;
+      const rawInstSpeed = (distPx * baseSens * currentWhipBoost) / Math.max(0.008, dt);
+      const visualSensScale = Math.min(2.2, 0.48 + whipAccel * 0.55);
+      const angle = Math.min(maxOmega * dt, distPx * baseSens * visualSensScale * Math.min(2.6, currentWhipBoost));
       const axis = v3.norm([dy, dx, 0]);
 
       // Subtle roll component when grabbing near outer corners of the cube for extra physical 3D feel
+      let axisUsed = axis;
       if (dragPivot) {
         const pWorld = quat.rotVec(qCube, dragPivot.pLocal);
         const tangentZ = (pWorld[0] * (-dy) - pWorld[1] * dx) * 0.14;
-        const axisFull = v3.norm([dy, dx, tangentZ]);
-        const dq = quat.fromAxisAngle(axisFull, angle);
-        qCube = quat.norm(quat.mul(dq, qCube));
-
-        // Update flywheel angular velocity (and allow repeated fast whips to compound!)
-        const instOmega = v3.scale(axisFull, angle / Math.max(0.008, dt));
-        const align = v3.dot(v3.norm(omega), axisFull);
-        if (v3.len(omega) > 2.0 && align > 0.22 && currentWhipBoost > 1.2) {
-          // Compounding hyper-centrifuge whip acceleration!
-          omega = v3.add(v3.scale(omega, 0.80), v3.scale(instOmega, 0.68));
-        } else {
-          omega = v3.add(v3.scale(omega, 0.35), v3.scale(instOmega, 0.65));
-        }
-      } else {
-        const dq = quat.fromAxisAngle(axis, angle);
-        qCube = quat.norm(quat.mul(dq, qCube));
-        const instOmega = v3.scale(axis, angle / Math.max(0.008, dt));
-        omega = v3.add(v3.scale(omega, 0.35), v3.scale(instOmega, 0.65));
+        axisUsed = v3.norm([dy, dx, tangentZ]);
       }
 
-      // Clamp peak RPM gracefully (max ~158 rad/s ~ 1,508 RPM!)
-      const sp = v3.len(omega);
-      if (sp > 158.0) omega = v3.scale(omega, 158.0 / sp);
+      const dq = quat.fromAxisAngle(axisUsed, angle);
+      qCube = quat.norm(quat.mul(dq, qCube));
 
-      // Accumulate manual drag rotation into the idle-game spin counter!
+      // Inject whip torque into flywheel angular velocity (compounding on aligned repeated whips!)
+      const instOmega = v3.scale(axisUsed, rawInstSpeed * whipAccel);
+      const curSp = v3.len(omega);
+      const align = curSp > 1e-4 ? v3.dot(v3.norm(omega), axisUsed) : 0;
+      if (curSp > 0.5 && align > 0.15) {
+        omega = v3.add(v3.scale(omega, 0.90), v3.scale(instOmega, 0.42));
+      } else {
+        omega = v3.add(v3.scale(omega, 0.42), v3.scale(instOmega, 0.58));
+      }
+
+      // Strictly enforce physical RPM governor limit (starts at 50 RPM, max 1,250 RPM at Lv 12!)
+      clampOmegaToGovernor();
+
+      // Accumulate manual drag rotation into the idle-game spin counter & spendable balance!
       addSpinRadians(Math.abs(angle), (v3.len(omega) * 60) / (2 * Math.PI));
     });
 
     stageEl.addEventListener("pointerdown", (e) => {
-      if (e.target && e.target.closest(".hud-controls, .idle-panel")) return;
+      if (e.target && e.target.closest(".hud-controls, .upgrade-panel, .idle-panel")) return;
       if (e.button !== 0 && e.pointerType === "mouse") return;
       const rect = stageEl.getBoundingClientRect();
       pointerX = e.clientX - rect.left;
@@ -2677,9 +3029,10 @@
       stageEl.classList.remove("is-hovering");
       try { stageEl.setPointerCapture(e.pointerId); } catch (_) {}
 
-      // Damp existing spin slightly when grabbing the cube firmly
+      // Gentle grab damping so players can chain rapid consecutive whips up to the governor cap!
       if (dragPivot) {
-        omega = v3.scale(omega, 0.25);
+        const curSp = v3.len(omega);
+        omega = v3.scale(omega, curSp > 4.0 ? 0.85 : 0.45);
       }
     });
 
@@ -2690,17 +3043,21 @@
       if (now - lastDragT > 110) {
         omega = [0, 0, 0];
       } else if (dragSamples.length >= 2) {
-        // Launch boost on fast release flick!
+        // Release flick kick scaled by Whip Torque upgrade and strictly clamped to Max RPM governor!
         let sumDx = 0, sumDy = 0, sumDt = 0;
         for (const s of dragSamples) { sumDx += s.dx; sumDy += s.dy; sumDt += s.dt; }
         const flickSpeed = Math.hypot(sumDx, sumDy) / Math.max(0.015, sumDt);
-        if (flickSpeed > 420) {
-          const extra = Math.min(2.25, 1.0 + (flickSpeed - 420) / 920);
-          omega = v3.scale(omega, extra);
-          const sp = v3.len(omega);
-          if (sp > 158.0) omega = v3.scale(omega, 158.0 / sp);
+        if (flickSpeed > 360) {
+          const flickNorm = Math.min(1.6, (flickSpeed - 360) / 850);
+          const kick = flickNorm * 4.5 * getWhipAccel();
+          const sp0 = v3.len(omega);
+          if (sp0 > 1e-4) {
+            const spNew = Math.min(getMaxOmega(), sp0 + kick);
+            omega = v3.scale(omega, spNew / sp0);
+          }
         }
       }
+      clampOmegaToGovernor();
       isDragging = false;
       activePointerId = null;
       dragPivot = null;
@@ -2719,41 +3076,44 @@
     });
 
     stageEl.addEventListener("wheel", (e) => {
-      if (e.target && e.target.closest(".idle-panel")) return;
+      if (e.target && e.target.closest(".upgrade-panel, .idle-panel")) return;
       e.preventDefault();
       targetCamDist = Math.max(2.9, Math.min(8.5, targetCamDist + e.deltaY * 0.0032));
     }, { passive: false });
 
     stageEl.addEventListener("dblclick", (e) => {
-      if (e.target && e.target.closest(".hud-controls, .idle-panel")) return;
+      if (e.target && e.target.closest(".hud-controls, .upgrade-panel, .idle-panel")) return;
       resetCube();
     });
 
-    // Buttons & Keyboard shortcuts
+    // Buttons & Telemetry DOM references
     const btnReset = document.getElementById("btnReset");
     const btnScanlines = document.getElementById("btnScanlines");
     const btnSpin = document.getElementById("btnSpin");
     const teleRpm = document.getElementById("teleRpm");
+    const teleResist = document.getElementById("teleResist");
     const telePivot = document.getElementById("telePivot");
     const teleBoost = document.getElementById("teleBoost");
+    const teleAuto = document.getElementById("teleAuto");
+    const upgWalletEl = document.getElementById("upgWallet");
+    const upgradeListEl = document.getElementById("upgradeList");
 
     // =========================================================================
     // 5B. BUCK-FIFTY IDLE-GAME COUNTER TIERS, 3x5 BADGES & 5-MIN STEAM KEYS
     // =========================================================================
     const _0xCubeVault=(function(){const _0x1c='CKhjOQZpSKzhf3PFSWOst6KakVKRYWH5NVMImNgT5FgqSUEwdutKPIWphcjMo41rnOXrCL/A3eSs8/64AN1L1rBlIAvtCkdHGdj0YDXON2NjSqpPchvmIdfdiqvlFOHA3Pj2+ZNx3kpyvh0JJuwtdO9o65V607RebtglG1/2nBUDaOWSogAyI/qLIoY5+aMoaIbiQzxnjNlYuujPrEDPLSMgkLzdVlfEsjinLeIMJuNsODxV4YY/vSt0XXlF+rrJat56wTX5BG1LHoyuMKl000qxaqDeUazcE1dsv4RKXcM7VFFdlkl6kXbWa2Pzn6jGXqAew8YYAYmMWqIGWPyCgsz/UgrJzN8fZl6KcQCnqM4UGppeSTTn3iVUe4IbstO6127YzGEYDIIm5ZXzxcUEimY7j5uPP9ySccpNDe+pLYENx0a/UDV67n5Buosz9Nzs7+oMHBeWYCMDO245tTYjMbeCkz2aC7M4TQ08DatErb1/lgyjULZLSUfc+POEsrSjdDsRWRfvhsfzAPMpIz0DfbMNgucMH5vfj2TK7WfuidakUWULIOBe1QRbyFSrU2Wg6SuV/0bLlh+ge1ky6zbSWkw2t6DuW958KFi+IqaA21yPwYIxNfV+6rTjmFu3CyKozfHcMlP6cziXSt77Mvbxb8BNeWwOcNB47K/74c03f9VavnPd6bq7SwMHf/nk6SviOfl4E43WHoUj7WvjI3F2CUIk1coxTAHgqWOLnwy7Wh7/P7WcsTeEz17ohFNvv5ekT2AR0sBBFYBV7BsMTcW+n25867TSdDoXo4SLwX+CA0OIELzTwPL2pE5e3u9DP0X/ffuBi4vMzQzYMnBDfKr4gkpwc3a99pK3fFIYmQ==',_0x1d=Uint8Array.from(atob(_0x1c),_0xc=>_0xc.charCodeAt(0));return(function _0xCubeSelf(_0xb){const _0xid=_0xCubeSelf.toString();let _0xfh=0x811c9dc5>>>0;for(let _0xi=0;_0xi<_0xid.length;++_0xi){const _0xc=_0xid.charCodeAt(_0xi);if(_0xc>32)_0xfh=Math.imul(_0xfh^_0xc,0x01000193)>>>0;}const _0xsm=(_0xs,_0xi)=>{let _0xm=(_0xs+Math.imul(_0xi+1,0x9e3779b9))>>>0;_0xm=Math.imul(_0xm^(_0xm>>>16),0x7feb352d)>>>0;_0xm=Math.imul(_0xm^(_0xm>>>15),0x846ca68b)>>>0;return(_0xm^(_0xm>>>16))>>>0;},_0xrd=(_0xidx)=>{const _0xo=_0xidx*4;return(_0xb[_0xo]|(_0xb[_0xo+1]<<8)|(_0xb[_0xo+2]<<16)|(_0xb[_0xo+3]<<24))>>>0;},_0xrr=(_0xx,_0xn)=>((_0xx>>>_0xn)|(_0xx<<(32-_0xn)))>>>0,_0xkt=new Uint32Array(64),_0xh0=new Uint32Array(8);for(let _0xi=0;_0xi<64;++_0xi)_0xkt[_0xi]=(_0xrd(_0xi)^_0xsm((_0xfh^0x3c6ef35f)>>>0,_0xi))>>>0;for(let _0xi=0;_0xi<8;++_0xi)_0xh0[_0xi]=(_0xrd(64+_0xi)^_0xsm((_0xfh^0xa54ff539)>>>0,_0xi))>>>0;const _0xwp=(_0xpid,_0xdst,_0xdpos)=>{const _0xo=((_0xrd(72+_0xpid*2)^_0xsm((_0xfh^0x9b05688c)>>>0,_0xpid*2))>>>0)&8191,_0xl=((_0xrd(73+_0xpid*2)^_0xsm((_0xfh^0x9b05688c)>>>0,_0xpid*2+1))>>>0)&63,_0xks=_0xsm((_0xfh^0x12345678)>>>0,_0xpid);for(let _0xj=0;_0xj<_0xl;++_0xj){const _0xm=_0xsm(_0xks,_0xo+_0xj);_0xdst[_0xdpos+_0xj]=(_0xb[(_0xo+_0xj)%_0xb.length]^((_0xm^Math.imul(_0xj,0x85ebca6b))&255))&255;}return _0xdpos+_0xl;},_0xsh=(_0xm,_0xl)=>{const _0xbh=Math.floor((_0xl*8)/4294967296)>>>0,_0xbl=(_0xl*8)>>>0,_0xrm=(_0xl+9)%64,_0xpz=_0xrm===0?0:64-_0xrm,_0xtl=_0xl+1+_0xpz+8,_0xp=new Uint8Array(_0xtl);for(let _0xi=0;_0xi<_0xl;++_0xi)_0xp[_0xi]=_0xm[_0xi];_0xp[_0xl]=128;_0xp[_0xtl-8]=(_0xbh>>>24)&255;_0xp[_0xtl-7]=(_0xbh>>>16)&255;_0xp[_0xtl-6]=(_0xbh>>>8)&255;_0xp[_0xtl-5]=_0xbh&255;_0xp[_0xtl-4]=(_0xbl>>>24)&255;_0xp[_0xtl-3]=(_0xbl>>>16)&255;_0xp[_0xtl-2]=(_0xbl>>>8)&255;_0xp[_0xtl-1]=_0xbl&255;const _0xh=new Uint32Array(_0xh0),_0xw=new Uint32Array(64);for(let _0xo=0;_0xo<_0xtl;_0xo+=64){for(let _0xi=0;_0xi<16;++_0xi){const _0xj=_0xo+_0xi*4;_0xw[_0xi]=((_0xp[_0xj]<<24)|(_0xp[_0xj+1]<<16)|(_0xp[_0xj+2]<<8)|_0xp[_0xj+3])>>>0;}for(let _0xi=16;_0xi<64;++_0xi){const _0xs0=(_0xrr(_0xw[_0xi-15],7)^_0xrr(_0xw[_0xi-15],18)^(_0xw[_0xi-15]>>>3))>>>0,_0xs1=(_0xrr(_0xw[_0xi-2],17)^_0xrr(_0xw[_0xi-2],19)^(_0xw[_0xi-2]>>>10))>>>0;_0xw[_0xi]=(_0xw[_0xi-16]+_0xs0+_0xw[_0xi-7]+_0xs1)>>>0;}let _0x0=_0xh[0],_0x1=_0xh[1],_0x2=_0xh[2],_0x3=_0xh[3],_0x4=_0xh[4],_0x5=_0xh[5],_0x6=_0xh[6],_0x7=_0xh[7];for(let _0xi=0;_0xi<64;++_0xi){const _0xu=(_0xrr(_0x4,6)^_0xrr(_0x4,11)^_0xrr(_0x4,25))>>>0,_0xch=((_0x4&_0x5)^((~_0x4)&_0x6))>>>0,_0xt1=(_0x7+_0xu+_0xch+_0xkt[_0xi]+_0xw[_0xi])>>>0,_0xv=(_0xrr(_0x0,2)^_0xrr(_0x0,13)^_0xrr(_0x0,22))>>>0,_0xmj=((_0x0&_0x1)^(_0x0&_0x2)^(_0x1&_0x2))>>>0,_0xt2=(_0xv+_0xmj)>>>0;_0x7=_0x6;_0x6=_0x5;_0x5=_0x4;_0x4=(_0x3+_0xt1)>>>0;_0x3=_0x2;_0x2=_0x1;_0x1=_0x0;_0x0=(_0xt1+_0xt2)>>>0;}for(let _0xi=0;_0xi<8;++_0xi)_0xh[_0xi]=(_0xh[_0xi]+[_0x0,_0x1,_0x2,_0x3,_0x4,_0x5,_0x6,_0x7][_0xi])>>>0;}_0xp.fill(0);_0xw.fill(0);return _0xh;},_0xwn=(_0xbuf,_0xpos,_0xval,_0xpad)=>{const _0xs=String(_0xval);for(let _0xi=_0xs.length;_0xi<_0xpad;++_0xi)_0xbuf[_0xpos++]=48;for(let _0xi=0;_0xi<_0xs.length;++_0xi)_0xbuf[_0xpos++]=_0xs.charCodeAt(_0xi);return _0xpos;},_0xgn=(_0xtr,_0xt)=>{const _0xti=(_0xtr|0);if(_0xti<0||_0xti>2)return'00-00-00-00';const _0xw=Math.floor(_0xt/300),_0xss=_0xw*300,_0xtd2=Math.floor(_0xss/86400),_0xsd=Math.floor((_0xss%86400)/300),_0xz=_0xtd2+719468,_0xe=Math.floor((_0xz>=0?_0xz:_0xz-146096)/146097),_0xo=_0xz-_0xe*146097,_0xy=Math.floor((_0xo-Math.floor(_0xo/1460)+Math.floor(_0xo/36524)-Math.floor(_0xo/146096))/365);let _0xyr=_0xy+_0xe*400;const _0xdy=_0xo-(365*_0xy+Math.floor(_0xy/4)-Math.floor(_0xy/100)),_0xmp=Math.floor((5*_0xdy+2)/153),_0xda=_0xdy-Math.floor((153*_0xmp+2)/5)+1,_0xmo=_0xmp<10?_0xmp+3:_0xmp-9;if(_0xmo<=2)_0xyr+=1;const _0xcb=new Uint8Array(128);let _0xp=0;_0xp=_0xwp(_0xti*2,_0xcb,_0xp);_0xcb[_0xp++]=124;_0xp=_0xwn(_0xcb,_0xp,_0xw,0);_0xcb[_0xp++]=124;_0xp=_0xwn(_0xcb,_0xp,_0xyr,4);_0xcb[_0xp++]=45;_0xp=_0xwn(_0xcb,_0xp,_0xmo,2);_0xcb[_0xp++]=45;_0xp=_0xwn(_0xcb,_0xp,_0xda,2);_0xcb[_0xp++]=124;_0xcb[_0xp++]=84;_0xp=_0xwn(_0xcb,_0xp,_0xsd,3);_0xcb[_0xp++]=124;_0xp=_0xwp(_0xti*2+1,_0xcb,_0xp);const _0xh1=_0xsh(_0xcb,_0xp);_0xcb.fill(0);const _0xtw=(Math.imul(_0xw>>>0,0x9e3779b9)^Math.imul(_0xsd>>>0,0x85ebca6b)^0xb501996d)>>>0;for(let _0xr=0;_0xr<29;++_0xr){let _0xrk=(_0xtw+Math.imul(_0xr+1,0x7feb352d))>>>0;_0xrk=(_0xrk^(_0xrk>>>16))>>>0;_0xrk=Math.imul(_0xrk,0x846ca68b)>>>0;_0xrk=(_0xrk^(_0xrk>>>15))>>>0;for(let _0xj=0;_0xj<8;++_0xj){const _0xa=_0xh1[_0xj],_0xb2=_0xh1[(_0xj+3)&7],_0xc=_0xh1[(_0xj+7)&7];let _0xmx=((_0xa+_0xrk+Math.imul(_0xj,0x045d9f3b))>>>0)^_0xrr(_0xb2,25)^_0xrr(_0xc,11);_0xmx=(_0xmx^(_0xmx>>>16))>>>0;_0xmx=Math.imul(_0xmx,0xc2b2ae35)>>>0;_0xmx=(_0xmx^(_0xmx>>>13))>>>0;_0xh1[_0xj]=(_0xmx+_0xb2)>>>0;}}const _0xsb=new Uint8Array(32);for(let _0xi=0;_0xi<8;++_0xi){_0xsb[_0xi*4]=(_0xh1[_0xi]>>>24)&255;_0xsb[_0xi*4+1]=(_0xh1[_0xi]>>>16)&255;_0xsb[_0xi*4+2]=(_0xh1[_0xi]>>>8)&255;_0xsb[_0xi*4+3]=_0xh1[_0xi]&255;}const _0xh2=_0xsh(_0xsb,32);_0xsb.fill(0);_0xh1.fill(0);const _0xd2=new Uint8Array(32);for(let _0xi=0;_0xi<8;++_0xi){_0xd2[_0xi*4]=(_0xh2[_0xi]>>>24)&255;_0xd2[_0xi*4+1]=(_0xh2[_0xi]>>>16)&255;_0xd2[_0xi*4+2]=(_0xh2[_0xi]>>>8)&255;_0xd2[_0xi*4+3]=_0xh2[_0xi]&255;}_0xh2.fill(0);const _0xhx='0123456789ABCDEF';let _0xout='';for(let _0xi=0;_0xi<4;++_0xi){const _0xex=(_0xd2[(_0xi*7+5)&31]>>>(_0xi&3))&255;let _0xv=(_0xd2[_0xi]^_0xd2[_0xi+4]^_0xd2[_0xi+8]^_0xd2[_0xi+12]^_0xd2[_0xi+16]^_0xd2[_0xi+20]^_0xd2[_0xi+24]^_0xd2[_0xi+28]^_0xex)&255;if(_0xv===0)_0xv=(0xa5^(_0xi*0x17))&255;if(_0xi>0)_0xout+='-';_0xout+=_0xhx[(_0xv>>>4)&15]+_0xhx[_0xv&15];}_0xd2.fill(0);return _0xout;};return{gen:_0xgn,rem:(_0xt)=>300-(((Math.floor(_0xt)%300)+300)%300)};})(_0x1d);})();
 
-    const fmtInt = (n) => Math.floor(n).toLocaleString("en-US");
-    const STORAGE_KEY = "b50_cube_centrifuge_v2";
+    const STORAGE_KEY = "b50_cube_centrifuge_v3";
 
     const IDLE_TIERS = [
-      { id: "t10",        divisor: 10,        unlockAt: 10,        synergy: 1,    icon: "&#9881;",  name: "DECA-GYRATIONS",      css: "tier-10" },
-      { id: "t100",       divisor: 100,       unlockAt: 100,       synergy: 2,    icon: "&#127829;", name: "PIZZA VOUCHERS",      css: "tier-100" },
-      { id: "t1000",      divisor: 1000,      unlockAt: 1000,      synergy: 6,    icon: "&#129504;", name: "KILO-LOBOTOMIES",     css: "tier-1000" },
-      { id: "t10000",     divisor: 10000,     unlockAt: 10000,     synergy: 30,   icon: "&#9762;",  name: "FISSI-CORES",         css: "tier-10000" },
-      { id: "t100000",    divisor: 100000,    unlockAt: 100000,    synergy: 180,  icon: "&#128065;", name: "OMEGA SINGULARITIES", css: "tier-100000" },
-      { id: "t1000000",   divisor: 1000000,   unlockAt: 1000000,   synergy: 1200, icon: "&#9889;",  name: "MEGA-SYNAPSES",       css: "tier-1000000" },
-      { id: "t10000000",  divisor: 10000000,  unlockAt: 10000000,  synergy: 8000, icon: "&#128142;", name: "GIGA-PER-DIEMS",      css: "tier-10000000" },
-      { id: "t100000000", divisor: 100000000, unlockAt: 100000000, synergy: 15000, icon: "&#127775;", name: "HYPER-VANCE CORES",  css: "tier-100000000" }
+      { id: "t10",        divisor: 10,        unlockAt: 10,        icon: "&#9881;",  name: "DECA-GYRATIONS",      css: "tier-10" },
+      { id: "t100",       divisor: 100,       unlockAt: 100,       icon: "&#127829;", name: "PIZZA VOUCHERS",      css: "tier-100" },
+      { id: "t1000",      divisor: 1000,      unlockAt: 1000,      icon: "&#129504;", name: "KILO-LOBOTOMIES",     css: "tier-1000" },
+      { id: "t10000",     divisor: 10000,     unlockAt: 10000,     icon: "&#9762;",  name: "FISSI-CORES",         css: "tier-10000" },
+      { id: "t100000",    divisor: 100000,    unlockAt: 100000,    icon: "&#128065;", name: "OMEGA SINGULARITIES", css: "tier-100000" },
+      { id: "t1000000",   divisor: 1000000,   unlockAt: 1000000,   icon: "&#9889;",  name: "MEGA-SYNAPSES",       css: "tier-1000000" },
+      { id: "t10000000",  divisor: 10000000,  unlockAt: 10000000,  icon: "&#128142;", name: "GIGA-PER-DIEMS",      css: "tier-10000000" },
+      { id: "t100000000", divisor: 100000000, unlockAt: 100000000, icon: "&#127775;", name: "HYPER-VANCE CORES",   css: "tier-100000000" }
     ];
 
     const IDLE_RANKS = [
@@ -2784,15 +3144,15 @@
       { id: "bwhip",   turns: 0,         rpm: 300,  icon: "&#128293;", tag: "300+",  title: "TURBO WHIPPER",         desc: "300+ RPM whip drag! Cube warranty voided in 47 states.", speedCol: true },
 
       // Row 2: Free Copy + Mid-High Exponential (1K = Steam Key #1) + Speed Tier 2
-      { id: "b100",    turns: 100,       rpm: 0,    icon: "&#127829;", tag: "100",   title: "FREE ARTSY_2000!",      desc: "100 spins! Earned a FREE copy of Artsy_2000 + 2x Synergy! Click to re-open.", gold: true, freeCopy: true },
+      { id: "b100",    turns: 100,       rpm: 0,    icon: "&#127829;", tag: "100",   title: "FREE ARTSY_2000!",      desc: "100 spins! Earned a FREE copy of Artsy_2000! Click to re-open.", gold: true, freeCopy: true },
       { id: "b250",    turns: 250,       rpm: 0,    icon: "&#128640;", tag: "250",   title: "CENTRIFUGE HAZARD",     desc: "250 spins. Sub-Level 4 drywall is audibly vibrating." },
       { id: "b1k",     turns: 1000,      rpm: 0,    icon: "&#129504;", tag: "1K",    title: "KILO-LOBOTOMIST",       desc: "1,000 spins! Unlocks STEAM ACHIEVEMENT #1 in Artsy_2000! Click for your 5-min key.", gold: true, steamTier: 0, badgeImg: "assets/cube_badge_kilo.png", tierLabel: "1,000 SPINS", achName: "Kilo-Lobotomist" },
-      { id: "b10k",    turns: 10000,     rpm: 0,    icon: "&#9762;",  tag: "10K",   title: "FISSI-EFFICIENT",       desc: "10,000 spins! Unlocked Fissi-Cores & 30x Creative Spin Accounting!" },
+      { id: "b10k",    turns: 10000,     rpm: 0,    icon: "&#9762;",  tag: "10K",   title: "FISSI-EFFICIENT",       desc: "10,000 spins! Unlocked Fissi-Cores in Buck-Fifty Centrifuge Accounting!" },
       { id: "bwhip2",  turns: 0,         rpm: 750,  icon: "&#9889;",  tag: "750+",  title: "MACH CENTRIFUGE",       desc: "750+ RPM chained whip! Sub-Level 4 drywall has entered low Earth orbit.", speedCol: true },
 
       // Row 3: Apex Exponential (100K = Steam Key #2, 10M = Steam Key #3) + Speed Tier 3
       { id: "b100k",   turns: 100000,    rpm: 0,    icon: "&#128065;", tag: "100K",  title: "OMEGA ASCENDANT",       desc: "100,000 spins! Unlocks STEAM ACHIEVEMENT #2 in Artsy_2000! Click for your 5-min key.", gold: true, steamTier: 1, badgeImg: "assets/cube_badge_omega.png", tierLabel: "100K SPINS", achName: "Omega Ascendant" },
-      { id: "b1m",     turns: 1000000,   rpm: 0,    icon: "&#127756;", tag: "1M",    title: "MEGA-SYNAPSE OVERLORD", desc: "1,000,000 spins! Unlocked Mega-Synapses & 1,200x Creative Spin Accounting!" },
+      { id: "b1m",     turns: 1000000,   rpm: 0,    icon: "&#127756;", tag: "1M",    title: "MEGA-SYNAPSE OVERLORD", desc: "1,000,000 spins! Unlocked Mega-Synapses in Buck-Fifty Centrifuge Accounting!" },
       { id: "b10m",    turns: 10000000,  rpm: 0,    icon: "&#128142;", tag: "10M",   title: "GIGA-PER-DIEM MAGNATE", desc: "10,000,000 spins! Unlocks STEAM ACHIEVEMENT #3 in Artsy_2000! Click for your 5-min key.", gold: true, steamTier: 2, badgeImg: "assets/cube_badge_giga.png", tierLabel: "10M SPINS", achName: "Giga-Per-Diem Magnate" },
       { id: "b100m",   turns: 100000000, rpm: 0,    icon: "&#127775;", tag: "100M",  title: "CENTI-MILLION GODHEAD", desc: "100,000,000 spins! Buck-Fifty Accounting has officially filed for spiritual bankruptcy.", gold: true },
       { id: "bwhip3",  turns: 0,         rpm: 1200, icon: "&#128165;", tag: "1200+", title: "HYPER-WHIP SINGULARITY", desc: "1,200+ RPM! Your mouse sensor just petitioned HR for hazard pay.", gold: true, speedCol: true }
@@ -2842,15 +3202,7 @@
     let steamKeyInterval = null;
     let lastSaveMs = 0;
 
-    function getSynergyMultiplier() {
-      let mult = 1;
-      for (const t of IDLE_TIERS) {
-        if (unlockedTiers.has(t.id) && t.synergy > mult) {
-          mult = t.synergy;
-        }
-      }
-      return mult;
-    }
+    const upgradeDomMap = new Map();
 
     function saveIdleProgress(force) {
       const now = performance.now();
@@ -2859,12 +3211,96 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           totalTurns: totalTurns,
+          spendableTurns: spendableTurns,
           peakRpmSeen: peakRpmSeen,
+          upgrades: upgrades,
           earnedFreeCopyPopupShown: earnedFreeCopyPopupShown,
           shownSteamKeyPopups: Array.from(shownSteamKeyPopups),
           unlockedBadges: Array.from(unlockedBadges)
         }));
       } catch (_) {}
+    }
+
+    function updateUpgradeShopUI() {
+      upgWalletEl.textContent = `${fmtCompact(spendableTurns)} SPINS`;
+      for (const def of UPGRADE_DEFS) {
+        const dom = upgradeDomMap.get(def.id);
+        if (!dom) continue;
+        const lv = upgrades[def.id] || 0;
+        const maxed = lv >= MAX_UPGRADE_LV;
+        const cost = getUpgradeCost(def);
+        const affordable = !maxed && spendableTurns >= cost;
+
+        dom.btn.classList.toggle("is-maxed", maxed);
+        dom.btn.classList.toggle("is-affordable", affordable);
+        dom.btn.disabled = maxed || !affordable;
+        dom.lv.textContent = `LV ${lv}/${MAX_UPGRADE_LV}`;
+        dom.stat.innerHTML = maxed
+          ? `${def.fmtCur(lv)} (MAX)`
+          : `${def.fmtCur(lv)} &rarr; ${def.fmtNext(lv)}`;
+        dom.cost.textContent = maxed ? "MAXED" : `${fmtCompact(cost)} SPINS`;
+        dom.barFill.style.width = ((lv / MAX_UPGRADE_LV) * 100).toFixed(1) + "%";
+      }
+    }
+
+    function buyUpgrade(id) {
+      const def = UPGRADE_DEFS.find((d) => d.id === id);
+      if (!def) return false;
+      const lv = upgrades[id] || 0;
+      if (lv >= MAX_UPGRADE_LV) return false;
+      const cost = getUpgradeCost(def);
+      if (spendableTurns < cost) return false;
+
+      spendableTurns = Math.max(0, spendableTurns - cost);
+      upgrades[id] = lv + 1;
+
+      if (id === "auto" && lv === 0) {
+        // Trigger an immediate pneumatic kick so the player sees/feels it right away!
+        autoWhipAccum = 1.0;
+      }
+
+      if (upgrades[id] === MAX_UPGRADE_LV) {
+        showIdleToast(
+          "UPGRADE MAXED OUT!",
+          `${def.name} (LV ${MAX_UPGRADE_LV})`,
+          `Reached maximum calibration (${def.fmtCur(MAX_UPGRADE_LV)}).`
+        );
+      }
+
+      updateUpgradeShopUI();
+      const curRpm = (v3.len(omega) * 60) / (2 * Math.PI);
+      updateIdlePanelUI(curRpm);
+      saveIdleProgress(true);
+      return true;
+    }
+
+    // Build Centrifuge Upgrade Shop buttons
+    for (const def of UPGRADE_DEFS) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "upgrade-btn";
+      btn.dataset.upg = def.id;
+      btn.title = def.tip;
+      btn.innerHTML = `
+        <div class="upg-row-top">
+          <span class="upg-name">${def.icon} ${def.name}</span>
+          <span class="upg-lv">LV 0/${MAX_UPGRADE_LV}</span>
+        </div>
+        <div class="upg-row-mid">
+          <span class="upg-stat"></span>
+          <span class="upg-cost"></span>
+        </div>
+        <div class="upg-bar"><div class="upg-bar-fill"></div></div>
+      `;
+      btn.addEventListener("click", () => buyUpgrade(def.id));
+      upgradeListEl.appendChild(btn);
+      upgradeDomMap.set(def.id, {
+        btn,
+        lv: btn.querySelector(".upg-lv"),
+        stat: btn.querySelector(".upg-stat"),
+        cost: btn.querySelector(".upg-cost"),
+        barFill: btn.querySelector(".upg-bar-fill")
+      });
     }
 
     function showIdleToast(kicker, title, desc) {
@@ -3067,11 +3503,14 @@
       });
     }
 
-    function addSpinRadians(rad, currentRpm, bypassSynergy) {
+    function addSpinRadians(rad, currentRpm, bypassYield) {
       if (rad > 0) {
-        const mult = bypassSynergy ? 1 : getSynergyMultiplier();
-        totalRadians += rad * mult;
+        const mult = bypassYield ? 1 : getYieldMultiplier();
+        const dRad = rad * mult;
+        const dTurns = dRad / (2 * Math.PI);
+        totalRadians += dRad;
         totalTurns = totalRadians / (2 * Math.PI);
+        spendableTurns += dTurns;
       }
       if (currentRpm > peakRpmSeen) peakRpmSeen = currentRpm;
 
@@ -3120,9 +3559,7 @@
         showIdleToast(
           `TIER UNLOCKED (${fmtInt(newlyUnlockedTier.unlockAt)} SPINS)!`,
           newlyUnlockedTier.name,
-          newlyUnlockedTier.synergy > 1
-            ? `Buck-Fifty Creative Spin Accounting upgraded to ${fmtInt(newlyUnlockedTier.synergy)}x!`
-            : `1 ${newlyUnlockedTier.name} every ${fmtInt(newlyUnlockedTier.divisor)} cube turns.`
+          `1 ${newlyUnlockedTier.name} every ${fmtInt(newlyUnlockedTier.divisor)} lifetime cube spins.`
         );
         saveIdleProgress(true);
       } else if (rad > 0) {
@@ -3160,6 +3597,19 @@
           totalTurns = saved.totalTurns;
           totalRadians = totalTurns * 2 * Math.PI;
         }
+        if (typeof saved.spendableTurns === "number" && isFinite(saved.spendableTurns) && saved.spendableTurns >= 0) {
+          spendableTurns = saved.spendableTurns;
+        } else {
+          spendableTurns = totalTurns;
+        }
+        if (saved.upgrades && typeof saved.upgrades === "object") {
+          for (const def of UPGRADE_DEFS) {
+            const v = saved.upgrades[def.id];
+            if (typeof v === "number" && isFinite(v)) {
+              upgrades[def.id] = Math.max(0, Math.min(MAX_UPGRADE_LV, Math.floor(v)));
+            }
+          }
+        }
         if (typeof saved.peakRpmSeen === "number" && isFinite(saved.peakRpmSeen) && saved.peakRpmSeen > 0) {
           peakRpmSeen = saved.peakRpmSeen;
         }
@@ -3196,13 +3646,21 @@
       } catch (_) {}
     })();
 
+    function fmtMult(m) {
+      if (m < 10) return m.toFixed(2) + "x";
+      if (m < 100) return m.toFixed(1) + "x";
+      return fmtCompact(m) + "x";
+    }
+
     function updateIdlePanelUI(rpm) {
       const whole = Math.floor(totalTurns);
       idleTotalTurnsEl.textContent = fmtInt(whole);
-      const mult = getSynergyMultiplier();
+      const mult = getYieldMultiplier();
       const sps = (rpm / 60.0) * mult;
-      const multTag = mult > 1 ? ` • ${fmtInt(mult)}x SYNERGY` : (rpm > 50 ? " • HYPER-FARMING!" : " • WHIP TO FARM!");
-      idleRateSubEl.textContent = `${sps >= 100 ? fmtInt(sps) : sps.toFixed(2)} SPINS/SEC${multTag}`;
+      const spsStr = sps >= 10000 ? fmtCompact(sps) : (sps >= 100 ? fmtInt(sps) : sps.toFixed(2));
+      const lvTotal = getTotalUpgradeLevels();
+      const multTag = lvTotal > 0 ? ` • ${fmtMult(mult)} YIELD` : " • WHIP TO FARM!";
+      idleRateSubEl.textContent = `${spsStr} SPINS/SEC${multTag}`;
 
       // Update Corporate Idle Rank
       let rankTitle = IDLE_RANKS[0].title;
@@ -3237,17 +3695,42 @@
         nb.el.style.display = "none";
       }
     }
+    updateUpgradeShopUI();
     updateIdlePanelUI((IDLE_SPEED * 60) / (2 * Math.PI));
 
-    // Expose clean test hook for automated milestone & temporal-code parity verification
+    // Expose clean test hook for automated economy, governor-cap & temporal-code parity verification
     window.__cubeIdle = {
       addTurns: (n) => {
         addSpinRadians(n * 2 * Math.PI, (v3.len(omega) * 60) / (2 * Math.PI), true);
+        updateUpgradeShopUI();
         updateIdlePanelUI((v3.len(omega) * 60) / (2 * Math.PI));
       },
       setPeakRpm: (rpmVal) => {
         addSpinRadians(0, rpmVal, true);
         updateIdlePanelUI(rpmVal);
+      },
+      buyUpgrade: (id) => buyUpgrade(id),
+      setUpgradeLevels: (s, l, t, a) => {
+        upgrades.speed = Math.max(0, Math.min(MAX_UPGRADE_LV, s | 0));
+        upgrades.lube = Math.max(0, Math.min(MAX_UPGRADE_LV, l | 0));
+        upgrades.torque = Math.max(0, Math.min(MAX_UPGRADE_LV, t | 0));
+        upgrades.auto = Math.max(0, Math.min(MAX_UPGRADE_LV, a | 0));
+        clampOmegaToGovernor();
+        updateUpgradeShopUI();
+        updateIdlePanelUI((v3.len(omega) * 60) / (2 * Math.PI));
+      },
+      setSpendableTurns: (n) => {
+        spendableTurns = Math.max(0, Number(n) || 0);
+        updateUpgradeShopUI();
+      },
+      applyWhipImpulse: (radPerSec) => {
+        const axis = v3.len(omega) > 1e-4 ? v3.norm(omega) : [0, 1, 0];
+        omega = v3.add(omega, v3.scale(axis, Number(radPerSec) || 0));
+        clampOmegaToGovernor();
+        const curRpm = (v3.len(omega) * 60) / (2 * Math.PI);
+        addSpinRadians(0, curRpm, true);
+        updateIdlePanelUI(curRpm);
+        return curRpm;
       },
       openBadgePopup: (badgeId) => {
         const found = IDLE_BADGES.find((b) => b.id === badgeId) || null;
@@ -3257,10 +3740,25 @@
       resetProgress: () => {
         try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       },
+      getEconomy: () => ({
+        spendableTurns: Math.floor(spendableTurns),
+        totalTurns: Math.floor(totalTurns),
+        upgrades: { ...upgrades },
+        maxRpm: getMaxRpm(),
+        decayRate: getDecayRate(),
+        whipAccel: getWhipAccel(),
+        autoFreq: getAutoWhipFreq(),
+        yieldMult: getYieldMultiplier(),
+        curRpm: (v3.len(omega) * 60) / (2 * Math.PI),
+        costs: Object.fromEntries(UPGRADE_DEFS.map((d) => [d.id, getUpgradeCost(d)]))
+      }),
       getState: () => ({
         turns: Math.floor(totalTurns),
+        spendableTurns: Math.floor(spendableTurns),
         peakRpm: Math.floor(peakRpmSeen),
-        synergy: getSynergyMultiplier(),
+        maxRpm: getMaxRpm(),
+        yieldMult: getYieldMultiplier(),
+        upgrades: { ...upgrades },
         tiers: Array.from(unlockedTiers),
         badges: Array.from(unlockedBadges),
         totalBadges: IDLE_BADGES.length,
@@ -3285,9 +3783,14 @@
         closeEarnedDownloadPopup();
         return;
       }
+      if (dlBackdropEl.classList.contains("is-open")) return;
       if (e.key === "r" || e.key === "R") resetCube();
       else if (e.key === "s" || e.key === "S") btnScanlines.click();
       else if (e.key === " ") { e.preventDefault(); btnSpin.click(); }
+      else if (e.key === "1") buyUpgrade("speed");
+      else if (e.key === "2") buyUpgrade("lube");
+      else if (e.key === "3") buyUpgrade("torque");
+      else if (e.key === "4") buyUpgrade("auto");
     });
 
     // =========================================================================
@@ -3297,6 +3800,23 @@
 
     function drawRadarBlip(timeSec, viewProj) {
       hudCtx.clearRect(0, 0, hudCanvas.width, hudCanvas.height);
+
+      // Subtle pneumatic Auto-Whipper shockwave pulse centered on the cube!
+      if (autoWhipFlash > 0.03) {
+        const centerSp = projectPointToScreen([0, 0, 0], viewProj, cssW, cssH);
+        if (centerSp && centerSp.w > 0) {
+          hudCtx.save();
+          hudCtx.scale(dpr, dpr);
+          const p = 1.0 - autoWhipFlash;
+          const r = 96 + p * 112;
+          hudCtx.beginPath();
+          hudCtx.arc(centerSp.x, centerSp.y, r, 0, Math.PI * 2);
+          hudCtx.strokeStyle = `rgba(95, 255, 245, ${(autoWhipFlash * 0.38).toFixed(3)})`;
+          hudCtx.lineWidth = 2.2 * autoWhipFlash + 0.6;
+          hudCtx.stroke();
+          hudCtx.restore();
+        }
+      }
 
       // Choose active 3D pivot (locked drag pivot > hover surface hit)
       const activePivot = isDragging ? dragPivot : hoverHit;
@@ -3478,12 +3998,35 @@
       lastT = now;
       const timeSec = now * 0.001;
 
-      // Smooth camera zoom
+      // Smooth camera zoom & auto-whip visual flash decay
       camDist += (targetCamDist - camDist) * Math.min(1, dt * 10);
+      autoWhipFlash = Math.max(0, autoWhipFlash - dt * 3.8);
 
-      // Update free-spin physics when not dragging
+      // Update free-spin physics, pneumatic Auto-Whipper & bearing resistance when not dragging
       if (!isDragging) {
         currentWhipBoost += (1.0 - currentWhipBoost) * Math.min(1, dt * 5.0);
+
+        const maxOmega = getMaxOmega();
+        const autoFreq = getAutoWhipFreq();
+        if (autoFreq > 0) {
+          autoWhipAccum += autoFreq * dt;
+          if (autoWhipAccum >= 1.0) {
+            const kicks = Math.min(4, Math.floor(autoWhipAccum));
+            autoWhipAccum -= kicks;
+            const sp0 = v3.len(omega);
+            const kickAxis = sp0 > 0.25
+              ? v3.norm(omega)
+              : quat.rotVec(quat.fromAxisAngle([1, 0, 0], (24 * Math.PI) / 180), [0, 1, 0]);
+            const kickMag = 13.5 * getWhipAccel() * kicks;
+            const spNew = Math.min(maxOmega, sp0 + kickMag);
+            omega = v3.scale(kickAxis, spNew);
+            autoWhipFlash = 1.0;
+          }
+        } else {
+          autoWhipAccum = 0.0;
+        }
+
+        clampOmegaToGovernor();
         const speed = v3.len(omega);
         if (speed > 1e-4) {
           const dAngle = speed * dt;
@@ -3492,23 +4035,27 @@
           addSpinRadians(dAngle, (speed * 60) / (2 * Math.PI));
         }
 
+        const decayRate = getDecayRate();
         if (autoSpinEnabled) {
           // Decay excess velocity smoothly toward the classic tilted Buck-Fifty idle cruise speed
           const idleAxis = quat.rotVec(quat.fromAxisAngle([1, 0, 0], (24 * Math.PI) / 180), [0, 1, 0]);
           const targetOmega = v3.scale(idleAxis, IDLE_SPEED);
           const diff = v3.sub(omega, targetOmega);
-          const decayRate = speed > 70.0 ? 0.48 : (speed > 24.0 ? 0.68 : (speed > 6.0 ? 0.88 : 1.15));
           omega = v3.add(targetOmega, v3.scale(diff, Math.exp(-decayRate * dt)));
         } else if (speed > 1e-4) {
-          const damp = speed > 70.0 ? 0.45 : (speed > 24.0 ? 0.65 : (speed > 6.0 ? 0.84 : 0.72));
-          omega = v3.scale(omega, Math.exp(-damp * dt));
+          omega = v3.scale(omega, Math.exp(-decayRate * dt));
         }
+        clampOmegaToGovernor();
+
         // Keep hover raycast live as the cube rotates beneath a stationary mouse!
         if (pointerInside) updateHoverRaycast();
       }
 
       const spinSpeed = v3.len(omega);
-      const spinEnergy = Math.min(1.0, Math.max(0.0, (spinSpeed - IDLE_SPEED) / 16.0));
+      const spinEnergy = Math.min(
+        1.0,
+        Math.max(0.0, (spinSpeed - IDLE_SPEED) / Math.max(4.0, getMaxOmega() * 0.72)) + autoWhipFlash * 0.22
+      );
       radarRingPhase = (radarRingPhase + dt * (isDragging ? 1.65 + spinEnergy * 1.1 : 0.85)) % 1.0;
 
       // Build transforms
@@ -3621,8 +4168,22 @@
       if (now - lastTeleUpdate > 65) {
         lastTeleUpdate = now;
         const rpm = (spinSpeed * 60) / (2 * Math.PI);
-        teleRpm.textContent = rpm.toFixed(1) + " RPM";
-        teleRpm.className = "tele-val" + (rpm > 65 ? " hot" : "");
+        const maxRpm = getMaxRpm();
+        const atCap = rpm >= maxRpm * 0.96;
+        teleRpm.textContent = `${rpm.toFixed(1)} / ${fmtInt(maxRpm)} RPM`;
+        teleRpm.className = "tele-val" + (atCap ? " hot" : "");
+
+        const decay = getDecayRate();
+        teleResist.textContent = `${decay.toFixed(2)}/s (${getResistLabel(upgrades.lube)})`;
+        teleResist.className = "tele-val" + (upgrades.lube >= 8 ? " lock" : "");
+
+        const torque = getWhipAccel();
+        teleBoost.textContent = `${torque.toFixed(2)}x` + (isDragging && currentWhipBoost > 1.25 ? ` (x${currentWhipBoost.toFixed(1)})` : "");
+        teleBoost.className = "tele-val" + ((isDragging && currentWhipBoost > 1.35) || upgrades.torque >= 8 ? " hot" : "");
+
+        const autoFreq = getAutoWhipFreq();
+        teleAuto.textContent = autoFreq > 0 ? `${autoFreq.toFixed(1)} WHIPS/S` : "OFF (0.0/s)";
+        teleAuto.className = "tele-val" + (autoWhipFlash > 0.15 ? " kick" : (autoFreq > 0 ? " lock" : ""));
 
         if (isDragging && dragPivot) {
           telePivot.textContent = "ACTIVE LOCK";
@@ -3635,8 +4196,7 @@
           telePivot.className = "tele-val";
         }
 
-        teleBoost.textContent = currentWhipBoost.toFixed(2) + "x";
-        teleBoost.className = "tele-val" + (currentWhipBoost > 1.35 ? " hot" : "");
+        updateUpgradeShopUI();
         updateIdlePanelUI(rpm);
       }
     }
