@@ -285,13 +285,15 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 8px;
+      width: 274px;
+      max-height: calc(100vh - 130px);
     }
 
     .telemetry-panel {
-      background: rgba(1, 14, 7, 0.76);
+      width: 100%;
+      background: rgba(1, 14, 7, 0.78);
       border: 1px solid rgba(60, 255, 130, 0.35);
-      padding: 8px 12px;
-      min-width: 228px;
+      padding: 7px 11px;
       text-align: right;
       box-shadow: 0 0 14px rgba(15, 255, 95, 0.1);
     }
@@ -299,9 +301,9 @@
     .tele-row {
       display: flex;
       justify-content: space-between;
-      gap: 14px;
-      font-size: 11.5px;
-      line-height: 1.5;
+      gap: 12px;
+      font-size: 11px;
+      line-height: 1.48;
       letter-spacing: 0.05em;
     }
 
@@ -326,21 +328,22 @@
 
     .hud-controls {
       pointer-events: auto;
+      width: 100%;
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      gap: 5px;
+      justify-content: space-between;
     }
 
     .hud-btn {
-      background: rgba(2, 20, 9, 0.82);
+      flex: 1 1 auto;
+      background: rgba(2, 20, 9, 0.84);
       border: 1px solid rgba(65, 245, 130, 0.45);
       color: #96ffbb;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: bold;
-      letter-spacing: 0.07em;
-      padding: 5px 10px;
+      letter-spacing: 0.06em;
+      padding: 5px 6px;
       cursor: pointer;
       text-transform: uppercase;
       transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
@@ -356,6 +359,674 @@
       background: rgba(18, 80, 38, 0.92);
       border-color: #7dffab;
       color: #ffffff;
+    }
+
+    /* =========================================================================
+       RIDICULOUS BUCK-FIFTY IDLE-GAME PANEL (RIGHT SIDEBAR)
+       ========================================================================= */
+    @keyframes tierPopIn {
+      0% { transform: translateX(18px) scale(0.95); opacity: 0; box-shadow: 0 0 18px rgba(255, 240, 80, 0.9); border-color: #ffff55; }
+      60% { box-shadow: 0 0 16px rgba(255, 240, 80, 0.6); border-color: #ffff77; }
+      100% { transform: translateX(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes badgeUnlockPop {
+      0% { transform: scale(1.32); box-shadow: 0 0 18px rgba(255, 245, 90, 0.95); }
+      100% { transform: scale(1); }
+    }
+
+    .idle-panel {
+      pointer-events: auto;
+      width: 100%;
+      background: rgba(1, 14, 7, 0.84);
+      border: 1px solid rgba(66, 255, 136, 0.46);
+      box-shadow: 0 0 18px rgba(20, 255, 100, 0.14), inset 0 0 12px rgba(10, 255, 90, 0.06);
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow-y: auto;
+      max-height: calc(100vh - 280px);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(70, 255, 140, 0.45) rgba(0, 12, 6, 0.5);
+    }
+
+    .idle-head {
+      border-bottom: 1px dashed rgba(70, 255, 140, 0.35);
+      padding-bottom: 6px;
+    }
+
+    .idle-kicker {
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: rgba(110, 235, 155, 0.72);
+      text-transform: uppercase;
+    }
+
+    .idle-rank {
+      margin-top: 2px;
+      font-size: 11.5px;
+      font-weight: bold;
+      color: #fff066;
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 8px rgba(255, 235, 70, 0.45);
+    }
+
+    .idle-hero-odometer {
+      background: rgba(0, 24, 11, 0.85);
+      border: 1px solid rgba(75, 255, 145, 0.48);
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .idle-hero-label {
+      font-size: 9.5px;
+      color: rgba(125, 240, 168, 0.82);
+      letter-spacing: 0.12em;
+    }
+
+    .idle-hero-num {
+      font-size: 23px;
+      font-weight: bold;
+      color: #b8ffd2;
+      line-height: 1.12;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 12px rgba(60, 255, 130, 0.65);
+    }
+
+    .idle-hero-sub {
+      font-size: 9.5px;
+      color: rgba(110, 235, 155, 0.72);
+      margin-top: 2px;
+    }
+
+    .idle-tiers {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .idle-tier-row {
+      background: rgba(2, 22, 11, 0.82);
+      border: 1px solid rgba(60, 240, 130, 0.32);
+      border-left: 3px solid #3cff82;
+      padding: 5px 7px;
+    }
+
+    .idle-tier-row.is-new {
+      animation: tierPopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .idle-tier-row.tier-100 { border-left-color: #ffe44d; }
+    .idle-tier-row.tier-1000 { border-left-color: #6ef9ff; }
+    .idle-tier-row.tier-10000 { border-left-color: #ff66e6; }
+    .idle-tier-row.tier-100000 { border-left-color: #ff5555; }
+
+    .idle-tier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .idle-tier-name {
+      font-size: 10.5px;
+      font-weight: bold;
+      color: #b5ffd0;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .idle-tier-tag {
+      font-size: 9px;
+      color: rgba(125, 230, 165, 0.68);
+      font-weight: normal;
+      margin-left: 3px;
+    }
+
+    .idle-tier-val {
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #fff37a;
+      text-shadow: 0 0 6px rgba(255, 235, 70, 0.45);
+      white-space: nowrap;
+    }
+
+    .idle-bar-track {
+      margin-top: 4px;
+      width: 100%;
+      height: 4px;
+      background: rgba(10, 45, 22, 0.85);
+      border: 1px solid rgba(60, 220, 120, 0.25);
+      overflow: hidden;
+    }
+
+    .idle-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1de068 0%, #9affbe 100%);
+      transition: width 0.08s linear;
+    }
+
+    .idle-tier-next {
+      background: rgba(2, 14, 8, 0.72);
+      border: 1px dashed rgba(90, 235, 145, 0.34);
+      padding: 5px 7px;
+      font-size: 9.8px;
+      color: rgba(125, 230, 165, 0.76);
+    }
+
+    .idle-tier-next-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .idle-tier-next .idle-bar-fill {
+      background: linear-gradient(90deg, #b59400 0%, #fff066 100%);
+    }
+
+    .idle-claim-btn {
+      display: none;
+      width: 100%;
+      padding: 6px 8px;
+      background: linear-gradient(180deg, #fff05a 0%, #f0b600 60%, #c48400 100%);
+      color: #1a1100;
+      border-top: 2px solid #fffbd0;
+      border-left: 2px solid #fffbd0;
+      border-right: 2px solid #593a00;
+      border-bottom: 2px solid #593a00;
+      box-shadow: 0 0 12px rgba(255, 230, 70, 0.55), 2px 2px 0 #000000;
+      font-family: 'Arial Black', 'Comic Sans MS', sans-serif;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .idle-claim-btn.is-visible {
+      display: block;
+    }
+
+    .idle-claim-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .idle-badges-section {
+      border-top: 1px dashed rgba(70, 255, 140, 0.32);
+      padding-top: 6px;
+    }
+
+    .idle-badges-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.8px;
+      letter-spacing: 0.08em;
+      color: rgba(130, 240, 170, 0.85);
+      margin-bottom: 5px;
+    }
+
+    .idle-badges-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .idle-badge {
+      position: relative;
+      height: 36px;
+      background: rgba(2, 16, 8, 0.86);
+      border: 1px solid rgba(60, 190, 105, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: rgba(80, 160, 110, 0.42);
+      filter: grayscale(1);
+      opacity: 0.48;
+      cursor: help;
+      transition: transform 0.14s ease, border-color 0.14s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .idle-badge.is-unlocked {
+      filter: none;
+      opacity: 1;
+      background: rgba(7, 42, 20, 0.92);
+      border-color: #6effa5;
+      color: #ffffff;
+      box-shadow: 0 0 9px rgba(65, 255, 140, 0.35), inset 0 0 6px rgba(100, 255, 160, 0.2);
+    }
+
+    .idle-badge.is-unlocked.is-gold {
+      background: rgba(54, 42, 4, 0.92);
+      border-color: #ffe855;
+      box-shadow: 0 0 12px rgba(255, 232, 70, 0.5);
+    }
+
+    .idle-badge.just-unlocked {
+      animation: badgeUnlockPop 0.65s ease-out;
+    }
+
+    .idle-badge:hover {
+      transform: scale(1.1);
+      border-color: #fff278;
+      z-index: 4;
+    }
+
+    .idle-badge-tag {
+      font-size: 7.5px;
+      line-height: 1;
+      margin-top: 1px;
+      color: rgba(175, 255, 205, 0.85);
+      letter-spacing: 0.02em;
+    }
+
+    .idle-badge-detail {
+      margin-top: 5px;
+      min-height: 28px;
+      background: rgba(0, 16, 8, 0.78);
+      border: 1px solid rgba(60, 230, 120, 0.24);
+      padding: 4px 6px;
+      font-size: 9.5px;
+      line-height: 1.3;
+      color: rgba(155, 250, 190, 0.9);
+    }
+
+    .idle-badge-detail b {
+      color: #fff066;
+    }
+
+    /* Slide-in Achievement / Tier Unlock Toast (Bottom-Left) */
+    .idle-toast {
+      position: absolute;
+      left: 20px;
+      bottom: 54px;
+      max-width: 340px;
+      background: rgba(2, 26, 12, 0.94);
+      border: 2px solid #ffe855;
+      box-shadow: 0 0 22px rgba(255, 232, 70, 0.45), 4px 4px 0 #000000;
+      padding: 8px 12px;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .idle-toast.is-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .idle-toast-kicker {
+      font-size: 9.5px;
+      font-weight: bold;
+      letter-spacing: 0.12em;
+      color: #ffe855;
+      text-transform: uppercase;
+    }
+
+    .idle-toast-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-top: 2px;
+      text-shadow: 0 0 8px rgba(90, 255, 160, 0.65);
+    }
+
+    .idle-toast-desc {
+      font-size: 10.5px;
+      color: #a9ffd0;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* =========================================================================
+       100-TURN REWARD WIN95 DOWNLOAD POPUP (EXACT MAIN WEBSITE MODAL + EARNED HEADER)
+       ========================================================================= */
+    .b50-share-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 22, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .b50-share-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .b50-share-modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 94vh;
+      overflow-y: auto;
+      background: #c0c0c0;
+      color: #000000;
+      border-top: 3px solid #ffffff;
+      border-left: 3px solid #ffffff;
+      border-right: 3px solid #404040;
+      border-bottom: 3px solid #404040;
+      box-shadow: 8px 8px 0 #000000;
+      font-family: 'MS Sans Serif', Arial, sans-serif;
+      font-size: 12px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .b50-share-modal-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 6px 4px 10px;
+      background: linear-gradient(90deg, #000080 0%, #5e1780 65%, #b8333a 100%);
+      color: #ffffff;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .b50-share-modal-close {
+      background: #c0c0c0;
+      color: #000000;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      font-weight: bold;
+      width: 22px;
+      height: 20px;
+      line-height: 16px;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .b50-share-modal-close:active {
+      border-top-color: #404040;
+      border-left-color: #404040;
+      border-right-color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    .b50-share-modal-body {
+      padding: 12px;
+    }
+
+    @keyframes b50EarnedGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(255, 230, 50, 0.55), inset 0 0 10px rgba(255, 235, 80, 0.2); }
+      50% { box-shadow: 0 0 22px rgba(60, 255, 140, 0.78), inset 0 0 14px rgba(0, 255, 255, 0.25); }
+    }
+
+    .b50-dl-earned-banner {
+      background: linear-gradient(90deg, #1b0036 0%, #003b1e 32%, #000080 68%, #1b0036 100%);
+      border: 3px ridge #ffff00;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      text-align: center;
+      animation: b50EarnedGlow 1.6s ease-in-out infinite;
+    }
+
+    .b50-dl-earned-eyebrow {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      color: #66ffaa;
+      text-transform: uppercase;
+    }
+
+    .b50-dl-earned-title {
+      margin: 4px 0 3px 0;
+      font-family: 'Comic Sans MS', 'Arial Black', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffff00;
+      text-shadow: 2px 2px 0 #ff0000, -1px -1px 0 #000000;
+      text-transform: uppercase;
+    }
+
+    .b50-dl-earned-sub {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: bold;
+      color: #9ef8ff;
+    }
+
+    .b50-dl-hero-frame {
+      background: #050918;
+      border: 2px inset #808080;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .b50-dl-hero-img {
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      object-fit: cover;
+      object-position: center 46%;
+      display: block;
+    }
+
+    .b50-dl-vance-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #0a1433;
+      border: 2px inset #808080;
+      padding: 10px 12px;
+      margin-bottom: 11px;
+    }
+
+    .b50-dl-vance-portrait-wrap {
+      flex: 0 0 108px;
+      background: #c0c0c0;
+      border: 2px outset #ffffff;
+      padding: 3px;
+      text-align: center;
+      box-shadow: 3px 3px 0 #000000;
+    }
+
+    .b50-dl-vance-portrait {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #000000;
+    }
+
+    .b50-dl-vance-tag {
+      margin-top: 3px;
+      background: #000080;
+      color: #ffff00;
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 2px;
+    }
+
+    .b50-dl-vance-copy {
+      flex: 1 1 auto;
+      color: #ffffff;
+      font-family: 'Comic Sans MS', 'MS Sans Serif', Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.36;
+    }
+
+    .b50-dl-vance-quote {
+      color: #ffff99;
+      font-weight: bold;
+      margin: 0 0 7px 0;
+    }
+
+    .b50-dl-safe-badge {
+      font-family: 'Courier New', monospace;
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #55ff99;
+    }
+
+    @keyframes b50FatDownloadBlink {
+      0%, 32% { color: #ffff00; text-shadow: 2px 2px #003311; }
+      33%, 65% { color: #00ffff; text-shadow: 2px 2px #002244; }
+      66%, 100% { color: #ffffff; text-shadow: 2px 2px #004418; }
+    }
+
+    .b50-dl-fat-btn,
+    .b50-dl-fat-btn:visited {
+      display: grid;
+      grid-template-columns: 30px 1fr 30px;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(180deg, #00b844 0%, #007a29 55%, #00581d 100%) !important;
+      border-top: 4px solid #a8ffc8;
+      border-left: 4px solid #a8ffc8;
+      border-right: 4px solid #002e10;
+      border-bottom: 4px solid #002e10;
+      box-shadow: 4px 4px 0 #000000;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .b50-dl-fat-btn:hover,
+    .b50-dl-steam-btn:hover,
+    .b50-dl-wallpapers-btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .b50-dl-fat-btn:active {
+      border-top-color: #002e10;
+      border-left-color: #002e10;
+      border-right-color: #a8ffc8;
+      border-bottom-color: #a8ffc8;
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 #000000;
+    }
+
+    .b50-dl-btn-icon {
+      grid-column: 1;
+      width: 30px;
+      height: 30px;
+      display: block;
+      justify-self: center;
+      filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.7));
+    }
+
+    .b50-dl-fat-main {
+      grid-column: 2;
+      display: block;
+      text-align: center;
+      white-space: nowrap;
+      font-family: 'Comic Sans MS', 'Arial Black', sans-serif;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+      animation: b50FatDownloadBlink 0.72s step-start infinite;
+    }
+
+    .b50-dl-steam-btn,
+    .b50-dl-steam-btn:visited {
+      display: grid;
+      grid-template-columns: 30px 1fr 30px;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(180deg, #2d5578 0%, #1c354d 55%, #122130 100%) !important;
+      color: #b8e4ff !important;
+      border-top: 4px solid #8fd2fa;
+      border-left: 4px solid #8fd2fa;
+      border-right: 4px solid #0a141f;
+      border-bottom: 4px solid #0a141f;
+      box-shadow: 4px 4px 0 #000000;
+      font-family: 'Comic Sans MS', 'Arial Black', sans-serif;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 0.15px;
+      line-height: 1.2;
+      text-shadow: 2px 2px #07101a;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .b50-dl-steam-label {
+      grid-column: 2;
+      display: block;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .b50-dl-steam-btn:active {
+      border-top-color: #0a141f;
+      border-left-color: #0a141f;
+      border-right-color: #8fd2fa;
+      border-bottom-color: #8fd2fa;
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 #000000;
+    }
+
+    .b50-dl-wallpapers-btn,
+    .b50-dl-wallpapers-btn:visited {
+      display: grid;
+      grid-template-columns: 30px 1fr 30px;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(180deg, #fff05a 0%, #f2be00 55%, #c78d00 100%) !important;
+      color: #1a1100 !important;
+      border-top: 4px solid #fffbd1;
+      border-left: 4px solid #fffbd1;
+      border-right: 4px solid #5c3e00;
+      border-bottom: 4px solid #5c3e00;
+      box-shadow: 4px 4px 0 #000000;
+      font-family: 'Comic Sans MS', 'Arial Black', sans-serif;
+      font-size: 14.5px;
+      font-weight: bold;
+      letter-spacing: 0.15px;
+      line-height: 1.2;
+      text-shadow: 1px 1px rgba(255, 250, 200, 0.72);
+      cursor: pointer;
+    }
+
+    .b50-dl-wallpapers-btn .b50-dl-btn-icon {
+      filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.45));
+    }
+
+    .b50-dl-wallpapers-label {
+      grid-column: 2;
+      display: block;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .b50-dl-wallpapers-btn:active {
+      border-top-color: #5c3e00;
+      border-left-color: #5c3e00;
+      border-right-color: #fffbd1;
+      border-bottom-color: #fffbd1;
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 #000000;
     }
 
     .hud-bottom {
@@ -414,9 +1085,17 @@
       .return-ad-subline { display: none; }
       .return-ad-cta { padding: 6px 12px; font-size: 11.5px; }
       .crt-hud { padding: 10px 12px; }
-      .telemetry-panel { min-width: 170px; padding: 6px 8px; }
+      .hud-right { width: 205px; }
+      .telemetry-panel { padding: 6px 8px; }
+      .idle-hero-num { font-size: 18px; }
+      .idle-panel { max-height: calc(100vh - 250px); padding: 7px 8px; }
       .hud-title { font-size: 11.5px; }
       .hud-hint { font-size: 10px; padding: 5px 10px; }
+      .b50-dl-vance-row { flex-direction: column; text-align: center; }
+      .b50-dl-vance-portrait-wrap { flex: 0 0 auto; width: 112px; }
+      .b50-dl-fat-btn, .b50-dl-steam-btn, .b50-dl-wallpapers-btn { grid-template-columns: 30px 1fr; }
+      .b50-dl-fat-main, .b50-dl-steam-label, .b50-dl-wallpapers-label { white-space: normal; font-size: 14px; }
+      .b50-dl-earned-title { font-size: 16px; }
     }
   </style>
 </head>
@@ -475,13 +1154,127 @@
             <button type="button" id="btnScanlines" class="hud-btn is-active" title="Toggle CRT scanlines (S)">CRT [S]</button>
             <button type="button" id="btnSpin" class="hud-btn is-active" title="Toggle idle auto-spin (Space)">Auto-Spin</button>
           </div>
+
+          <!-- Ridiculous Buck-Fifty Idle-Game Syndicate Panel -->
+          <div id="idlePanel" class="idle-panel" aria-label="Buck-Fifty Hypercube Idle Spin Counter and Achievements">
+            <div class="idle-head">
+              <div class="idle-kicker">B50 IDLE SPIN SYNDICATE</div>
+              <div id="idleRank" class="idle-rank">RANK: UNPAID OBSERVER</div>
+            </div>
+
+            <div class="idle-hero-odometer">
+              <div class="idle-hero-label">TOTAL CUBE SPINS</div>
+              <div id="idleTotalTurns" class="idle-hero-num">0</div>
+              <div id="idleRateSub" class="idle-hero-sub">0.18 SPINS/SEC &bull; WHIP TO FARM!</div>
+            </div>
+
+            <div id="idleTiers" class="idle-tiers"></div>
+
+            <button type="button" id="idleClaimFreeBtn" class="idle-claim-btn" title="Re-open your 100-spin Free Artsy_2000 Reward Popup!">
+              &#9733; CLAIM FREE ARTSY_2000! &#9733;
+            </button>
+
+            <div class="idle-badges-section">
+              <div class="idle-badges-head">
+                <span>MILESTONE BADGES</span>
+                <span id="idleBadgeCount">0 / 10</span>
+              </div>
+              <div id="idleBadgesGrid" class="idle-badges-grid"></div>
+              <div id="idleBadgeDetail" class="idle-badge-detail">
+                Hover a badge to inspect compliance milestones. Reach <b>100 spins</b> for a surprise!
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <div id="idleToast" class="idle-toast" aria-live="polite">
+        <div id="idleToastKicker" class="idle-toast-kicker">MILESTONE UNLOCKED</div>
+        <div id="idleToastTitle" class="idle-toast-title"></div>
+        <div id="idleToastDesc" class="idle-toast-desc"></div>
       </div>
 
       <div class="hud-bottom">
         <div class="hud-hint">
           HOVER CUBE FOR RADAR PIVOT &bull; DRAG TO ROTATE &bull; FAST-DRAG TO ACCELERATE &bull; SCROLL TO ZOOM
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 100-Turn Earned Free Copy Win95 Download Popup (Exact Main Website Popup + Celebratory Header) -->
+  <div id="b50DownloadGateBackdrop" class="b50-share-modal-backdrop" aria-hidden="true">
+    <div class="b50-share-modal b50-dl-modal" role="dialog" aria-modal="true" aria-labelledby="b50DownloadGateTitle">
+      <div class="b50-share-modal-titlebar">
+        <span id="b50DownloadGateTitle">&#128190; C:\B50\SETUP\PRIZE_REDEMPTION.EXE &mdash; 100-TURN FREE COPY AWARD!</span>
+        <button type="button" id="b50DownloadCloseBtn" class="b50-share-modal-close" aria-label="Close download gate" title="Close">X</button>
+      </div>
+      <div class="b50-share-modal-body">
+        <!-- Added Celebratory Header for Earning a Free Copy of Artsy_2000 -->
+        <div class="b50-dl-earned-banner">
+          <div class="b50-dl-earned-eyebrow">&#127942; 100-TURN HYPERCUBE COMPLIANCE MILESTONE ACHIEVED! &#127942;</div>
+          <div class="b50-dl-earned-title">YOU EARNED A FREE COPY OF ARTSY_2000!</div>
+          <div class="b50-dl-earned-sub">
+            100 SPINS VERIFIED BY DR. BRAD VANCE &bull; CLAIM YOUR FREE COPY BELOW (100% FREE &mdash; ZERO EXTRA SPINS!)
+          </div>
+        </div>
+
+        <!-- Exact Main Website 1996 Big-Box Collector's Desk Visual -->
+        <div class="b50-dl-hero-frame">
+          <img src="assets/bigbox_1996_desk_promo.jpg" alt="Artsy_2000 1996 Collector's Big Box on a classic 486 DX2-66 PC desk" class="b50-dl-hero-img">
+        </div>
+
+        <!-- Exact Main Website Imploring Dr. Brad Vance Portrait + Pitch -->
+        <div class="b50-dl-vance-row">
+          <div class="b50-dl-vance-portrait-wrap">
+            <img src="assets/dr_vance_imploring.jpg" alt="Dr. Brad Vance earnestly clasping his hands and imploring you to download Artsy_2000" class="b50-dl-vance-portrait">
+            <div class="b50-dl-vance-tag">DR. BRAD VANCE</div>
+          </div>
+          <div class="b50-dl-vance-copy">
+            <p class="b50-dl-vance-quote">
+              &ldquo;Please, just click it! 1.4 MB of latest Windows Setup convenience &mdash; 100% free &amp; ad-supported!&rdquo;
+            </p>
+            <div class="b50-dl-safe-badge">
+              &#10004; 100% CERTIFIED SAFE &amp; HARMLESS &bull; ZERO VIRUSES &bull; UNZIP &amp; RUN SETUP_v1.0.BAT
+            </div>
+          </div>
+        </div>
+
+        <!-- Exact Main Website Fat Blinking-Font .ZIP Download Button -->
+        <a id="b50ConfirmZipDownloadBtn" href="assets/Artsy_2000_Setup_v1.0.zip" download="Artsy_2000_Setup_v1.0.zip" class="b50-dl-fat-btn">
+          <svg class="b50-dl-btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 2h16l4 4v16H2V2z" fill="#1e3c78" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="miter"/>
+            <rect x="6" y="2.6" width="11" height="7.4" fill="#d8e0ee" stroke="#0d1b36" stroke-width="0.9"/>
+            <rect x="13" y="4" width="2.4" height="4.8" fill="#1e3c78"/>
+            <rect x="5" y="13" width="14" height="8.2" fill="#fffdf2" stroke="#0d1b36" stroke-width="0.9"/>
+            <rect x="5.5" y="13.5" width="13" height="2.2" fill="#ff0080"/>
+            <line x1="7" y1="17.8" x2="17" y2="17.8" stroke="#3355aa" stroke-width="1.1"/>
+            <line x1="7" y1="19.8" x2="15" y2="19.8" stroke="#3355aa" stroke-width="1.1"/>
+          </svg>
+          <span class="b50-dl-fat-main">&#9658; DOWNLOAD FREE .ZIP NOW! (1.4 MB) &#9668;</span>
+        </a>
+
+        <!-- Exact Main Website Snarky Steam Button -->
+        <a href="https://store.steampowered.com/app/5641470/Artsy_2000/" target="_blank" rel="noopener noreferrer" class="b50-dl-steam-btn">
+          <svg class="b50-dl-btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.064 0 .127.003.19.008l2.861-4.142V8.91a4.528 4.528 0 0 1 4.524-4.524 4.528 4.528 0 0 1 4.524 4.524 4.528 4.528 0 0 1-4.524 4.524h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396a3.406 3.406 0 0 1-3.362-2.898L.453 15.101A11.98 11.98 0 0 0 11.979 24c6.627 0 12-5.373 12-12s-5.372-12-12-12zM7.54 18.21l-1.473-.61a2.54 2.54 0 0 0 4.824-.815 2.54 2.54 0 0 0-2.542-2.542c-.145 0-.286.013-.424.036l1.523.63a1.869 1.869 0 0 1-1.43 3.455l-.478-.154zm8.4-6.283a3.016 3.016 0 1 0 0-6.032 3.016 3.016 0 0 0 0 6.032zm0-1.007a2.01 2.01 0 1 1 0-4.018 2.01 2.01 0 0 1 0 4.018z"/>
+          </svg>
+          <span class="b50-dl-steam-label">&#9658; Too chicken for a .ZIP? Cluck-cluck STEAM bok-bok! &#9668;</span>
+        </a>
+
+        <!-- Exact Main Website 3rd Chunky Yellow Desktop Wallpapers Button -->
+        <a id="b50WallpapersZipBtn" href="press/downloads/Artsy_2000_Wallpapers.zip" download="Artsy_2000_Wallpapers.zip" class="b50-dl-wallpapers-btn">
+          <svg class="b50-dl-btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2.5" width="20" height="14.5" rx="1" fill="#1b2640" stroke="#1a1100" stroke-width="1.6"/>
+            <rect x="4" y="4.5" width="16" height="10.5" fill="#180c36"/>
+            <circle cx="12" cy="8.8" r="2.6" fill="#ff3ca6"/>
+            <path d="M4 15 L8.5 10.6 L12 13 L15.5 9.8 L20 15 Z" fill="#00d8ff" opacity="0.92"/>
+            <line x1="4" y1="15" x2="20" y2="15" stroke="#fff3a1" stroke-width="1"/>
+            <rect x="9.5" y="17.5" width="5" height="2" fill="#4a3800"/>
+            <rect x="6.5" y="19.5" width="11" height="2" fill="#2b1e00"/>
+          </svg>
+          <span class="b50-dl-wallpapers-label">&#9658; FREE DESKTOP WALLPAPERS! (20 THEMES &middot; 71.7 MB) &#9668;</span>
+        </a>
       </div>
     </div>
   </div>
@@ -1588,9 +2381,13 @@
       // Clamp peak RPM gracefully (max ~42 rad/s ~ 400 RPM!)
       const sp = v3.len(omega);
       if (sp > 42.0) omega = v3.scale(omega, 42.0 / sp);
+
+      // Accumulate manual drag rotation into the idle-game spin counter!
+      addSpinRadians(Math.abs(angle), (v3.len(omega) * 60) / (2 * Math.PI));
     });
 
     stageEl.addEventListener("pointerdown", (e) => {
+      if (e.target && e.target.closest(".hud-controls, .idle-panel")) return;
       if (e.button !== 0 && e.pointerType === "mouse") return;
       const rect = stageEl.getBoundingClientRect();
       pointerX = e.clientX - rect.left;
@@ -1657,11 +2454,15 @@
     });
 
     stageEl.addEventListener("wheel", (e) => {
+      if (e.target && e.target.closest(".idle-panel")) return;
       e.preventDefault();
       targetCamDist = Math.max(2.9, Math.min(8.5, targetCamDist + e.deltaY * 0.0032));
     }, { passive: false });
 
-    stageEl.addEventListener("dblclick", resetCube);
+    stageEl.addEventListener("dblclick", (e) => {
+      if (e.target && e.target.closest(".hud-controls, .idle-panel")) return;
+      resetCube();
+    });
 
     // Buttons & Keyboard shortcuts
     const btnReset = document.getElementById("btnReset");
@@ -1670,6 +2471,281 @@
     const teleRpm = document.getElementById("teleRpm");
     const telePivot = document.getElementById("telePivot");
     const teleBoost = document.getElementById("teleBoost");
+
+    // =========================================================================
+    // 5B. BUCK-FIFTY IDLE-GAME COUNTER TIERS, ACHIEVEMENT BADGES & 100-TURN POPUP
+    // =========================================================================
+    const fmtInt = (n) => Math.floor(n).toLocaleString("en-US");
+
+    const IDLE_TIERS = [
+      { id: "t10",     divisor: 10,     unlockAt: 10,     icon: "&#9881;",  name: "DECA-GYRATIONS",      css: "tier-10" },
+      { id: "t100",    divisor: 100,    unlockAt: 100,    icon: "&#127829;", name: "PIZZA VOUCHERS",      css: "tier-100" },
+      { id: "t1000",   divisor: 1000,   unlockAt: 1000,   icon: "&#129504;", name: "KILO-LOBOTOMIES",     css: "tier-1000" },
+      { id: "t10000",  divisor: 10000,  unlockAt: 10000,  icon: "&#9762;",  name: "FISSI-CORES",         css: "tier-10000" },
+      { id: "t100000", divisor: 100000, unlockAt: 100000, icon: "&#128065;", name: "OMEGA SINGULARITIES", css: "tier-100000" }
+    ];
+
+    const IDLE_RANKS = [
+      { at: 0,      title: "UNPAID OBSERVER" },
+      { at: 1,      title: "PROBATIONARY TWIRLER" },
+      { at: 10,     title: "JUNIOR DECA-GYRATOR" },
+      { at: 50,     title: "BUCK-FIFTY INTERN ($0.00075/HR)" },
+      { at: 100,    title: "PIZZA VOUCHER TYCOON" },
+      { at: 500,    title: "SENIOR CENTRIFUGE EXEC" },
+      { at: 1000,   title: "V.P. OF KILO-LOBOTOMY" },
+      { at: 10000,  title: "FISSI-EFFICIENT OVERLORD" },
+      { at: 100000, title: "BEEF SUPREME ASCENDANT" }
+    ];
+
+    const IDLE_BADGES = [
+      { id: "b1",      turns: 1,      rpm: 0,   icon: "&#127744;", tag: "1",     title: "FIRST MOTION",       desc: "1 full spin! Dr. Vance has already started billing your insurance." },
+      { id: "b10",     turns: 10,     rpm: 0,   icon: "&#9881;",  tag: "10",    title: "DECA-GYRATOR",       desc: "10 spins! Unlocked Tier 2: Deca-Gyrations." },
+      { id: "b25",     turns: 25,     rpm: 0,   icon: "&#128171;", tag: "25",    title: "MILD VERTIGO",       desc: "25 spins. Optical nerve calibration is 14% complete." },
+      { id: "b50",     turns: 50,     rpm: 0,   icon: "&#128181;", tag: "50",    title: "BUCK-FIFTY INTERN",  desc: "50 spins! You accrued $0.00075 in taxable per diem." },
+      { id: "b100",    turns: 100,    rpm: 0,   icon: "&#127829;", tag: "100",   title: "FREE ARTSY_2000!",   desc: "100 spins! Earned a FREE copy of Artsy_2000 + Pizza Voucher!", gold: true },
+      { id: "b250",    turns: 250,    rpm: 0,   icon: "&#128640;", tag: "250",   title: "CENTRIFUGE HAZARD",  desc: "250 spins. Sub-Level 4 drywall is audibly vibrating." },
+      { id: "b1k",     turns: 1000,   rpm: 0,   icon: "&#129504;", tag: "1K",    title: "KILO-LOBOTOMIST",    desc: "1,000 spins! Unlocked Tier 4: Kilo-Lobotomies.", gold: true },
+      { id: "b10k",    turns: 10000,  rpm: 0,   icon: "&#9762;",  tag: "10K",   title: "FISSI-EFFICIENT",    desc: "10,000 spins! Unlocked Tier 5: Fissi-Cores.", gold: true },
+      { id: "b100k",   turns: 100000, rpm: 0,   icon: "&#128065;", tag: "100K",  title: "OMEGA ASCENDANT",    desc: "100,000 spins! Dr. Vance kneels before your mouse wrist.", gold: true },
+      { id: "bwhip",   turns: 0,      rpm: 300, icon: "&#128293;", tag: "300+",  title: "TURBO WHIPPER",      desc: "300+ RPM whip drag! Cube warranty voided in 47 states." }
+    ];
+
+    const idleRankEl = document.getElementById("idleRank");
+    const idleTotalTurnsEl = document.getElementById("idleTotalTurns");
+    const idleRateSubEl = document.getElementById("idleRateSub");
+    const idleTiersEl = document.getElementById("idleTiers");
+    const idleClaimFreeBtn = document.getElementById("idleClaimFreeBtn");
+    const idleBadgeCountEl = document.getElementById("idleBadgeCount");
+    const idleBadgesGridEl = document.getElementById("idleBadgesGrid");
+    const idleBadgeDetailEl = document.getElementById("idleBadgeDetail");
+    const idleToastEl = document.getElementById("idleToast");
+    const idleToastKickerEl = document.getElementById("idleToastKicker");
+    const idleToastTitleEl = document.getElementById("idleToastTitle");
+    const idleToastDescEl = document.getElementById("idleToastDesc");
+
+    const dlBackdropEl = document.getElementById("b50DownloadGateBackdrop");
+    const dlCloseBtnEl = document.getElementById("b50DownloadCloseBtn");
+    const dlZipBtnEl = document.getElementById("b50ConfirmZipDownloadBtn");
+
+    let totalRadians = 0.0;
+    let totalTurns = 0.0;
+    let peakRpmSeen = 0.0;
+    let earnedFreeCopyPopupShown = false;
+    const unlockedTiers = new Set();
+    const unlockedBadges = new Set();
+    const tierDomMap = new Map();
+    const badgeDomMap = new Map();
+    let nextTierBox = null;
+    let toastTimer = null;
+
+    function showIdleToast(kicker, title, desc) {
+      idleToastKickerEl.textContent = kicker;
+      idleToastTitleEl.textContent = title;
+      idleToastDescEl.textContent = desc;
+      idleToastEl.classList.add("is-show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        idleToastEl.classList.remove("is-show");
+        toastTimer = null;
+      }, 3600);
+    }
+
+    function openEarnedDownloadPopup() {
+      // Release active cube drag cleanly so cursor is free for the popup
+      if (isDragging) {
+        isDragging = false;
+        activePointerId = null;
+        dragPivot = null;
+        stageEl.classList.remove("is-dragging");
+      }
+      dlBackdropEl.classList.add("is-open");
+      dlBackdropEl.setAttribute("aria-hidden", "false");
+    }
+
+    function closeEarnedDownloadPopup() {
+      dlBackdropEl.classList.remove("is-open");
+      dlBackdropEl.setAttribute("aria-hidden", "true");
+    }
+
+    dlCloseBtnEl.addEventListener("click", closeEarnedDownloadPopup);
+    dlBackdropEl.addEventListener("click", (e) => {
+      if (e.target === dlBackdropEl) closeEarnedDownloadPopup();
+    });
+    dlZipBtnEl.addEventListener("click", () => {
+      closeEarnedDownloadPopup();
+    });
+    idleClaimFreeBtn.addEventListener("click", openEarnedDownloadPopup);
+
+    // Build initial milestone badge slots
+    for (const b of IDLE_BADGES) {
+      const el = document.createElement("div");
+      el.className = "idle-badge" + (b.gold ? " is-gold" : "");
+      el.innerHTML = `<span>${b.icon}</span><span class="idle-badge-tag">${b.tag}</span>`;
+      const showDetail = () => {
+        if (unlockedBadges.has(b.id)) {
+          idleBadgeDetailEl.innerHTML = `<b>${b.title}:</b> ${b.desc}`;
+        } else {
+          const req = b.rpm > 0 ? `Whip cube to ${b.rpm}+ RPM` : `Reach ${fmtInt(b.turns)} spins`;
+          idleBadgeDetailEl.innerHTML = `<b>LOCKED [${b.tag}]:</b> ${req} to unlock.`;
+        }
+      };
+      el.addEventListener("mouseenter", showDetail);
+      el.addEventListener("click", showDetail);
+      idleBadgesGridEl.appendChild(el);
+      badgeDomMap.set(b.id, el);
+    }
+
+    // Create the locked "Next Tier" teaser box
+    function ensureNextTierBox() {
+      if (!nextTierBox) {
+        const div = document.createElement("div");
+        div.className = "idle-tier-next";
+        div.innerHTML = `
+          <div class="idle-tier-next-top">
+            <span class="next-label"></span>
+            <span class="next-prog"></span>
+          </div>
+          <div class="idle-bar-track"><div class="idle-bar-fill"></div></div>
+        `;
+        idleTiersEl.appendChild(div);
+        nextTierBox = {
+          el: div,
+          label: div.querySelector(".next-label"),
+          prog: div.querySelector(".next-prog"),
+          fill: div.querySelector(".idle-bar-fill")
+        };
+      }
+      return nextTierBox;
+    }
+
+    function unlockTierRow(tier) {
+      unlockedTiers.add(tier.id);
+      const row = document.createElement("div");
+      row.className = `idle-tier-row ${tier.css} is-new`;
+      row.innerHTML = `
+        <div class="idle-tier-top">
+          <span class="idle-tier-name">${tier.icon} ${tier.name}<span class="idle-tier-tag">(${fmtInt(tier.divisor)}&times;)</span></span>
+          <span class="idle-tier-val">0</span>
+        </div>
+        <div class="idle-bar-track"><div class="idle-bar-fill"></div></div>
+      `;
+      if (nextTierBox && nextTierBox.el.parentNode === idleTiersEl) {
+        idleTiersEl.insertBefore(row, nextTierBox.el);
+      } else {
+        idleTiersEl.appendChild(row);
+      }
+      tierDomMap.set(tier.id, {
+        val: row.querySelector(".idle-tier-val"),
+        fill: row.querySelector(".idle-bar-fill")
+      });
+    }
+
+    function addSpinRadians(rad, currentRpm) {
+      if (rad > 0) {
+        totalRadians += rad;
+        totalTurns = totalRadians / (2 * Math.PI);
+      }
+      if (currentRpm > peakRpmSeen) peakRpmSeen = currentRpm;
+
+      const whole = Math.floor(totalTurns);
+
+      // Unlock new power-of-10 tiers dynamically (10 -> 100 -> 1,000 -> 10,000 -> 100,000)
+      let newlyUnlockedTier = null;
+      for (const t of IDLE_TIERS) {
+        if (!unlockedTiers.has(t.id) && whole >= t.unlockAt) {
+          unlockTierRow(t);
+          newlyUnlockedTier = t;
+        }
+      }
+
+      // Check milestone badges
+      let newlyUnlockedBadge = null;
+      for (const b of IDLE_BADGES) {
+        if (unlockedBadges.has(b.id)) continue;
+        const okTurns = b.turns > 0 && whole >= b.turns;
+        const okRpm = b.rpm > 0 && peakRpmSeen >= b.rpm;
+        if (okTurns || okRpm) {
+          unlockedBadges.add(b.id);
+          const bel = badgeDomMap.get(b.id);
+          if (bel) bel.classList.add("is-unlocked", "just-unlocked");
+          newlyUnlockedBadge = b;
+        }
+      }
+
+      if (newlyUnlockedBadge) {
+        idleBadgeCountEl.textContent = `${unlockedBadges.size} / ${IDLE_BADGES.length}`;
+        idleBadgeDetailEl.innerHTML = `<b>${newlyUnlockedBadge.title}:</b> ${newlyUnlockedBadge.desc}`;
+        showIdleToast("ACHIEVEMENT UNLOCKED!", newlyUnlockedBadge.title, newlyUnlockedBadge.desc);
+      } else if (newlyUnlockedTier) {
+        showIdleToast(
+          `TIER UNLOCKED (${fmtInt(newlyUnlockedTier.unlockAt)} SPINS)!`,
+          newlyUnlockedTier.name,
+          `1 ${newlyUnlockedTier.name} every ${fmtInt(newlyUnlockedTier.divisor)} cube turns.`
+        );
+      }
+
+      // Trigger the main website download popup once upon hitting 100 turns!
+      if (!earnedFreeCopyPopupShown && whole >= 100) {
+        earnedFreeCopyPopupShown = true;
+        idleClaimFreeBtn.classList.add("is-visible");
+        openEarnedDownloadPopup();
+      }
+    }
+
+    function updateIdlePanelUI(rpm) {
+      const whole = Math.floor(totalTurns);
+      idleTotalTurnsEl.textContent = fmtInt(whole);
+      const sps = rpm / 60.0;
+      idleRateSubEl.textContent = `${sps.toFixed(2)} SPINS/SEC • ${rpm > 50 ? "HYPER-FARMING!" : "WHIP TO FARM!"}`;
+
+      // Update Corporate Idle Rank
+      let rankTitle = IDLE_RANKS[0].title;
+      for (const r of IDLE_RANKS) {
+        if (whole >= r.at) rankTitle = r.title;
+      }
+      idleRankEl.textContent = "RANK: " + rankTitle;
+
+      // Update all unlocked tier counters & micro-progress bars
+      let nextLocked = null;
+      for (const t of IDLE_TIERS) {
+        if (unlockedTiers.has(t.id)) {
+          const dom = tierDomMap.get(t.id);
+          const units = Math.floor(totalTurns / t.divisor);
+          const frac = (totalTurns % t.divisor) / t.divisor;
+          dom.val.textContent = fmtInt(units);
+          dom.fill.style.width = (frac * 100).toFixed(1) + "%";
+        } else if (!nextLocked) {
+          nextLocked = t;
+        }
+      }
+
+      // Update locked next-tier teaser row (hides once 100,000 tier is unlocked!)
+      const nb = ensureNextTierBox();
+      if (nextLocked) {
+        nb.el.style.display = "block";
+        nb.label.textContent = `LOCKED TIER (${fmtInt(nextLocked.unlockAt)}x)`;
+        nb.prog.textContent = `${fmtInt(whole)} / ${fmtInt(nextLocked.unlockAt)}`;
+        const pct = Math.min(100, (totalTurns / nextLocked.unlockAt) * 100);
+        nb.fill.style.width = pct.toFixed(1) + "%";
+      } else {
+        nb.el.style.display = "none";
+      }
+    }
+    updateIdlePanelUI((IDLE_SPEED * 60) / (2 * Math.PI));
+
+    // Expose clean test hook for automated milestone verification
+    window.__cubeIdle = {
+      addTurns: (n) => {
+        addSpinRadians(n * 2 * Math.PI, (v3.len(omega) * 60) / (2 * Math.PI));
+        updateIdlePanelUI((v3.len(omega) * 60) / (2 * Math.PI));
+      },
+      getState: () => ({
+        turns: Math.floor(totalTurns),
+        tiers: Array.from(unlockedTiers),
+        badges: Array.from(unlockedBadges),
+        popupOpen: dlBackdropEl.classList.contains("is-open")
+      })
+    };
 
     btnReset.addEventListener("click", resetCube);
     btnScanlines.addEventListener("click", () => {
@@ -1682,6 +2758,10 @@
     });
 
     window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && dlBackdropEl.classList.contains("is-open")) {
+        closeEarnedDownloadPopup();
+        return;
+      }
       if (e.key === "r" || e.key === "R") resetCube();
       else if (e.key === "s" || e.key === "S") btnScanlines.click();
       else if (e.key === " ") { e.preventDefault(); btnSpin.click(); }
@@ -1883,8 +2963,10 @@
         currentWhipBoost += (1.0 - currentWhipBoost) * Math.min(1, dt * 5.0);
         const speed = v3.len(omega);
         if (speed > 1e-4) {
-          const dq = quat.fromAxisAngle(omega, speed * dt);
+          const dAngle = speed * dt;
+          const dq = quat.fromAxisAngle(omega, dAngle);
           qCube = quat.norm(quat.mul(dq, qCube));
+          addSpinRadians(dAngle, (speed * 60) / (2 * Math.PI));
         }
 
         if (autoSpinEnabled) {
@@ -2032,6 +3114,7 @@
 
         teleBoost.textContent = currentWhipBoost.toFixed(2) + "x";
         teleBoost.className = "tele-val" + (currentWhipBoost > 1.35 ? " hot" : "");
+        updateIdlePanelUI(rpm);
       }
     }
 
