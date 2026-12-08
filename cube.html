@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Buck-Fifty Hypercube // Real-Time WebGL Protocol Delta — Buck-Fifty Innovation Labs</title>
-  <meta name="description" content="Interactive real-time WebGL 3D Buck-Fifty Innovation Labs rotating compliance hypercube. Hover to lock a radar pivot, drag to rotate, and whip-drag to accelerate.">
+  <title>Buck-Fifty Hypercube Centrifuge 2000 — Official Protocol Delta Spin Simulator</title>
+  <meta name="description" content="Buck-Fifty Hypercube Centrifuge 2000: interactive real-time WebGL 3D compliance hypercube spinning game. Unlock 15 milestones, free Artsy_2000 download, and 5-minute in-game Steam achievement codes.">
   <link rel="icon" type="image/png" href="press/media/branding/buck_fifty_cube_icon.png">
   <style>
     * {
@@ -440,6 +440,17 @@
     .idle-tier-row.tier-1000 { border-left-color: #6ef9ff; }
     .idle-tier-row.tier-10000 { border-left-color: #ff66e6; }
     .idle-tier-row.tier-100000 { border-left-color: #ff5555; }
+    .idle-tier-row.tier-1000000 { border-left-color: #b46cff; }
+    .idle-tier-row.tier-10000000 { border-left-color: #ffaa28; }
+    .idle-tier-row.tier-100000000 { border-left-color: #ff44b8; }
+
+    .idle-tiers {
+      max-height: 152px;
+      overflow-y: auto;
+      padding-right: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(70, 255, 140, 0.45) rgba(0, 12, 6, 0.45);
+    }
 
     .idle-tier-top {
       display: flex;
@@ -588,6 +599,218 @@
       background: rgba(60, 46, 5, 0.95);
       border: 2px solid #ffe855;
       box-shadow: 0 0 14px rgba(255, 232, 70, 0.56);
+    }
+
+    .idle-badge.is-steam-key {
+      border-color: rgba(110, 240, 255, 0.55);
+    }
+
+    .idle-badge.is-steam-key::after {
+      content: "KEY";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      font-size: 7.5px;
+      font-weight: bold;
+      line-height: 1;
+      padding: 1px 3px;
+      background: rgba(0, 44, 60, 0.92);
+      border: 1px solid #6ef9ff;
+      color: #8af9ff;
+      letter-spacing: 0.04em;
+    }
+
+    .idle-badge.is-steam-key.is-unlocked {
+      background: linear-gradient(180deg, rgba(16, 48, 64, 0.96) 0%, rgba(44, 24, 62, 0.96) 100%);
+      border: 2px solid #6ef9ff;
+      box-shadow: 0 0 14px rgba(90, 245, 255, 0.62), inset 0 0 8px rgba(255, 230, 80, 0.25);
+      cursor: pointer;
+    }
+
+    .idle-badge.is-steam-key.is-unlocked::after {
+      background: #ffe855;
+      border-color: #ffffff;
+      color: #161000;
+    }
+
+    .idle-badge.is-clickable.is-unlocked {
+      cursor: pointer;
+    }
+
+    .idle-badge-thumb {
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      display: block;
+    }
+
+    .idle-badge.is-speed-col {
+      border-style: dashed;
+    }
+
+    .idle-badge.is-speed-col.is-unlocked {
+      border-style: solid;
+      border-color: #ff9933;
+      background: rgba(58, 22, 4, 0.94);
+      box-shadow: 0 0 13px rgba(255, 145, 45, 0.55);
+    }
+
+    /* In-Game Steam Achievement Temporal Key Card inside Win95 Download Popup */
+    .b50-steam-key-card {
+      display: none;
+      background: linear-gradient(135deg, #04131c 0%, #091d12 52%, #180828 100%);
+      border: 3px ridge #6ef9ff;
+      box-shadow: inset 0 0 18px rgba(70, 255, 165, 0.18), 0 0 16px rgba(80, 240, 255, 0.35);
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      color: #d8ffe6;
+      font-family: 'Courier New', Consolas, monospace;
+    }
+
+    .b50-steam-key-card.is-active {
+      display: block;
+    }
+
+    .b50-steam-key-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 9px;
+    }
+
+    .b50-steam-badge-frame {
+      flex: 0 0 104px;
+      background: #08101c;
+      border: 2px outset #8ef9ff;
+      padding: 4px;
+      box-shadow: 3px 3px 0 #000000, 0 0 14px rgba(100, 250, 255, 0.4);
+      text-align: center;
+    }
+
+    .b50-steam-badge-img {
+      width: 92px;
+      height: 92px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .b50-steam-badge-tier {
+      margin-top: 3px;
+      background: #002b3d;
+      color: #ffff72;
+      font-size: 9.5px;
+      font-weight: bold;
+      padding: 2px 2px;
+      letter-spacing: 0.04em;
+    }
+
+    .b50-steam-code-col {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .b50-steam-code-label {
+      font-size: 11px;
+      font-weight: bold;
+      color: #72ffbc;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .b50-steam-code-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .b50-steam-code-val {
+      flex: 1 1 auto;
+      background: #010906;
+      border: 2px inset #4aff9c;
+      padding: 7px 10px;
+      font-family: 'Courier New', Consolas, monospace;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 0.14em;
+      color: #fff468;
+      text-align: center;
+      text-shadow: 0 0 10px rgba(255, 240, 85, 0.72);
+      user-select: all;
+      -webkit-user-select: all;
+    }
+
+    .b50-steam-copy-btn {
+      flex: 0 0 auto;
+      padding: 9px 12px;
+      background: linear-gradient(180deg, #ffe848 0%, #e6a800 100%);
+      color: #161000;
+      border-top: 3px solid #fffad0;
+      border-left: 3px solid #fffad0;
+      border-right: 3px solid #593a00;
+      border-bottom: 3px solid #593a00;
+      font-family: 'Arial Black', Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 2px 2px 0 #000000;
+    }
+
+    .b50-steam-copy-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .b50-steam-copy-btn:active {
+      transform: translate(1px, 1px);
+    }
+
+    .b50-steam-timer-line {
+      font-size: 11.5px;
+      font-weight: bold;
+      color: #8af4ff;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .b50-steam-timer-line b {
+      color: #fffa78;
+    }
+
+    .b50-steam-steps {
+      background: rgba(0, 14, 9, 0.85);
+      border: 1px dashed rgba(105, 255, 165, 0.55);
+      padding: 8px 10px;
+      font-size: 11.5px;
+      line-height: 1.44;
+      color: #ccffe0;
+    }
+
+    .b50-steam-steps-title {
+      color: #ffff66;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .b50-steam-steps ol {
+      margin: 0 0 0 18px;
+      padding: 0;
+    }
+
+    .b50-steam-steps li {
+      margin-bottom: 2px;
+    }
+
+    .b50-steam-steps b {
+      color: #7ef8ff;
     }
 
     .idle-badge.just-unlocked {
@@ -1101,6 +1324,10 @@
       .hud-hint { font-size: 10px; padding: 5px 10px; }
       .b50-dl-vance-row { flex-direction: column; text-align: center; }
       .b50-dl-vance-portrait-wrap { flex: 0 0 auto; width: 112px; }
+      .b50-steam-key-top { flex-direction: column; text-align: center; }
+      .b50-steam-code-row { flex-direction: column; }
+      .b50-steam-code-val { width: 100%; font-size: 20px; }
+      .b50-steam-copy-btn { width: 100%; }
       .b50-dl-fat-btn, .b50-dl-steam-btn, .b50-dl-wallpapers-btn { grid-template-columns: 30px 1fr; }
       .b50-dl-fat-main, .b50-dl-steam-label, .b50-dl-wallpapers-label { white-space: normal; font-size: 14px; }
       .b50-dl-earned-title { font-size: 16px; }
@@ -1119,10 +1346,10 @@
     </div>
 
     <div class="return-ad-center">
-      <div class="return-ad-headline">&#9668;&nbsp;RETURN TO BUCK FIFTY INNOVATION LABS!&nbsp;&#9658;</div>
+      <div class="return-ad-headline">&#9668;&nbsp;BUCK-FIFTY HYPERCUBE CENTRIFUGE 2000&nbsp;&#9658;</div>
       <div class="return-ad-subline">
-        FREE ARTSY_2000 DOWNLOAD &bull; VOLUNTARY CRANIAL ACCESS &bull;
-        <span class="return-ad-subline-blink">$1.50 PER DIEM + PIZZA VOUCHER!</span>
+        PHASE-IV ROTATIONAL SIMULATOR &bull; FREE ARTSY_2000 AT 100 SPINS &bull;
+        <span class="return-ad-subline-blink">SECRET STEAM KEYS AT HIGHER TIERS!</span>
       </div>
     </div>
 
@@ -1185,12 +1412,12 @@
 
             <div class="idle-badges-section">
               <div class="idle-badges-head">
-                <span>MILESTONE BADGES</span>
-                <span id="idleBadgeCount">0 / 10</span>
+                <span>MILESTONE BADGES (3&times;5)</span>
+                <span id="idleBadgeCount">0 / 15</span>
               </div>
               <div id="idleBadgesGrid" class="idle-badges-grid"></div>
               <div id="idleBadgeDetail" class="idle-badge-detail">
-                Hover a badge to inspect compliance milestones. Reach <b>100 spins</b> for a surprise!
+                Hover a badge to inspect compliance milestones. Reach <b>100 spins</b> for Free Artsy_2000, or <b>1K / 100K / 10M</b> for secret in-game <b>Steam Achievement Keys</b>!
               </div>
             </div>
           </div>
@@ -1219,17 +1446,46 @@
         <button type="button" id="b50DownloadCloseBtn" class="b50-share-modal-close" aria-label="Close download gate" title="Close">X</button>
       </div>
       <div class="b50-share-modal-body">
-        <!-- Added Celebratory Header for Earning a Free Copy of Artsy_2000 -->
+        <!-- Added Celebratory Header (switches between 100-Turn Free Copy and Higher-Tier Steam Achievement Key) -->
         <div class="b50-dl-earned-banner">
-          <div class="b50-dl-earned-eyebrow">&#127942; 100-TURN HYPERCUBE COMPLIANCE MILESTONE ACHIEVED! &#127942;</div>
-          <div class="b50-dl-earned-title">YOU EARNED A FREE COPY OF ARTSY_2000!</div>
-          <div class="b50-dl-earned-sub">
+          <div id="b50DlEarnedEyebrow" class="b50-dl-earned-eyebrow">&#127942; 100-TURN HYPERCUBE COMPLIANCE MILESTONE ACHIEVED! &#127942;</div>
+          <div id="b50DlEarnedTitle" class="b50-dl-earned-title">YOU EARNED A FREE COPY OF ARTSY_2000!</div>
+          <div id="b50DlEarnedSub" class="b50-dl-earned-sub">
             100 SPINS VERIFIED BY DR. BRAD VANCE &bull; CLAIM YOUR FREE COPY BELOW (100% FREE &mdash; ZERO EXTRA SPINS!)
           </div>
         </div>
 
+        <!-- Higher-Tier Badge In-Game Steam Achievement 5-Minute Key Dispenser -->
+        <div id="b50SteamKeyCard" class="b50-steam-key-card" aria-live="polite">
+          <div class="b50-steam-key-top">
+            <div class="b50-steam-badge-frame">
+              <img id="b50SteamBadgeImg" src="assets/cube_badge_kilo.png" alt="Unlocked Buck-Fifty Hypercube Badge" class="b50-steam-badge-img">
+              <div id="b50SteamBadgeTier" class="b50-steam-badge-tier">1,000 SPINS</div>
+            </div>
+            <div class="b50-steam-code-col">
+              <div id="b50SteamCodeLabel" class="b50-steam-code-label">&#128273; 5-MINUTE IN-GAME ACHIEVEMENT KEY</div>
+              <div class="b50-steam-code-row">
+                <div id="b50SteamCodeVal" class="b50-steam-code-val">-- -- -- --</div>
+                <button type="button" id="b50SteamCopyBtn" class="b50-steam-copy-btn">COPY KEY</button>
+              </div>
+              <div class="b50-steam-timer-line">
+                <span>VALID FOR: <b id="b50SteamCountdown">05:00</b> (AUTO-REFRESHES)</span>
+                <span>FORMAT: <b>4 HEX PAIRS</b></span>
+              </div>
+            </div>
+          </div>
+          <div class="b50-steam-steps">
+            <div class="b50-steam-steps-title">&#9733; HOW TO UNLOCK THIS STEAM ACHIEVEMENT IN ARTSY_2000:</div>
+            <ol>
+              <li>Launch <b>Artsy_2000</b> (or grab your free copy below if you haven't installed it yet!).</li>
+              <li>From the Main Menu, select <b>BUCK-FIFTY FAN CLUB</b> &rarr; <b>TRUTHS BE TOLD</b>.</li>
+              <li>Enter the 4 hex pairs (<b>XX-XX-XX-XX</b>) into the top input boxes within 5 minutes and press <b>ENTER</b> to unlock the Steam achievement &amp; badge popup!</li>
+            </ol>
+          </div>
+        </div>
+
         <!-- Exact Main Website 1996 Big-Box Collector's Desk Visual -->
-        <div class="b50-dl-hero-frame">
+        <div id="b50DlHeroFrame" class="b50-dl-hero-frame">
           <img src="assets/bigbox_1996_desk_promo.jpg" alt="Artsy_2000 1996 Collector's Big Box on a classic 486 DX2-66 PC desk" class="b50-dl-hero-img">
         </div>
 
@@ -2374,9 +2630,9 @@
         // Update flywheel angular velocity (and allow repeated fast whips to compound!)
         const instOmega = v3.scale(axisFull, angle / Math.max(0.008, dt));
         const align = v3.dot(v3.norm(omega), axisFull);
-        if (v3.len(omega) > 2.5 && align > 0.35 && currentWhipBoost > 1.35) {
-          // Compounding whip acceleration!
-          omega = v3.add(v3.scale(omega, 0.72), v3.scale(instOmega, 0.55));
+        if (v3.len(omega) > 2.0 && align > 0.22 && currentWhipBoost > 1.2) {
+          // Compounding hyper-centrifuge whip acceleration!
+          omega = v3.add(v3.scale(omega, 0.80), v3.scale(instOmega, 0.68));
         } else {
           omega = v3.add(v3.scale(omega, 0.35), v3.scale(instOmega, 0.65));
         }
@@ -2387,9 +2643,9 @@
         omega = v3.add(v3.scale(omega, 0.35), v3.scale(instOmega, 0.65));
       }
 
-      // Clamp peak RPM gracefully (max ~42 rad/s ~ 400 RPM!)
+      // Clamp peak RPM gracefully (max ~158 rad/s ~ 1,508 RPM!)
       const sp = v3.len(omega);
-      if (sp > 42.0) omega = v3.scale(omega, 42.0 / sp);
+      if (sp > 158.0) omega = v3.scale(omega, 158.0 / sp);
 
       // Accumulate manual drag rotation into the idle-game spin counter!
       addSpinRadians(Math.abs(angle), (v3.len(omega) * 60) / (2 * Math.PI));
@@ -2438,11 +2694,11 @@
         let sumDx = 0, sumDy = 0, sumDt = 0;
         for (const s of dragSamples) { sumDx += s.dx; sumDy += s.dy; sumDt += s.dt; }
         const flickSpeed = Math.hypot(sumDx, sumDy) / Math.max(0.015, sumDt);
-        if (flickSpeed > 500) {
-          const extra = Math.min(1.85, 1.0 + (flickSpeed - 500) / 1400);
+        if (flickSpeed > 420) {
+          const extra = Math.min(2.25, 1.0 + (flickSpeed - 420) / 920);
           omega = v3.scale(omega, extra);
           const sp = v3.len(omega);
-          if (sp > 42.0) omega = v3.scale(omega, 42.0 / sp);
+          if (sp > 158.0) omega = v3.scale(omega, 158.0 / sp);
         }
       }
       isDragging = false;
@@ -2482,41 +2738,64 @@
     const teleBoost = document.getElementById("teleBoost");
 
     // =========================================================================
-    // 5B. BUCK-FIFTY IDLE-GAME COUNTER TIERS, ACHIEVEMENT BADGES & 100-TURN POPUP
+    // 5B. BUCK-FIFTY IDLE-GAME COUNTER TIERS, 3x5 BADGES & 5-MIN STEAM KEYS
     // =========================================================================
+    const _0xCubeVault=(function(){const _0x1c='CKhjOQZpSKzhf3PFSWOst6KakVKRYWH5NVMImNgT5FgqSUEwdutKPIWphcjMo41rnOXrCL/A3eSs8/64AN1L1rBlIAvtCkdHGdj0YDXON2NjSqpPchvmIdfdiqvlFOHA3Pj2+ZNx3kpyvh0JJuwtdO9o65V607RebtglG1/2nBUDaOWSogAyI/qLIoY5+aMoaIbiQzxnjNlYuujPrEDPLSMgkLzdVlfEsjinLeIMJuNsODxV4YY/vSt0XXlF+rrJat56wTX5BG1LHoyuMKl000qxaqDeUazcE1dsv4RKXcM7VFFdlkl6kXbWa2Pzn6jGXqAew8YYAYmMWqIGWPyCgsz/UgrJzN8fZl6KcQCnqM4UGppeSTTn3iVUe4IbstO6127YzGEYDIIm5ZXzxcUEimY7j5uPP9ySccpNDe+pLYENx0a/UDV67n5Buosz9Nzs7+oMHBeWYCMDO245tTYjMbeCkz2aC7M4TQ08DatErb1/lgyjULZLSUfc+POEsrSjdDsRWRfvhsfzAPMpIz0DfbMNgucMH5vfj2TK7WfuidakUWULIOBe1QRbyFSrU2Wg6SuV/0bLlh+ge1ky6zbSWkw2t6DuW958KFi+IqaA21yPwYIxNfV+6rTjmFu3CyKozfHcMlP6cziXSt77Mvbxb8BNeWwOcNB47K/74c03f9VavnPd6bq7SwMHf/nk6SviOfl4E43WHoUj7WvjI3F2CUIk1coxTAHgqWOLnwy7Wh7/P7WcsTeEz17ohFNvv5ekT2AR0sBBFYBV7BsMTcW+n25867TSdDoXo4SLwX+CA0OIELzTwPL2pE5e3u9DP0X/ffuBi4vMzQzYMnBDfKr4gkpwc3a99pK3fFIYmQ==',_0x1d=Uint8Array.from(atob(_0x1c),_0xc=>_0xc.charCodeAt(0));return(function _0xCubeSelf(_0xb){const _0xid=_0xCubeSelf.toString();let _0xfh=0x811c9dc5>>>0;for(let _0xi=0;_0xi<_0xid.length;++_0xi){const _0xc=_0xid.charCodeAt(_0xi);if(_0xc>32)_0xfh=Math.imul(_0xfh^_0xc,0x01000193)>>>0;}const _0xsm=(_0xs,_0xi)=>{let _0xm=(_0xs+Math.imul(_0xi+1,0x9e3779b9))>>>0;_0xm=Math.imul(_0xm^(_0xm>>>16),0x7feb352d)>>>0;_0xm=Math.imul(_0xm^(_0xm>>>15),0x846ca68b)>>>0;return(_0xm^(_0xm>>>16))>>>0;},_0xrd=(_0xidx)=>{const _0xo=_0xidx*4;return(_0xb[_0xo]|(_0xb[_0xo+1]<<8)|(_0xb[_0xo+2]<<16)|(_0xb[_0xo+3]<<24))>>>0;},_0xrr=(_0xx,_0xn)=>((_0xx>>>_0xn)|(_0xx<<(32-_0xn)))>>>0,_0xkt=new Uint32Array(64),_0xh0=new Uint32Array(8);for(let _0xi=0;_0xi<64;++_0xi)_0xkt[_0xi]=(_0xrd(_0xi)^_0xsm((_0xfh^0x3c6ef35f)>>>0,_0xi))>>>0;for(let _0xi=0;_0xi<8;++_0xi)_0xh0[_0xi]=(_0xrd(64+_0xi)^_0xsm((_0xfh^0xa54ff539)>>>0,_0xi))>>>0;const _0xwp=(_0xpid,_0xdst,_0xdpos)=>{const _0xo=((_0xrd(72+_0xpid*2)^_0xsm((_0xfh^0x9b05688c)>>>0,_0xpid*2))>>>0)&8191,_0xl=((_0xrd(73+_0xpid*2)^_0xsm((_0xfh^0x9b05688c)>>>0,_0xpid*2+1))>>>0)&63,_0xks=_0xsm((_0xfh^0x12345678)>>>0,_0xpid);for(let _0xj=0;_0xj<_0xl;++_0xj){const _0xm=_0xsm(_0xks,_0xo+_0xj);_0xdst[_0xdpos+_0xj]=(_0xb[(_0xo+_0xj)%_0xb.length]^((_0xm^Math.imul(_0xj,0x85ebca6b))&255))&255;}return _0xdpos+_0xl;},_0xsh=(_0xm,_0xl)=>{const _0xbh=Math.floor((_0xl*8)/4294967296)>>>0,_0xbl=(_0xl*8)>>>0,_0xrm=(_0xl+9)%64,_0xpz=_0xrm===0?0:64-_0xrm,_0xtl=_0xl+1+_0xpz+8,_0xp=new Uint8Array(_0xtl);for(let _0xi=0;_0xi<_0xl;++_0xi)_0xp[_0xi]=_0xm[_0xi];_0xp[_0xl]=128;_0xp[_0xtl-8]=(_0xbh>>>24)&255;_0xp[_0xtl-7]=(_0xbh>>>16)&255;_0xp[_0xtl-6]=(_0xbh>>>8)&255;_0xp[_0xtl-5]=_0xbh&255;_0xp[_0xtl-4]=(_0xbl>>>24)&255;_0xp[_0xtl-3]=(_0xbl>>>16)&255;_0xp[_0xtl-2]=(_0xbl>>>8)&255;_0xp[_0xtl-1]=_0xbl&255;const _0xh=new Uint32Array(_0xh0),_0xw=new Uint32Array(64);for(let _0xo=0;_0xo<_0xtl;_0xo+=64){for(let _0xi=0;_0xi<16;++_0xi){const _0xj=_0xo+_0xi*4;_0xw[_0xi]=((_0xp[_0xj]<<24)|(_0xp[_0xj+1]<<16)|(_0xp[_0xj+2]<<8)|_0xp[_0xj+3])>>>0;}for(let _0xi=16;_0xi<64;++_0xi){const _0xs0=(_0xrr(_0xw[_0xi-15],7)^_0xrr(_0xw[_0xi-15],18)^(_0xw[_0xi-15]>>>3))>>>0,_0xs1=(_0xrr(_0xw[_0xi-2],17)^_0xrr(_0xw[_0xi-2],19)^(_0xw[_0xi-2]>>>10))>>>0;_0xw[_0xi]=(_0xw[_0xi-16]+_0xs0+_0xw[_0xi-7]+_0xs1)>>>0;}let _0x0=_0xh[0],_0x1=_0xh[1],_0x2=_0xh[2],_0x3=_0xh[3],_0x4=_0xh[4],_0x5=_0xh[5],_0x6=_0xh[6],_0x7=_0xh[7];for(let _0xi=0;_0xi<64;++_0xi){const _0xu=(_0xrr(_0x4,6)^_0xrr(_0x4,11)^_0xrr(_0x4,25))>>>0,_0xch=((_0x4&_0x5)^((~_0x4)&_0x6))>>>0,_0xt1=(_0x7+_0xu+_0xch+_0xkt[_0xi]+_0xw[_0xi])>>>0,_0xv=(_0xrr(_0x0,2)^_0xrr(_0x0,13)^_0xrr(_0x0,22))>>>0,_0xmj=((_0x0&_0x1)^(_0x0&_0x2)^(_0x1&_0x2))>>>0,_0xt2=(_0xv+_0xmj)>>>0;_0x7=_0x6;_0x6=_0x5;_0x5=_0x4;_0x4=(_0x3+_0xt1)>>>0;_0x3=_0x2;_0x2=_0x1;_0x1=_0x0;_0x0=(_0xt1+_0xt2)>>>0;}for(let _0xi=0;_0xi<8;++_0xi)_0xh[_0xi]=(_0xh[_0xi]+[_0x0,_0x1,_0x2,_0x3,_0x4,_0x5,_0x6,_0x7][_0xi])>>>0;}_0xp.fill(0);_0xw.fill(0);return _0xh;},_0xwn=(_0xbuf,_0xpos,_0xval,_0xpad)=>{const _0xs=String(_0xval);for(let _0xi=_0xs.length;_0xi<_0xpad;++_0xi)_0xbuf[_0xpos++]=48;for(let _0xi=0;_0xi<_0xs.length;++_0xi)_0xbuf[_0xpos++]=_0xs.charCodeAt(_0xi);return _0xpos;},_0xgn=(_0xtr,_0xt)=>{const _0xti=(_0xtr|0);if(_0xti<0||_0xti>2)return'00-00-00-00';const _0xw=Math.floor(_0xt/300),_0xss=_0xw*300,_0xtd2=Math.floor(_0xss/86400),_0xsd=Math.floor((_0xss%86400)/300),_0xz=_0xtd2+719468,_0xe=Math.floor((_0xz>=0?_0xz:_0xz-146096)/146097),_0xo=_0xz-_0xe*146097,_0xy=Math.floor((_0xo-Math.floor(_0xo/1460)+Math.floor(_0xo/36524)-Math.floor(_0xo/146096))/365);let _0xyr=_0xy+_0xe*400;const _0xdy=_0xo-(365*_0xy+Math.floor(_0xy/4)-Math.floor(_0xy/100)),_0xmp=Math.floor((5*_0xdy+2)/153),_0xda=_0xdy-Math.floor((153*_0xmp+2)/5)+1,_0xmo=_0xmp<10?_0xmp+3:_0xmp-9;if(_0xmo<=2)_0xyr+=1;const _0xcb=new Uint8Array(128);let _0xp=0;_0xp=_0xwp(_0xti*2,_0xcb,_0xp);_0xcb[_0xp++]=124;_0xp=_0xwn(_0xcb,_0xp,_0xw,0);_0xcb[_0xp++]=124;_0xp=_0xwn(_0xcb,_0xp,_0xyr,4);_0xcb[_0xp++]=45;_0xp=_0xwn(_0xcb,_0xp,_0xmo,2);_0xcb[_0xp++]=45;_0xp=_0xwn(_0xcb,_0xp,_0xda,2);_0xcb[_0xp++]=124;_0xcb[_0xp++]=84;_0xp=_0xwn(_0xcb,_0xp,_0xsd,3);_0xcb[_0xp++]=124;_0xp=_0xwp(_0xti*2+1,_0xcb,_0xp);const _0xh1=_0xsh(_0xcb,_0xp);_0xcb.fill(0);const _0xtw=(Math.imul(_0xw>>>0,0x9e3779b9)^Math.imul(_0xsd>>>0,0x85ebca6b)^0xb501996d)>>>0;for(let _0xr=0;_0xr<29;++_0xr){let _0xrk=(_0xtw+Math.imul(_0xr+1,0x7feb352d))>>>0;_0xrk=(_0xrk^(_0xrk>>>16))>>>0;_0xrk=Math.imul(_0xrk,0x846ca68b)>>>0;_0xrk=(_0xrk^(_0xrk>>>15))>>>0;for(let _0xj=0;_0xj<8;++_0xj){const _0xa=_0xh1[_0xj],_0xb2=_0xh1[(_0xj+3)&7],_0xc=_0xh1[(_0xj+7)&7];let _0xmx=((_0xa+_0xrk+Math.imul(_0xj,0x045d9f3b))>>>0)^_0xrr(_0xb2,25)^_0xrr(_0xc,11);_0xmx=(_0xmx^(_0xmx>>>16))>>>0;_0xmx=Math.imul(_0xmx,0xc2b2ae35)>>>0;_0xmx=(_0xmx^(_0xmx>>>13))>>>0;_0xh1[_0xj]=(_0xmx+_0xb2)>>>0;}}const _0xsb=new Uint8Array(32);for(let _0xi=0;_0xi<8;++_0xi){_0xsb[_0xi*4]=(_0xh1[_0xi]>>>24)&255;_0xsb[_0xi*4+1]=(_0xh1[_0xi]>>>16)&255;_0xsb[_0xi*4+2]=(_0xh1[_0xi]>>>8)&255;_0xsb[_0xi*4+3]=_0xh1[_0xi]&255;}const _0xh2=_0xsh(_0xsb,32);_0xsb.fill(0);_0xh1.fill(0);const _0xd2=new Uint8Array(32);for(let _0xi=0;_0xi<8;++_0xi){_0xd2[_0xi*4]=(_0xh2[_0xi]>>>24)&255;_0xd2[_0xi*4+1]=(_0xh2[_0xi]>>>16)&255;_0xd2[_0xi*4+2]=(_0xh2[_0xi]>>>8)&255;_0xd2[_0xi*4+3]=_0xh2[_0xi]&255;}_0xh2.fill(0);const _0xhx='0123456789ABCDEF';let _0xout='';for(let _0xi=0;_0xi<4;++_0xi){const _0xex=(_0xd2[(_0xi*7+5)&31]>>>(_0xi&3))&255;let _0xv=(_0xd2[_0xi]^_0xd2[_0xi+4]^_0xd2[_0xi+8]^_0xd2[_0xi+12]^_0xd2[_0xi+16]^_0xd2[_0xi+20]^_0xd2[_0xi+24]^_0xd2[_0xi+28]^_0xex)&255;if(_0xv===0)_0xv=(0xa5^(_0xi*0x17))&255;if(_0xi>0)_0xout+='-';_0xout+=_0xhx[(_0xv>>>4)&15]+_0xhx[_0xv&15];}_0xd2.fill(0);return _0xout;};return{gen:_0xgn,rem:(_0xt)=>300-(((Math.floor(_0xt)%300)+300)%300)};})(_0x1d);})();
+
     const fmtInt = (n) => Math.floor(n).toLocaleString("en-US");
+    const STORAGE_KEY = "b50_cube_centrifuge_v2";
 
     const IDLE_TIERS = [
-      { id: "t10",     divisor: 10,     unlockAt: 10,     icon: "&#9881;",  name: "DECA-GYRATIONS",      css: "tier-10" },
-      { id: "t100",    divisor: 100,    unlockAt: 100,    icon: "&#127829;", name: "PIZZA VOUCHERS",      css: "tier-100" },
-      { id: "t1000",   divisor: 1000,   unlockAt: 1000,   icon: "&#129504;", name: "KILO-LOBOTOMIES",     css: "tier-1000" },
-      { id: "t10000",  divisor: 10000,  unlockAt: 10000,  icon: "&#9762;",  name: "FISSI-CORES",         css: "tier-10000" },
-      { id: "t100000", divisor: 100000, unlockAt: 100000, icon: "&#128065;", name: "OMEGA SINGULARITIES", css: "tier-100000" }
+      { id: "t10",        divisor: 10,        unlockAt: 10,        synergy: 1,    icon: "&#9881;",  name: "DECA-GYRATIONS",      css: "tier-10" },
+      { id: "t100",       divisor: 100,       unlockAt: 100,       synergy: 2,    icon: "&#127829;", name: "PIZZA VOUCHERS",      css: "tier-100" },
+      { id: "t1000",      divisor: 1000,      unlockAt: 1000,      synergy: 6,    icon: "&#129504;", name: "KILO-LOBOTOMIES",     css: "tier-1000" },
+      { id: "t10000",     divisor: 10000,     unlockAt: 10000,     synergy: 30,   icon: "&#9762;",  name: "FISSI-CORES",         css: "tier-10000" },
+      { id: "t100000",    divisor: 100000,    unlockAt: 100000,    synergy: 180,  icon: "&#128065;", name: "OMEGA SINGULARITIES", css: "tier-100000" },
+      { id: "t1000000",   divisor: 1000000,   unlockAt: 1000000,   synergy: 1200, icon: "&#9889;",  name: "MEGA-SYNAPSES",       css: "tier-1000000" },
+      { id: "t10000000",  divisor: 10000000,  unlockAt: 10000000,  synergy: 8000, icon: "&#128142;", name: "GIGA-PER-DIEMS",      css: "tier-10000000" },
+      { id: "t100000000", divisor: 100000000, unlockAt: 100000000, synergy: 15000, icon: "&#127775;", name: "HYPER-VANCE CORES",  css: "tier-100000000" }
     ];
 
     const IDLE_RANKS = [
-      { at: 0,      title: "UNPAID OBSERVER" },
-      { at: 1,      title: "PROBATIONARY TWIRLER" },
-      { at: 10,     title: "JUNIOR DECA-GYRATOR" },
-      { at: 50,     title: "BUCK-FIFTY INTERN ($0.00075/HR)" },
-      { at: 100,    title: "PIZZA VOUCHER TYCOON" },
-      { at: 500,    title: "SENIOR CENTRIFUGE EXEC" },
-      { at: 1000,   title: "V.P. OF KILO-LOBOTOMY" },
-      { at: 10000,  title: "FISSI-EFFICIENT OVERLORD" },
-      { at: 100000, title: "BEEF SUPREME ASCENDANT" }
+      { at: 0,         title: "UNPAID OBSERVER" },
+      { at: 1,         title: "PROBATIONARY TWIRLER" },
+      { at: 10,        title: "JUNIOR DECA-GYRATOR" },
+      { at: 50,        title: "BUCK-FIFTY INTERN ($0.00075/HR)" },
+      { at: 100,       title: "PIZZA VOUCHER TYCOON" },
+      { at: 500,       title: "SENIOR CENTRIFUGE EXEC" },
+      { at: 1000,      title: "V.P. OF KILO-LOBOTOMY" },
+      { at: 10000,     title: "FISSI-EFFICIENT OVERLORD" },
+      { at: 100000,    title: "OMEGA ASCENDANT" },
+      { at: 1000000,   title: "MEGA-SYNAPSE DIRECTOR" },
+      { at: 10000000,  title: "GIGA-PER-DIEM MAGNATE" },
+      { at: 100000000, title: "CENTI-MILLION GODHEAD" }
     ];
 
+    // Ordered cleanly into a 3 x 5 matrix:
+    //   Cols 1-4: 12 ascending exponential spin-count milestones
+    //   Col 5:    3 escalating RPM whip-speed milestones (300+, 750+, 1200+ RPM)
+    //   3 evenly spread higher tiers (1K, 100K, 10M) dispense 5-minute in-game Steam Achievement codes!
     const IDLE_BADGES = [
-      { id: "b1",      turns: 1,      rpm: 0,   icon: "&#127744;", tag: "1",     title: "FIRST MOTION",       desc: "1 full spin! Dr. Vance has already started billing your insurance." },
-      { id: "b10",     turns: 10,     rpm: 0,   icon: "&#9881;",  tag: "10",    title: "DECA-GYRATOR",       desc: "10 spins! Unlocked Tier 2: Deca-Gyrations." },
-      { id: "b25",     turns: 25,     rpm: 0,   icon: "&#128171;", tag: "25",    title: "MILD VERTIGO",       desc: "25 spins. Optical nerve calibration is 14% complete." },
-      { id: "b50",     turns: 50,     rpm: 0,   icon: "&#128181;", tag: "50",    title: "BUCK-FIFTY INTERN",  desc: "50 spins! You accrued $0.00075 in taxable per diem." },
-      { id: "b100",    turns: 100,    rpm: 0,   icon: "&#127829;", tag: "100",   title: "FREE ARTSY_2000!",   desc: "100 spins! Earned a FREE copy of Artsy_2000 + Pizza Voucher!", gold: true },
-      { id: "b250",    turns: 250,    rpm: 0,   icon: "&#128640;", tag: "250",   title: "CENTRIFUGE HAZARD",  desc: "250 spins. Sub-Level 4 drywall is audibly vibrating." },
-      { id: "b1k",     turns: 1000,   rpm: 0,   icon: "&#129504;", tag: "1K",    title: "KILO-LOBOTOMIST",    desc: "1,000 spins! Unlocked Tier 4: Kilo-Lobotomies.", gold: true },
-      { id: "b10k",    turns: 10000,  rpm: 0,   icon: "&#9762;",  tag: "10K",   title: "FISSI-EFFICIENT",    desc: "10,000 spins! Unlocked Tier 5: Fissi-Cores.", gold: true },
-      { id: "b100k",   turns: 100000, rpm: 0,   icon: "&#128065;", tag: "100K",  title: "OMEGA ASCENDANT",    desc: "100,000 spins! Dr. Vance kneels before your mouse wrist.", gold: true },
-      { id: "bwhip",   turns: 0,      rpm: 300, icon: "&#128293;", tag: "300+",  title: "TURBO WHIPPER",      desc: "300+ RPM whip drag! Cube warranty voided in 47 states." }
+      // Row 1: Early compliance + Speed Tier 1
+      { id: "b1",      turns: 1,         rpm: 0,    icon: "&#127744;", tag: "1",     title: "FIRST MOTION",          desc: "1 full spin! Dr. Vance has already started billing your insurance." },
+      { id: "b10",     turns: 10,        rpm: 0,    icon: "&#9881;",  tag: "10",    title: "DECA-GYRATOR",          desc: "10 spins! Unlocked Tier 2: Deca-Gyrations." },
+      { id: "b25",     turns: 25,        rpm: 0,    icon: "&#128171;", tag: "25",    title: "MILD VERTIGO",          desc: "25 spins. Optical nerve calibration is 14% complete." },
+      { id: "b50",     turns: 50,        rpm: 0,    icon: "&#128181;", tag: "50",    title: "BUCK-FIFTY INTERN",     desc: "50 spins! You accrued $0.00075 in taxable per diem." },
+      { id: "bwhip",   turns: 0,         rpm: 300,  icon: "&#128293;", tag: "300+",  title: "TURBO WHIPPER",         desc: "300+ RPM whip drag! Cube warranty voided in 47 states.", speedCol: true },
+
+      // Row 2: Free Copy + Mid-High Exponential (1K = Steam Key #1) + Speed Tier 2
+      { id: "b100",    turns: 100,       rpm: 0,    icon: "&#127829;", tag: "100",   title: "FREE ARTSY_2000!",      desc: "100 spins! Earned a FREE copy of Artsy_2000 + 2x Synergy! Click to re-open.", gold: true, freeCopy: true },
+      { id: "b250",    turns: 250,       rpm: 0,    icon: "&#128640;", tag: "250",   title: "CENTRIFUGE HAZARD",     desc: "250 spins. Sub-Level 4 drywall is audibly vibrating." },
+      { id: "b1k",     turns: 1000,      rpm: 0,    icon: "&#129504;", tag: "1K",    title: "KILO-LOBOTOMIST",       desc: "1,000 spins! Unlocks STEAM ACHIEVEMENT #1 in Artsy_2000! Click for your 5-min key.", gold: true, steamTier: 0, badgeImg: "assets/cube_badge_kilo.png", tierLabel: "1,000 SPINS", achName: "Kilo-Lobotomist" },
+      { id: "b10k",    turns: 10000,     rpm: 0,    icon: "&#9762;",  tag: "10K",   title: "FISSI-EFFICIENT",       desc: "10,000 spins! Unlocked Fissi-Cores & 30x Creative Spin Accounting!" },
+      { id: "bwhip2",  turns: 0,         rpm: 750,  icon: "&#9889;",  tag: "750+",  title: "MACH CENTRIFUGE",       desc: "750+ RPM chained whip! Sub-Level 4 drywall has entered low Earth orbit.", speedCol: true },
+
+      // Row 3: Apex Exponential (100K = Steam Key #2, 10M = Steam Key #3) + Speed Tier 3
+      { id: "b100k",   turns: 100000,    rpm: 0,    icon: "&#128065;", tag: "100K",  title: "OMEGA ASCENDANT",       desc: "100,000 spins! Unlocks STEAM ACHIEVEMENT #2 in Artsy_2000! Click for your 5-min key.", gold: true, steamTier: 1, badgeImg: "assets/cube_badge_omega.png", tierLabel: "100K SPINS", achName: "Omega Ascendant" },
+      { id: "b1m",     turns: 1000000,   rpm: 0,    icon: "&#127756;", tag: "1M",    title: "MEGA-SYNAPSE OVERLORD", desc: "1,000,000 spins! Unlocked Mega-Synapses & 1,200x Creative Spin Accounting!" },
+      { id: "b10m",    turns: 10000000,  rpm: 0,    icon: "&#128142;", tag: "10M",   title: "GIGA-PER-DIEM MAGNATE", desc: "10,000,000 spins! Unlocks STEAM ACHIEVEMENT #3 in Artsy_2000! Click for your 5-min key.", gold: true, steamTier: 2, badgeImg: "assets/cube_badge_giga.png", tierLabel: "10M SPINS", achName: "Giga-Per-Diem Magnate" },
+      { id: "b100m",   turns: 100000000, rpm: 0,    icon: "&#127775;", tag: "100M",  title: "CENTI-MILLION GODHEAD", desc: "100,000,000 spins! Buck-Fifty Accounting has officially filed for spiritual bankruptcy.", gold: true },
+      { id: "bwhip3",  turns: 0,         rpm: 1200, icon: "&#128165;", tag: "1200+", title: "HYPER-WHIP SINGULARITY", desc: "1,200+ RPM! Your mouse sensor just petitioned HR for hazard pay.", gold: true, speedCol: true }
     ];
 
     const idleRankEl = document.getElementById("idleRank");
@@ -2533,19 +2812,60 @@
     const idleToastDescEl = document.getElementById("idleToastDesc");
 
     const dlBackdropEl = document.getElementById("b50DownloadGateBackdrop");
+    const dlTitleEl = document.getElementById("b50DownloadGateTitle");
     const dlCloseBtnEl = document.getElementById("b50DownloadCloseBtn");
     const dlZipBtnEl = document.getElementById("b50ConfirmZipDownloadBtn");
+    const dlEarnedEyebrowEl = document.getElementById("b50DlEarnedEyebrow");
+    const dlEarnedTitleEl = document.getElementById("b50DlEarnedTitle");
+    const dlEarnedSubEl = document.getElementById("b50DlEarnedSub");
+    const dlHeroFrameEl = document.getElementById("b50DlHeroFrame");
+    const steamKeyCardEl = document.getElementById("b50SteamKeyCard");
+    const steamBadgeImgEl = document.getElementById("b50SteamBadgeImg");
+    const steamBadgeTierEl = document.getElementById("b50SteamBadgeTier");
+    const steamCodeLabelEl = document.getElementById("b50SteamCodeLabel");
+    const steamCodeValEl = document.getElementById("b50SteamCodeVal");
+    const steamCopyBtnEl = document.getElementById("b50SteamCopyBtn");
+    const steamCountdownEl = document.getElementById("b50SteamCountdown");
 
     let totalRadians = 0.0;
     let totalTurns = 0.0;
     let peakRpmSeen = 0.0;
     let earnedFreeCopyPopupShown = false;
+    const shownSteamKeyPopups = new Set();
     const unlockedTiers = new Set();
     const unlockedBadges = new Set();
     const tierDomMap = new Map();
     const badgeDomMap = new Map();
     let nextTierBox = null;
     let toastTimer = null;
+    let activePopupSteamBadge = null;
+    let steamKeyInterval = null;
+    let lastSaveMs = 0;
+
+    function getSynergyMultiplier() {
+      let mult = 1;
+      for (const t of IDLE_TIERS) {
+        if (unlockedTiers.has(t.id) && t.synergy > mult) {
+          mult = t.synergy;
+        }
+      }
+      return mult;
+    }
+
+    function saveIdleProgress(force) {
+      const now = performance.now();
+      if (!force && now - lastSaveMs < 1500) return;
+      lastSaveMs = now;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          totalTurns: totalTurns,
+          peakRpmSeen: peakRpmSeen,
+          earnedFreeCopyPopupShown: earnedFreeCopyPopupShown,
+          shownSteamKeyPopups: Array.from(shownSteamKeyPopups),
+          unlockedBadges: Array.from(unlockedBadges)
+        }));
+      } catch (_) {}
+    }
 
     function showIdleToast(kicker, title, desc) {
       idleToastKickerEl.textContent = kicker;
@@ -2556,10 +2876,21 @@
       toastTimer = setTimeout(() => {
         idleToastEl.classList.remove("is-show");
         toastTimer = null;
-      }, 3600);
+      }, 4200);
     }
 
-    function openEarnedDownloadPopup() {
+    function refreshActiveSteamKeyDisplay() {
+      if (!activePopupSteamBadge) return;
+      const nowSec = Math.floor(Date.now() / 1000);
+      const code = _0xCubeVault.gen(activePopupSteamBadge.steamTier, nowSec);
+      const rem = _0xCubeVault.rem(nowSec);
+      const mm = String(Math.floor(rem / 60)).padStart(2, "0");
+      const ss = String(rem % 60).padStart(2, "0");
+      steamCodeValEl.textContent = code;
+      steamCountdownEl.textContent = `${mm}:${ss}`;
+    }
+
+    function openEarnedDownloadPopup(steamBadge) {
       // Release active cube drag cleanly so cursor is free for the popup
       if (isDragging) {
         isDragging = false;
@@ -2567,6 +2898,38 @@
         dragPivot = null;
         stageEl.classList.remove("is-dragging");
       }
+      if (steamKeyInterval) {
+        clearInterval(steamKeyInterval);
+        steamKeyInterval = null;
+      }
+
+      if (steamBadge && typeof steamBadge.steamTier === "number") {
+        activePopupSteamBadge = steamBadge;
+        dlTitleEl.innerHTML = `&#128273; C:\\B50\\VAULT\\STEAM_KEY_DISPENSER.EXE &mdash; ${steamBadge.achName.toUpperCase()} UNLOCKED!`;
+        dlEarnedEyebrowEl.innerHTML = `&#127942; HIGHER-TIER BADGE EARNED: ${steamBadge.title} (${steamBadge.tierLabel}) &#127942;`;
+        dlEarnedTitleEl.textContent = `UNLOCK "${steamBadge.achName.toUpperCase()}" IN ARTSY_2000!`;
+        dlEarnedSubEl.innerHTML =
+          `THIS BADGE UNLOCKS A REAL STEAM ACHIEVEMENT IN-GAME &bull; REDEEM YOUR 5-MINUTE CODE BELOW (OR DOWNLOAD FREE!)`;
+        steamBadgeImgEl.src = steamBadge.badgeImg;
+        steamBadgeImgEl.alt = `${steamBadge.achName} Badge`;
+        steamBadgeTierEl.textContent = steamBadge.tierLabel;
+        steamCodeLabelEl.innerHTML = `&#128273; 5-MINUTE STEAM ACHIEVEMENT KEY (#${steamBadge.steamTier + 1} OF 3)`;
+        steamCopyBtnEl.textContent = "COPY KEY";
+        steamKeyCardEl.classList.add("is-active");
+        dlHeroFrameEl.style.display = "none";
+        refreshActiveSteamKeyDisplay();
+        steamKeyInterval = setInterval(refreshActiveSteamKeyDisplay, 500);
+      } else {
+        activePopupSteamBadge = null;
+        dlTitleEl.innerHTML = "&#128190; C:\\B50\\SETUP\\PRIZE_REDEMPTION.EXE &mdash; 100-TURN FREE COPY AWARD!";
+        dlEarnedEyebrowEl.innerHTML = "&#127942; 100-TURN HYPERCUBE COMPLIANCE MILESTONE ACHIEVED! &#127942;";
+        dlEarnedTitleEl.textContent = "YOU EARNED A FREE COPY OF ARTSY_2000!";
+        dlEarnedSubEl.innerHTML =
+          "100 SPINS VERIFIED BY DR. BRAD VANCE &bull; CLAIM YOUR FREE COPY BELOW (100% FREE &mdash; ZERO EXTRA SPINS!)";
+        steamKeyCardEl.classList.remove("is-active");
+        dlHeroFrameEl.style.display = "block";
+      }
+
       dlBackdropEl.classList.add("is-open");
       dlBackdropEl.setAttribute("aria-hidden", "false");
     }
@@ -2574,7 +2937,38 @@
     function closeEarnedDownloadPopup() {
       dlBackdropEl.classList.remove("is-open");
       dlBackdropEl.setAttribute("aria-hidden", "true");
+      activePopupSteamBadge = null;
+      if (steamKeyInterval) {
+        clearInterval(steamKeyInterval);
+        steamKeyInterval = null;
+      }
     }
+
+    steamCopyBtnEl.addEventListener("click", () => {
+      const code = (steamCodeValEl.textContent || "").trim();
+      if (!code || code.indexOf("--") !== -1) return;
+      const done = () => {
+        steamCopyBtnEl.textContent = "COPIED!";
+        setTimeout(() => {
+          if (activePopupSteamBadge) steamCopyBtnEl.textContent = "COPY KEY";
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(() => {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = code;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (_) {}
+          done();
+        });
+      } else {
+        done();
+      }
+    });
 
     dlCloseBtnEl.addEventListener("click", closeEarnedDownloadPopup);
     dlBackdropEl.addEventListener("click", (e) => {
@@ -2583,23 +2977,47 @@
     dlZipBtnEl.addEventListener("click", () => {
       closeEarnedDownloadPopup();
     });
-    idleClaimFreeBtn.addEventListener("click", openEarnedDownloadPopup);
+    idleClaimFreeBtn.addEventListener("click", () => openEarnedDownloadPopup(null));
 
-    // Build initial milestone badge slots
+    function updateBadgeTileVisual(b, el) {
+      if (typeof b.steamTier === "number" && unlockedBadges.has(b.id) && b.badgeImg) {
+        el.innerHTML = `<img src="${b.badgeImg}" alt="${b.achName}" class="idle-badge-thumb"><span class="idle-badge-tag">${b.tag}</span>`;
+      } else {
+        el.innerHTML = `<span>${b.icon}</span><span class="idle-badge-tag">${b.tag}</span>`;
+      }
+    }
+
+    // Build initial 3x5 milestone badge slots (15 badges)
     for (const b of IDLE_BADGES) {
       const el = document.createElement("div");
-      el.className = "idle-badge" + (b.gold ? " is-gold" : "");
-      el.innerHTML = `<span>${b.icon}</span><span class="idle-badge-tag">${b.tag}</span>`;
+      el.className = "idle-badge" +
+        (b.gold ? " is-gold" : "") +
+        (typeof b.steamTier === "number" ? " is-steam-key" : "") +
+        (b.freeCopy ? " is-clickable" : "") +
+        (b.speedCol ? " is-speed-col" : "");
+      updateBadgeTileVisual(b, el);
       const showDetail = () => {
         if (unlockedBadges.has(b.id)) {
           idleBadgeDetailEl.innerHTML = `<b>${b.title}:</b> ${b.desc}`;
         } else {
-          const req = b.rpm > 0 ? `Whip cube to ${b.rpm}+ RPM` : `Reach ${fmtInt(b.turns)} spins`;
-          idleBadgeDetailEl.innerHTML = `<b>LOCKED [${b.tag}]:</b> ${req} to unlock.`;
+          const req = b.rpm > 0 ? `Whip cube to ${fmtInt(b.rpm)}+ RPM` : `Reach ${fmtInt(b.turns)} spins`;
+          const extra = typeof b.steamTier === "number"
+            ? " Unlocks a <b>5-min In-Game Steam Achievement Key</b>!"
+            : (b.freeCopy ? " Unlocks your <b>Free Copy of Artsy_2000</b>!" : "");
+          idleBadgeDetailEl.innerHTML = `<b>LOCKED [${b.tag}]:</b> ${req} to unlock.${extra}`;
         }
       };
       el.addEventListener("mouseenter", showDetail);
-      el.addEventListener("click", showDetail);
+      el.addEventListener("click", () => {
+        showDetail();
+        if (unlockedBadges.has(b.id)) {
+          if (typeof b.steamTier === "number") {
+            openEarnedDownloadPopup(b);
+          } else if (b.freeCopy) {
+            openEarnedDownloadPopup(null);
+          }
+        }
+      });
       idleBadgesGridEl.appendChild(el);
       badgeDomMap.set(b.id, el);
     }
@@ -2627,10 +3045,10 @@
       return nextTierBox;
     }
 
-    function unlockTierRow(tier) {
+    function unlockTierRow(tier, suppressAnim) {
       unlockedTiers.add(tier.id);
       const row = document.createElement("div");
-      row.className = `idle-tier-row ${tier.css} is-new`;
+      row.className = `idle-tier-row ${tier.css}` + (suppressAnim ? "" : " is-new");
       row.innerHTML = `
         <div class="idle-tier-top">
           <span class="idle-tier-name">${tier.icon} ${tier.name}<span class="idle-tier-tag">(${fmtInt(tier.divisor)}&times;)</span></span>
@@ -2649,26 +3067,28 @@
       });
     }
 
-    function addSpinRadians(rad, currentRpm) {
+    function addSpinRadians(rad, currentRpm, bypassSynergy) {
       if (rad > 0) {
-        totalRadians += rad;
+        const mult = bypassSynergy ? 1 : getSynergyMultiplier();
+        totalRadians += rad * mult;
         totalTurns = totalRadians / (2 * Math.PI);
       }
       if (currentRpm > peakRpmSeen) peakRpmSeen = currentRpm;
 
       const whole = Math.floor(totalTurns);
 
-      // Unlock new power-of-10 tiers dynamically (10 -> 100 -> 1,000 -> 10,000 -> 100,000)
+      // Unlock new power-of-10 tiers dynamically (10 -> 100 -> 1K -> 10K -> 100K -> 1M -> 10M -> 100M)
       let newlyUnlockedTier = null;
       for (const t of IDLE_TIERS) {
         if (!unlockedTiers.has(t.id) && whole >= t.unlockAt) {
-          unlockTierRow(t);
+          unlockTierRow(t, false);
           newlyUnlockedTier = t;
         }
       }
 
-      // Check milestone badges
+      // Check 3x5 milestone badges
       let newlyUnlockedBadge = null;
+      let newlyUnlockedSteamBadge = null;
       for (const b of IDLE_BADGES) {
         if (unlockedBadges.has(b.id)) continue;
         const okTurns = b.turns > 0 && whole >= b.turns;
@@ -2676,36 +3096,113 @@
         if (okTurns || okRpm) {
           unlockedBadges.add(b.id);
           const bel = badgeDomMap.get(b.id);
-          if (bel) bel.classList.add("is-unlocked", "just-unlocked");
+          if (bel) {
+            updateBadgeTileVisual(b, bel);
+            bel.classList.add("is-unlocked", "just-unlocked");
+          }
           newlyUnlockedBadge = b;
+          if (typeof b.steamTier === "number") {
+            newlyUnlockedSteamBadge = b;
+          }
         }
       }
 
       if (newlyUnlockedBadge) {
         idleBadgeCountEl.textContent = `${unlockedBadges.size} / ${IDLE_BADGES.length}`;
         idleBadgeDetailEl.innerHTML = `<b>${newlyUnlockedBadge.title}:</b> ${newlyUnlockedBadge.desc}`;
-        showIdleToast("ACHIEVEMENT UNLOCKED!", newlyUnlockedBadge.title, newlyUnlockedBadge.desc);
+        showIdleToast(
+          typeof newlyUnlockedBadge.steamTier === "number" ? "STEAM KEY BADGE UNLOCKED!" : "ACHIEVEMENT UNLOCKED!",
+          newlyUnlockedBadge.title,
+          newlyUnlockedBadge.desc
+        );
+        saveIdleProgress(true);
       } else if (newlyUnlockedTier) {
         showIdleToast(
           `TIER UNLOCKED (${fmtInt(newlyUnlockedTier.unlockAt)} SPINS)!`,
           newlyUnlockedTier.name,
-          `1 ${newlyUnlockedTier.name} every ${fmtInt(newlyUnlockedTier.divisor)} cube turns.`
+          newlyUnlockedTier.synergy > 1
+            ? `Buck-Fifty Creative Spin Accounting upgraded to ${fmtInt(newlyUnlockedTier.synergy)}x!`
+            : `1 ${newlyUnlockedTier.name} every ${fmtInt(newlyUnlockedTier.divisor)} cube turns.`
         );
+        saveIdleProgress(true);
+      } else if (rad > 0) {
+        saveIdleProgress(false);
       }
 
-      // Trigger the main website download popup once upon hitting 100 turns!
+      // Trigger the Steam Achievement Key + Download Popup when unlocking 1K, 100K, or 10M!
+      if (newlyUnlockedSteamBadge && !shownSteamKeyPopups.has(newlyUnlockedSteamBadge.id)) {
+        shownSteamKeyPopups.add(newlyUnlockedSteamBadge.id);
+        if (whole >= 100) {
+          earnedFreeCopyPopupShown = true;
+          idleClaimFreeBtn.classList.add("is-visible");
+        }
+        saveIdleProgress(true);
+        openEarnedDownloadPopup(newlyUnlockedSteamBadge);
+        return;
+      }
+
+      // Trigger the 100-spin Free Copy download popup once upon hitting 100 turns!
       if (!earnedFreeCopyPopupShown && whole >= 100) {
         earnedFreeCopyPopupShown = true;
         idleClaimFreeBtn.classList.add("is-visible");
-        openEarnedDownloadPopup();
+        saveIdleProgress(true);
+        openEarnedDownloadPopup(null);
       }
     }
+
+    // Restore persisted Centrifuge progress cleanly on reload
+    (function restoreIdleProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (typeof saved.totalTurns === "number" && isFinite(saved.totalTurns) && saved.totalTurns > 0) {
+          totalTurns = saved.totalTurns;
+          totalRadians = totalTurns * 2 * Math.PI;
+        }
+        if (typeof saved.peakRpmSeen === "number" && isFinite(saved.peakRpmSeen) && saved.peakRpmSeen > 0) {
+          peakRpmSeen = saved.peakRpmSeen;
+        }
+        if (saved.earnedFreeCopyPopupShown) {
+          earnedFreeCopyPopupShown = true;
+          idleClaimFreeBtn.classList.add("is-visible");
+        }
+        if (Array.isArray(saved.shownSteamKeyPopups)) {
+          for (const id of saved.shownSteamKeyPopups) shownSteamKeyPopups.add(id);
+        }
+        const whole = Math.floor(totalTurns);
+        for (const t of IDLE_TIERS) {
+          if (whole >= t.unlockAt) unlockTierRow(t, true);
+        }
+        const savedBadgeSet = new Set(Array.isArray(saved.unlockedBadges) ? saved.unlockedBadges : []);
+        for (const b of IDLE_BADGES) {
+          const okTurns = b.turns > 0 && whole >= b.turns;
+          const okRpm = b.rpm > 0 && peakRpmSeen >= b.rpm;
+          if (okTurns || okRpm || savedBadgeSet.has(b.id)) {
+            unlockedBadges.add(b.id);
+            const bel = badgeDomMap.get(b.id);
+            if (bel) {
+              updateBadgeTileVisual(b, bel);
+              bel.classList.add("is-unlocked");
+            }
+            if (typeof b.steamTier === "number") shownSteamKeyPopups.add(b.id);
+          }
+        }
+        if (whole >= 100) {
+          earnedFreeCopyPopupShown = true;
+          idleClaimFreeBtn.classList.add("is-visible");
+        }
+        idleBadgeCountEl.textContent = `${unlockedBadges.size} / ${IDLE_BADGES.length}`;
+      } catch (_) {}
+    })();
 
     function updateIdlePanelUI(rpm) {
       const whole = Math.floor(totalTurns);
       idleTotalTurnsEl.textContent = fmtInt(whole);
-      const sps = rpm / 60.0;
-      idleRateSubEl.textContent = `${sps.toFixed(2)} SPINS/SEC • ${rpm > 50 ? "HYPER-FARMING!" : "WHIP TO FARM!"}`;
+      const mult = getSynergyMultiplier();
+      const sps = (rpm / 60.0) * mult;
+      const multTag = mult > 1 ? ` • ${fmtInt(mult)}x SYNERGY` : (rpm > 50 ? " • HYPER-FARMING!" : " • WHIP TO FARM!");
+      idleRateSubEl.textContent = `${sps >= 100 ? fmtInt(sps) : sps.toFixed(2)} SPINS/SEC${multTag}`;
 
       // Update Corporate Idle Rank
       let rankTitle = IDLE_RANKS[0].title;
@@ -2728,7 +3225,7 @@
         }
       }
 
-      // Update locked next-tier teaser row (hides once 100,000 tier is unlocked!)
+      // Update locked next-tier teaser row (hides once 100M tier is unlocked!)
       const nb = ensureNextTierBox();
       if (nextLocked) {
         nb.el.style.display = "block";
@@ -2742,17 +3239,34 @@
     }
     updateIdlePanelUI((IDLE_SPEED * 60) / (2 * Math.PI));
 
-    // Expose clean test hook for automated milestone verification
+    // Expose clean test hook for automated milestone & temporal-code parity verification
     window.__cubeIdle = {
       addTurns: (n) => {
-        addSpinRadians(n * 2 * Math.PI, (v3.len(omega) * 60) / (2 * Math.PI));
+        addSpinRadians(n * 2 * Math.PI, (v3.len(omega) * 60) / (2 * Math.PI), true);
         updateIdlePanelUI((v3.len(omega) * 60) / (2 * Math.PI));
+      },
+      setPeakRpm: (rpmVal) => {
+        addSpinRadians(0, rpmVal, true);
+        updateIdlePanelUI(rpmVal);
+      },
+      openBadgePopup: (badgeId) => {
+        const found = IDLE_BADGES.find((b) => b.id === badgeId) || null;
+        openEarnedDownloadPopup(found);
+      },
+      getCodeForEpoch: (tier0to2, epochSec) => _0xCubeVault.gen(tier0to2, epochSec),
+      resetProgress: () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       },
       getState: () => ({
         turns: Math.floor(totalTurns),
+        peakRpm: Math.floor(peakRpmSeen),
+        synergy: getSynergyMultiplier(),
         tiers: Array.from(unlockedTiers),
         badges: Array.from(unlockedBadges),
-        popupOpen: dlBackdropEl.classList.contains("is-open")
+        totalBadges: IDLE_BADGES.length,
+        popupOpen: dlBackdropEl.classList.contains("is-open"),
+        activePopupSteamTier: activePopupSteamBadge ? activePopupSteamBadge.steamTier : null,
+        displayedCode: activePopupSteamBadge ? steamCodeValEl.textContent : null
       })
     };
 
@@ -2983,10 +3497,10 @@
           const idleAxis = quat.rotVec(quat.fromAxisAngle([1, 0, 0], (24 * Math.PI) / 180), [0, 1, 0]);
           const targetOmega = v3.scale(idleAxis, IDLE_SPEED);
           const diff = v3.sub(omega, targetOmega);
-          const decayRate = speed > 6.0 ? 0.92 : 1.15;
+          const decayRate = speed > 70.0 ? 0.48 : (speed > 24.0 ? 0.68 : (speed > 6.0 ? 0.88 : 1.15));
           omega = v3.add(targetOmega, v3.scale(diff, Math.exp(-decayRate * dt)));
         } else if (speed > 1e-4) {
-          const damp = speed > 6.0 ? 0.88 : 0.72;
+          const damp = speed > 70.0 ? 0.45 : (speed > 24.0 ? 0.65 : (speed > 6.0 ? 0.84 : 0.72));
           omega = v3.scale(omega, Math.exp(-damp * dt));
         }
         // Keep hover raycast live as the cube rotates beneath a stationary mouse!
