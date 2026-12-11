@@ -3,7 +3,7 @@
 | Field | Details |
 | :--- | :--- |
 | **Title** | Artsy_2000 |
-| **Developer** | Daniel M Sawitzki |
+| **Developer** | Andrea Schmitz |
 | **Publisher / Label** | Buck-Fifty Innovation Labs |
 | **Location** | Santa Rosa, CA, USA |
 | **Release Date** | February 2027 |

@@ -359,7 +359,7 @@ ARTSY_2000 — OFFICIAL PRESS FACT SHEET
 ================================================================================
 
 GAME TITLE:        Artsy_2000
-DEVELOPER:         Daniel M Sawitzki
+DEVELOPER:         Andrea Schmitz
 PUBLISHER / LABEL: Buck-Fifty Innovation Labs
 LOCATION:          Santa Rosa, CA, USA
 RELEASE DATE:      February 2027
@@ -472,7 +472,7 @@ KEY FEATURES
 --------------------------------------------------------------------------------
 LIMITED PHYSICAL COLLECTOR'S BIG-BOX EDITION (10 NUMBERED COPIES WORLDWIDE)
 --------------------------------------------------------------------------------
-Alongside the free Steam release, Daniel M Sawitzki hand-assembled an
+Alongside the free Steam release, Andrea Schmitz hand-assembled an
 ultra-limited run of TEN (10) numbered 1996-style rigid PC Big-Box Collector's
 Editions ("Phase-I 'Prime Subject' First-Harvest Collector's Edition", #01/10
 through #10/10). Selected press outlets, reviewers, and retro-PC / unboxing
@@ -511,7 +511,7 @@ SYSTEM REQUIREMENTS (WINDOWS)
 --------------------------------------------------------------------------------
 STREAMING & MONETIZATION POLICY
 --------------------------------------------------------------------------------
-Daniel M Sawitzki / Buck-Fifty Innovation Labs explicitly grants press, reviewers,
+Andrea Schmitz / Buck-Fifty Innovation Labs explicitly grants press, reviewers,
 YouTubers, Twitch streamers, and content creators permission to record, stream,
 publish, and monetize (via ad revenue, sponsorships, tips, and memberships)
 gameplay footage, reviews, critiques, and videos featuring Artsy_2000 and the
@@ -533,7 +533,7 @@ COMPANION MEDIA & LINKS
 * Soundtrack (Holon):      https://holon-subatomic-audio.bandcamp.com/
 * Press & Review Keys:     info@buckfiftylabs.com
 
-Copyright (c) 2026-2027 Daniel M Sawitzki / Buck-Fifty Innovation Labs.
+Copyright (c) 2026-2027 Andrea Schmitz / Buck-Fifty Innovation Labs.
 """
 
 
@@ -542,7 +542,7 @@ FACT_SHEET_MD = """# Artsy_2000 — Official Press Fact Sheet
 | Field | Details |
 | :--- | :--- |
 | **Title** | Artsy_2000 |
-| **Developer** | Daniel M Sawitzki |
+| **Developer** | Andrea Schmitz |
 | **Publisher / Label** | Buck-Fifty Innovation Labs |
 | **Location** | Santa Rosa, CA, USA |
 | **Release Date** | February 2027 |
@@ -605,7 +605,7 @@ README_PRESS_TXT = """ARTSY_2000 — PRESS KIT ASSET USAGE GUIDE
 
 All screenshots, logos, key art, POV-Ray renders, pipeline mockups, and text
 contained in this archive are cleared for editorial, review, news, streaming,
-YouTube thumbnail, and event/festival coverage of Artsy_2000 (Daniel M Sawitzki / Buck-Fifty
+YouTube thumbnail, and event/festival coverage of Artsy_2000 (Andrea Schmitz / Buck-Fifty
 Innovation Labs).
 
 - Steam Store:    https://store.steampowered.com/app/5641470/
