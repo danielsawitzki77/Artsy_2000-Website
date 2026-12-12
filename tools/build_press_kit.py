@@ -617,24 +617,25 @@ Thank you for covering Artsy_2000!
 """
 
 
-README_WALLPAPERS_TXT = """ARTSY_2000 & 3MP1RE — OFFICIAL DESKTOP WALLPAPER PACK (44 THEMES)
+README_WALLPAPERS_TXT = """ARTSY_2000 & 3MP1RE — OFFICIAL DESKTOP WALLPAPER PACK (45 THEMES)
 =================================================================
 
-Includes 44 distinct desktop wallpapers spanning the Artsy_2000 website,
+Includes 45 distinct desktop wallpapers spanning the Artsy_2000 website,
 press kit, Steam store & library themes, Collector's Big-Box art, POV-Ray 3.7
 renders, Sub-Level 4 CRT terminals, Buck-Fifty-Verse lore, and the full 3MP1RE
 Cyberspace Edition (all rival hacker alliances, MegaCorps, S13 Syndicate HQ,
 SLC Public Library / Libr-O-Tron 3000, cutscene key art, hacker crew trios,
-economy schematic, Libr-O-Tron 3000 V.S. ARTSY_2000 showdown, and 3MP1RE logo).
+economy schematic & systems handbook, Libr-O-Tron 3000 V.S. ARTSY_2000
+showdown, and 3MP1RE logo).
 
-Every design is natively composed for 4 standard desktop resolutions (176 files):
+Every design is natively composed for 4 standard desktop resolutions (180 files):
   - 1920x1200_16x10_WUXGA/      (16:10 WUXGA)
   - 2560x1440_16x9_QHD/         (16:9 QHD / 1440p — scales cleanly to 1080p)
   - 3840x2160_16x9_4K/          (16:9 4K UHD)
   - 3440x1440_21x9_Ultrawide/   (21:9 UWQHD Ultrawide)
 
 Also includes Preview_Sheet_01_to_10.jpg, Preview_Sheet_11_to_20.jpg,
-Preview_Sheet_21_to_30.jpg, and Preview_Sheet_31_to_44.jpg for quick browsing.
+Preview_Sheet_21_to_30.jpg, and Preview_Sheet_31_to_45.jpg for quick browsing.
 Cleared for personal desktop use and editorial/stream coverage.
 
 - Steam Store:    https://store.steampowered.com/app/5641470/
@@ -645,7 +646,7 @@ Cleared for personal desktop use and editorial/stream coverage.
 
 
 def build_wallpapers_zip() -> Path:
-    """Packages all 44 wallpapers x 4 resolutions as crisp progressive JPGs safely under GitHub's 100 MB limit."""
+    """Packages all 45 wallpapers x 4 resolutions as crisp progressive JPGs safely under GitHub's 100 MB limit."""
     if not WALLPAPERS_SOURCE_ROOT.exists():
         raise FileNotFoundError(f"Missing wallpapers source folder: {WALLPAPERS_SOURCE_ROOT}")
     DOWNLOADS_DIR.mkdir(parents=True, exist_ok=True)
@@ -660,7 +661,7 @@ def build_wallpapers_zip() -> Path:
         "Preview_Sheet_01_to_10.jpg",
         "Preview_Sheet_11_to_20.jpg",
         "Preview_Sheet_21_to_30.jpg",
-        "Preview_Sheet_31_to_44.jpg",
+        "Preview_Sheet_31_to_45.jpg",
     )
 
     # Try high JPEG quality first and step down only if needed to remain strictly < 95 MB for GitHub.
