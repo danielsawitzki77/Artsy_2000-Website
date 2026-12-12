@@ -1,9 +1,18 @@
+import argparse
 import hashlib
 import json
 import os
 import struct
+import subprocess
+import sys
 
 NUM_SHARDS = 4
+
+SLOT_PREFIXES = {
+    1: "b50_reel",
+    2: "b50_tx",
+    3: "b50_lib",
+}
 
 
 def load_vault_key_words(repo_root: str) -> list[int]:
@@ -90,18 +99,61 @@ def pack_video_to_shards(src_path: str, prefix: str, vault_dir: str, vault_key_w
 
 
 def main():
-    default_desktop = os.path.join(os.path.expanduser("~"), "Desktop")
-    src_path = os.environ.get("B50_VAULT_SRC_MP4", os.path.join(default_desktop, "BF_History.mp4"))
-    tx_src_path = os.environ.get("B50_TX_SRC_MP4", os.path.join(default_desktop, "Transaction.mp4"))
+    parser = argparse.ArgumentParser(
+        description="Encrypt and shard Buck-Fifty Level-Omega vault MP4 videos into assets/vault/*.bin."
+    )
+    parser.add_argument(
+        "--slot",
+        type=int,
+        choices=[1, 2, 3],
+        help="Vault video slot to pack: 1=b50_reel (What the Buck?!?), 2=b50_tx (Transaction), 3=b50_lib (3MP1RE / Libr-O-Tron 3000).",
+    )
+    parser.add_argument(
+        "--input",
+        type=str,
+        help="Input MP4 file path (required when --slot is specified).",
+    )
+    parser.add_argument(
+        "--no-rebuild-gate",
+        action="store_true",
+        help="Skip automatically regenerating access.html progress byte counts via build_access_gate_blob.py.",
+    )
+    args = parser.parse_args()
+
     repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     vault_key_words = load_vault_key_words(repo_root)
     vault_dir = os.path.join(repo_root, "assets", "vault")
     os.makedirs(vault_dir, exist_ok=True)
 
-    if os.path.exists(src_path):
-        pack_video_to_shards(src_path, "b50_reel", vault_dir, vault_key_words)
-    if os.path.exists(tx_src_path):
-        pack_video_to_shards(tx_src_path, "b50_tx", vault_dir, vault_key_words)
+    packed_any = False
+    if args.slot is not None:
+        if not args.input:
+            parser.error("--input <mp4_path> is required when using --slot.")
+        if not os.path.exists(args.input):
+            raise FileNotFoundError(f"Input MP4 not found: {args.input}")
+        pack_video_to_shards(args.input, SLOT_PREFIXES[args.slot], vault_dir, vault_key_words)
+        packed_any = True
+    else:
+        default_desktop = os.path.join(os.path.expanduser("~"), "Desktop")
+        src_path = os.environ.get("B50_VAULT_SRC_MP4", os.path.join(default_desktop, "BF_History.mp4"))
+        tx_src_path = os.environ.get("B50_TX_SRC_MP4", os.path.join(default_desktop, "Transaction.mp4"))
+        lib_src_path = os.environ.get("B50_LIB_SRC_MP4", os.path.join(default_desktop, "LibrOTron.mp4"))
+
+        if os.path.exists(src_path):
+            pack_video_to_shards(src_path, "b50_reel", vault_dir, vault_key_words)
+            packed_any = True
+        if os.path.exists(tx_src_path):
+            pack_video_to_shards(tx_src_path, "b50_tx", vault_dir, vault_key_words)
+            packed_any = True
+        if os.path.exists(lib_src_path):
+            pack_video_to_shards(lib_src_path, "b50_lib", vault_dir, vault_key_words)
+            packed_any = True
+
+    if packed_any and not args.no_rebuild_gate:
+        gate_builder = os.path.join(os.path.dirname(__file__), "build_access_gate_blob.py")
+        if os.path.exists(gate_builder):
+            print("Updating access.html encrypted gate script with refreshed shard sizes...")
+            subprocess.run([sys.executable, gate_builder, "--write"], check=True)
 
 
 if __name__ == "__main__":
