@@ -617,21 +617,25 @@ Thank you for covering Artsy_2000!
 """
 
 
-README_WALLPAPERS_TXT = """ARTSY_2000 & BUCK-FIFTY INNOVATION LABS — OFFICIAL DESKTOP WALLPAPER PACK
-=========================================================================
+README_WALLPAPERS_TXT = """ARTSY_2000 & 3MP1RE — OFFICIAL DESKTOP WALLPAPER PACK (44 THEMES)
+=================================================================
 
-Includes 20 distinct desktop wallpapers spanning the website, press kit,
-Steam store & library themes, Collector's Big-Box art, POV-Ray 3.7 renders,
-Sub-Level 4 CRT terminals, and Buck-Fifty-Verse lore.
+Includes 44 distinct desktop wallpapers spanning the Artsy_2000 website,
+press kit, Steam store & library themes, Collector's Big-Box art, POV-Ray 3.7
+renders, Sub-Level 4 CRT terminals, Buck-Fifty-Verse lore, and the full 3MP1RE
+Cyberspace Edition (all rival hacker alliances, MegaCorps, S13 Syndicate HQ,
+SLC Public Library / Libr-O-Tron 3000, cutscene key art, hacker crew trios,
+economy schematic, Libr-O-Tron 3000 V.S. ARTSY_2000 showdown, and 3MP1RE logo).
 
-Every design is natively composed for 4 standard desktop resolutions (80 files):
+Every design is natively composed for 4 standard desktop resolutions (176 files):
   - 1920x1200_16x10_WUXGA/      (16:10 WUXGA)
   - 2560x1440_16x9_QHD/         (16:9 QHD / 1440p — scales cleanly to 1080p)
   - 3840x2160_16x9_4K/          (16:9 4K UHD)
   - 3440x1440_21x9_Ultrawide/   (21:9 UWQHD Ultrawide)
 
-Also includes Preview_Sheet_01_to_10.jpg and Preview_Sheet_11_to_20.jpg for
-quick browsing. Cleared for personal desktop use and editorial/stream coverage.
+Also includes Preview_Sheet_01_to_10.jpg, Preview_Sheet_11_to_20.jpg,
+Preview_Sheet_21_to_30.jpg, and Preview_Sheet_31_to_44.jpg for quick browsing.
+Cleared for personal desktop use and editorial/stream coverage.
 
 - Steam Store:    https://store.steampowered.com/app/5641470/
 - Official Site:  https://buckfiftylabs.com/
@@ -641,7 +645,7 @@ quick browsing. Cleared for personal desktop use and editorial/stream coverage.
 
 
 def build_wallpapers_zip() -> Path:
-    """Packages all 20 wallpapers x 4 resolutions as crisp 4:4:4 Q92 JPGs under GitHub's 100 MB limit."""
+    """Packages all 44 wallpapers x 4 resolutions as crisp progressive JPGs safely under GitHub's 100 MB limit."""
     if not WALLPAPERS_SOURCE_ROOT.exists():
         raise FileNotFoundError(f"Missing wallpapers source folder: {WALLPAPERS_SOURCE_ROOT}")
     DOWNLOADS_DIR.mkdir(parents=True, exist_ok=True)
@@ -652,29 +656,44 @@ def build_wallpapers_zip() -> Path:
         "3840x2160_16x9_4K",
         "3440x1440_21x9_Ultrawide",
     ]
+    sheet_names = (
+        "Preview_Sheet_01_to_10.jpg",
+        "Preview_Sheet_11_to_20.jpg",
+        "Preview_Sheet_21_to_30.jpg",
+        "Preview_Sheet_31_to_44.jpg",
+    )
+
+    # Try high JPEG quality first and step down only if needed to remain strictly < 95 MB for GitHub.
+    chosen_q = 82
     count = 0
-    with zipfile.ZipFile(zip_wallpapers, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        zf.writestr("Artsy_2000_Wallpapers/README_WALLPAPERS.txt", README_WALLPAPERS_TXT)
-        for sheet_name in ("Preview_Sheet_01_to_10.jpg", "Preview_Sheet_11_to_20.jpg"):
-            sp = WALLPAPERS_SOURCE_ROOT / sheet_name
-            if sp.exists():
-                zf.write(sp, arcname=f"Artsy_2000_Wallpapers/{sheet_name}")
-        for fld in res_folders:
-            sub = WALLPAPERS_SOURCE_ROOT / fld
-            if not sub.exists():
-                raise FileNotFoundError(f"Missing wallpaper resolution folder: {sub}")
-            for png in sorted(sub.glob("*.png")):
-                buf = io.BytesIO()
-                with Image.open(png) as im:
-                    im.convert("RGB").save(
-                        buf, format="JPEG", quality=92, subsampling=0, optimize=True, progressive=True
-                    )
-                arc = f"Artsy_2000_Wallpapers/{fld}/{png.stem}.jpg"
-                zf.writestr(arc, buf.getvalue())
-                count += 1
+    for q in (84, 80, 76, 72):
+        count = 0
+        with zipfile.ZipFile(zip_wallpapers, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+            zf.writestr("Artsy_2000_Wallpapers/README_WALLPAPERS.txt", README_WALLPAPERS_TXT)
+            for sheet_name in sheet_names:
+                sp = WALLPAPERS_SOURCE_ROOT / sheet_name
+                if sp.exists():
+                    zf.write(sp, arcname=f"Artsy_2000_Wallpapers/{sheet_name}")
+            for fld in res_folders:
+                sub = WALLPAPERS_SOURCE_ROOT / fld
+                if not sub.exists():
+                    raise FileNotFoundError(f"Missing wallpaper resolution folder: {sub}")
+                for png in sorted(sub.glob("*.png")):
+                    buf = io.BytesIO()
+                    with Image.open(png) as im:
+                        im.convert("RGB").save(
+                            buf, format="JPEG", quality=q, subsampling=2, optimize=True, progressive=True
+                        )
+                    arc = f"Artsy_2000_Wallpapers/{fld}/{png.stem}.jpg"
+                    zf.writestr(arc, buf.getvalue())
+                    count += 1
+        sz = zip_wallpapers.stat().st_size
+        chosen_q = q
+        if sz < 95 * 1024 * 1024:
+            break
     sz = zip_wallpapers.stat().st_size
     assert sz < 98 * 1024 * 1024, f"Wallpapers ZIP too close to GitHub 100MB limit: {sz:,} B"
-    print(f"Wallpapers ZIP: {zip_wallpapers.name} -> {count} wallpapers, {sz:,} B ({fmt_size(sz)})")
+    print(f"Wallpapers ZIP: {zip_wallpapers.name} -> {count} wallpapers (Q{chosen_q}), {sz:,} B ({fmt_size(sz)})")
     return zip_wallpapers
 
 
