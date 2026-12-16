@@ -1,0 +1,8 @@
+# Exclude non-site repository metadata from GitHub Pages publishing
+exclude:
+  - .gitignore
+  - README.md
+
+# Keep press/downloads/Artsy_2000_Fact_Sheet.md served as raw Markdown rather than converted to HTML
+optional_front_matter:
+  enabled: false

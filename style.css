@@ -1,0 +1,2527 @@
+/* ==========================================================================
+   BUCK FIFTY INNOVATION LABS - RETRO 1996 HORRIBLE WEB DESIGN STYLESHEET
+   Optimized for Netscape Navigator 3.0 Gold & MS Internet Explorer 3.0
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 10px;
+  background-color: #07192d;
+  background-image: url('assets/corp_lab_bg.png');
+  background-repeat: repeat;
+  color: #ffffff;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* 90s Typography */
+h1, h2, h3, h4 {
+  font-family: 'Comic Sans MS', 'Arial Black', sans-serif;
+  letter-spacing: 1px;
+  margin-top: 10px;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 24px;
+  text-shadow: 2px 2px #ff0000;
+}
+
+h2 {
+  font-size: 19px;
+  text-shadow: 1px 1px #000080;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+a {
+  color: #ffff00;
+  font-weight: bold;
+}
+a:visited {
+  color: #ff00ff;
+}
+a:hover {
+  color: #00ffff;
+  background-color: #000080;
+}
+
+/* Color-blinking text (always visible, switches colors instead of hiding) */
+.blink {
+  --blink-a: #ffff00;
+  --blink-b: #00ffff;
+  animation: blinkColorAnim 1s step-start infinite;
+}
+@keyframes blinkColorAnim {
+  0%, 49% { color: var(--blink-a); }
+  50%, 100% { color: var(--blink-b); }
+}
+
+.blink-fast {
+  --blink-a: #ffff00;
+  --blink-b: #00ffff;
+  animation: blinkColorFastAnim 0.45s step-start infinite;
+}
+@keyframes blinkColorFastAnim {
+  0%, 49% { color: var(--blink-a); }
+  50%, 100% { color: var(--blink-b); }
+}
+
+/* High-contrast color-blink palettes for bright and alert backgrounds */
+.blink-on-light {
+  --blink-a: #cc0000;
+  --blink-b: #0000aa;
+}
+
+.blink-on-green {
+  --blink-a: #000000;
+  --blink-b: #cc0000;
+}
+
+.blink-alert {
+  --blink-a: #ff3333;
+  --blink-b: #ffff00;
+}
+
+/* Rainbow Text */
+.rainbow {
+  background-image: linear-gradient(to right, red, orange, yellow, green, cyan, blue, violet);
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: bold;
+}
+
+/* Marquee Header */
+.marquee-container {
+  background-color: #000080;
+  border: 3px ridge #ffff00;
+  padding: 6px;
+  color: #ffff00;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 15px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-text {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marqueeAnim 90s linear infinite;
+}
+@keyframes marqueeAnim {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-100%, 0); }
+}
+
+/* Outer Master Table Container */
+.master-table {
+  width: 980px;
+  max-width: 100%;
+  margin: 0 auto;
+  background-color: #c0c0c0;
+  color: #000000;
+  border: 4px outset #ffffff;
+  border-collapse: collapse;
+}
+
+/* Top Banner Header */
+.header-cell {
+  background: linear-gradient(180deg, #000080 0%, #000033 100%);
+  color: #ffffff;
+  border: 3px inset #808080;
+  padding: 12px;
+  text-align: center;
+  position: relative;
+  overflow: visible;
+  z-index: 5;
+}
+
+.header-banner-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: visible;
+}
+
+.cube-gif-link,
+.cube-gif-link:visited,
+.cube-gif-link:hover {
+  display: inline-block;
+  position: relative;
+  z-index: 10;
+  line-height: 0;
+  text-decoration: none;
+  background: transparent !important;
+  cursor: pointer;
+}
+
+.cube-gif-link:hover {
+  z-index: 50;
+}
+
+.cube-gif-header {
+  width: 80px;
+  height: 60px;
+  border: 2px solid #ffff00;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  transform: scale(1);
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.28s ease;
+}
+
+.cube-gif-link:hover .cube-gif-header,
+.cube-gif-header:hover {
+  border-color: #66ffaa;
+  box-shadow: 0 0 18px rgba(70, 255, 145, 0.9), 0 6px 18px rgba(0, 0, 0, 0.7);
+  transform: scale(1.5);
+}
+
+/* Thin Full-Width Free Ad-Supported Edition Promo Banner (under Header) */
+.free-ad-banner-cell {
+  background: linear-gradient(90deg, #1b0036 0%, #091d42 35%, #072b3b 68%, #1b0036 100%);
+  border-top: 2px ridge #00ffff;
+  border-bottom: 3px ridge #ff00ff;
+  border-left: 3px inset #808080;
+  border-right: 3px inset #808080;
+  padding: 4px 6px 5px 6px;
+}
+
+.free-ad-banner-stage {
+  position: relative;
+  width: 100%;
+}
+
+.free-ad-banner-link,
+.free-ad-banner-link:visited {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-decoration: none;
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+.free-ad-banner-link:hover {
+  background: transparent !important;
+}
+
+.free-ad-banner-stage.is-downloading .free-ad-banner-link {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.free-ad-banner-stage.is-downloading {
+  cursor: default;
+  user-select: none;
+}
+
+.free-ad-downloading-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #070d22;
+  z-index: 4;
+  cursor: default;
+  pointer-events: auto;
+}
+
+.free-ad-banner-stage.is-downloading .free-ad-downloading-overlay {
+  display: flex;
+}
+
+.free-ad-downloading-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Thin Full-Width Social Sharing + YouTube Channel Bar (below Download Banner) */
+.social-share-bar-cell {
+  background: linear-gradient(180deg, #100824 0%, #09132b 100%);
+  border-top: 1px solid #30456e;
+  border-bottom: 3px ridge #00ffff;
+  border-left: 3px inset #808080;
+  border-right: 3px inset #808080;
+  padding: 4px 6px;
+}
+
+.social-share-bar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+.social-bar-btn,
+.social-bar-btn:visited {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  text-decoration: none;
+  color: #fff6cc !important;
+  border-top: 2px solid #d4d8e8;
+  border-left: 2px solid #d4d8e8;
+  border-right: 2px solid #181a24;
+  border-bottom: 2px solid #181a24;
+  box-shadow: 2px 2px 0 #000000;
+  cursor: pointer;
+  line-height: 1;
+  transition: filter 0.1s ease;
+}
+
+.social-bar-btn:hover {
+  filter: brightness(1.16);
+}
+
+.social-bar-btn:active {
+  border-top-color: #181a24;
+  border-left-color: #181a24;
+  border-right-color: #d4d8e8;
+  border-bottom-color: #d4d8e8;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #000000;
+}
+
+.social-bar-btn svg {
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.7));
+}
+
+.social-share-arrow {
+  width: 13px;
+  height: 13px;
+  opacity: 0.92;
+}
+
+.social-platform-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.social-platform-icon-yt {
+  width: 22px;
+  height: 16px;
+}
+
+/* Individual muted-retro 1996 beveled button palettes matching the YouTube link button */
+.social-btn-email,
+.social-btn-email:visited,
+.social-btn-email:hover {
+  background: linear-gradient(180deg, #2d7c8a 0%, #1a4f5c 100%) !important;
+  border-top-color: #9be0ec;
+  border-left-color: #9be0ec;
+  border-right-color: #0d2b33;
+  border-bottom-color: #0d2b33;
+}
+
+.social-btn-facebook,
+.social-btn-facebook:visited,
+.social-btn-facebook:hover {
+  background: linear-gradient(180deg, #3b62ad 0%, #243f75 100%) !important;
+  border-top-color: #9eb8eb;
+  border-left-color: #9eb8eb;
+  border-right-color: #122142;
+  border-bottom-color: #122142;
+}
+
+.social-btn-youtube,
+.social-btn-youtube:visited,
+.social-btn-youtube:hover {
+  background: linear-gradient(180deg, #b8333a 0%, #7d1e26 100%) !important;
+  border-top-color: #e6a8ab;
+  border-left-color: #e6a8ab;
+  border-right-color: #400d12;
+  border-bottom-color: #400d12;
+}
+
+.social-btn-instagram,
+.social-btn-instagram:visited,
+.social-btn-instagram:hover {
+  background: linear-gradient(180deg, #a63a72 0%, #682154 100%) !important;
+  border-top-color: #e6a6c7;
+  border-left-color: #e6a6c7;
+  border-right-color: #360d2b;
+  border-bottom-color: #360d2b;
+}
+
+.social-btn-tiktok,
+.social-btn-tiktok:visited,
+.social-btn-tiktok:hover {
+  background: linear-gradient(180deg, #33384a 0%, #181b26 100%) !important;
+  border-top-color: #969eb8;
+  border-left-color: #969eb8;
+  border-right-color: #090b10;
+  border-bottom-color: #090b10;
+}
+
+.social-share-toast {
+  display: none;
+  margin-top: 4px;
+  padding: 2px 8px;
+  background: #000033;
+  border: 1px dashed #00ffff;
+  color: #ffff00;
+  font-family: 'Courier New', monospace;
+  font-size: 10.5px;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+.social-share-toast.is-visible {
+  display: block;
+}
+
+/* 1996 Win95 Social Share Modal (Email Composer Picker + Instagram/TikTok Share Kit) */
+.b50-share-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 22, 0.80);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+}
+
+.b50-share-modal-backdrop.is-open {
+  display: flex;
+}
+
+.b50-share-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: 94vh;
+  overflow-y: auto;
+  background: #c0c0c0;
+  color: #000000;
+  border-top: 3px solid #ffffff;
+  border-left: 3px solid #ffffff;
+  border-right: 3px solid #404040;
+  border-bottom: 3px solid #404040;
+  box-shadow: 8px 8px 0 #000000;
+  font-family: 'MS Sans Serif', Arial, sans-serif;
+  font-size: 12px;
+}
+
+/* Wider variant for the Free Ad-Supported .ZIP Download Gate Popup */
+.b50-dl-modal {
+  max-width: 620px;
+}
+
+.b50-dl-hero-frame {
+  background: #050918;
+  border: 2px inset #808080;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.b50-dl-hero-img {
+  width: 100%;
+  height: auto;
+  max-height: 250px;
+  object-fit: cover;
+  object-position: center 46%;
+  display: block;
+}
+
+.b50-dl-vance-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #0a1433;
+  border: 2px inset #808080;
+  padding: 10px 12px;
+  margin-bottom: 11px;
+}
+
+.b50-dl-vance-portrait-wrap {
+  flex: 0 0 116px;
+  background: #c0c0c0;
+  border: 2px outset #ffffff;
+  padding: 3px;
+  text-align: center;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+.b50-dl-vance-portrait {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #000000;
+}
+
+.b50-dl-vance-tag {
+  margin-top: 3px;
+  background: #000080;
+  color: #ffff00;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 1px 2px;
+}
+
+.b50-dl-vance-copy {
+  flex: 1 1 auto;
+  color: #ffffff;
+  font-family: 'Comic Sans MS', 'MS Sans Serif', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.38;
+}
+
+.b50-dl-vance-quote {
+  color: #ffff99;
+  font-weight: bold;
+  margin: 0 0 7px 0;
+}
+
+.b50-dl-safe-badge {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: bold;
+  color: #55ff99;
+}
+
+@keyframes b50FatDownloadBlink {
+  0%, 32% { color: #ffff00; text-shadow: 2px 2px #003311; }
+  33%, 65% { color: #00ffff; text-shadow: 2px 2px #002244; }
+  66%, 100% { color: #ffffff; text-shadow: 2px 2px #004418; }
+}
+
+.b50-dl-fat-btn,
+.b50-dl-fat-btn:visited {
+  display: grid;
+  grid-template-columns: 30px 1fr 30px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(180deg, #00b844 0%, #007a29 55%, #00581d 100%) !important;
+  border-top: 4px solid #a8ffc8;
+  border-left: 4px solid #a8ffc8;
+  border-right: 4px solid #002e10;
+  border-bottom: 4px solid #002e10;
+  box-shadow: 4px 4px 0 #000000;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.b50-dl-fat-btn:hover,
+.b50-dl-steam-btn:hover,
+.b50-dl-wallpapers-btn:hover {
+  filter: brightness(1.12);
+}
+
+.b50-dl-fat-btn:active {
+  border-top-color: #002e10;
+  border-left-color: #002e10;
+  border-right-color: #a8ffc8;
+  border-bottom-color: #a8ffc8;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.b50-dl-btn-icon {
+  grid-column: 1;
+  width: 30px;
+  height: 30px;
+  display: block;
+  justify-self: center;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.7));
+}
+
+.b50-dl-fat-main {
+  grid-column: 2;
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+  font-family: 'Comic Sans MS', 'Arial Black', sans-serif;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  line-height: 1.15;
+  animation: b50FatDownloadBlink 0.72s step-start infinite;
+}
+
+.b50-dl-steam-btn,
+.b50-dl-steam-btn:visited {
+  display: grid;
+  grid-template-columns: 30px 1fr 30px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(180deg, #2d5578 0%, #1c354d 55%, #122130 100%) !important;
+  color: #b8e4ff !important;
+  border-top: 4px solid #8fd2fa;
+  border-left: 4px solid #8fd2fa;
+  border-right: 4px solid #0a141f;
+  border-bottom: 4px solid #0a141f;
+  box-shadow: 4px 4px 0 #000000;
+  font-family: 'Comic Sans MS', 'Arial Black', sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.15px;
+  line-height: 1.2;
+  text-shadow: 2px 2px #07101a;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.b50-dl-steam-label {
+  grid-column: 2;
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.b50-dl-steam-btn:active {
+  border-top-color: #0a141f;
+  border-left-color: #0a141f;
+  border-right-color: #8fd2fa;
+  border-bottom-color: #8fd2fa;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.b50-dl-wallpapers-btn,
+.b50-dl-wallpapers-btn:visited {
+  display: grid;
+  grid-template-columns: 30px 1fr 30px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(180deg, #fff05a 0%, #f2be00 55%, #c78d00 100%) !important;
+  color: #1a1100 !important;
+  border-top: 4px solid #fffbd1;
+  border-left: 4px solid #fffbd1;
+  border-right: 4px solid #5c3e00;
+  border-bottom: 4px solid #5c3e00;
+  box-shadow: 4px 4px 0 #000000;
+  font-family: 'Comic Sans MS', 'Arial Black', sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.15px;
+  line-height: 1.2;
+  text-shadow: 1px 1px rgba(255, 250, 200, 0.72);
+  cursor: pointer;
+}
+
+.b50-dl-wallpapers-btn .b50-dl-btn-icon {
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.45));
+}
+
+.b50-dl-wallpapers-label {
+  grid-column: 2;
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.b50-dl-wallpapers-btn:active {
+  border-top-color: #5c3e00;
+  border-left-color: #5c3e00;
+  border-right-color: #fffbd1;
+  border-bottom-color: #fffbd1;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+@media (max-width: 560px) {
+  .b50-dl-vance-row {
+    flex-direction: column;
+    text-align: center;
+  }
+  .b50-dl-vance-portrait-wrap {
+    flex: 0 0 auto;
+    width: 118px;
+  }
+  .b50-dl-fat-btn,
+  .b50-dl-steam-btn,
+  .b50-dl-wallpapers-btn {
+    grid-template-columns: 30px 1fr;
+  }
+  .b50-dl-fat-main,
+  .b50-dl-steam-label,
+  .b50-dl-wallpapers-label {
+    white-space: normal;
+  }
+}
+
+.b50-share-modal-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 4px 10px;
+  background: linear-gradient(90deg, #000080 0%, #5e1780 65%, #b8333a 100%);
+  color: #ffffff;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.b50-share-modal-close {
+  background: #c0c0c0;
+  color: #000000;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: bold;
+  width: 22px;
+  height: 20px;
+  line-height: 16px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.b50-share-modal-close:active {
+  border-top-color: #404040;
+  border-left-color: #404040;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+.b50-share-modal-body {
+  padding: 12px;
+}
+
+.b50-share-modal-intro {
+  background: #0a1433;
+  color: #80f4ff;
+  border: 2px inset #808080;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.b50-share-modal-intro b {
+  color: #ffff00;
+}
+
+.b50-share-card-preview-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0d0822;
+  border: 2px inset #808080;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+.b50-share-card-preview-img {
+  width: 196px;
+  height: auto;
+  display: block;
+  border: 1px solid #38e8ff;
+  flex-shrink: 0;
+}
+
+.b50-share-card-preview-info {
+  flex: 1 1 auto;
+  color: #e6f4ff;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  line-height: 1.38;
+}
+
+.b50-share-field-label {
+  display: block;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: bold;
+  color: #000080;
+  margin: 0 0 3px 0;
+}
+
+.b50-share-input,
+.b50-share-textarea {
+  width: 100%;
+  background: #ffffff;
+  color: #000000;
+  border: 2px inset #808080;
+  font-family: 'Courier New', monospace;
+  font-size: 11.5px;
+  padding: 5px 7px;
+  margin-bottom: 8px;
+}
+
+.b50-share-textarea {
+  min-height: 98px;
+  resize: vertical;
+  line-height: 1.35;
+}
+
+.b50-share-copy-status {
+  display: none;
+  background: #003314;
+  color: #66ff99;
+  border: 1px solid #00cc55;
+  padding: 4px 8px;
+  margin-bottom: 9px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.b50-share-copy-status.is-visible {
+  display: block;
+}
+
+.b50-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+}
+
+.b50-share-action-btn,
+.b50-share-action-btn:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 11px;
+  font-family: 'Courier New', monospace;
+  font-size: 11.5px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  color: #fff6cc !important;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #222222;
+  border-bottom: 2px solid #222222;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.b50-share-action-btn:hover {
+  filter: brightness(1.12);
+}
+
+.b50-share-action-btn:active {
+  border-top-color: #222222;
+  border-left-color: #222222;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+  transform: translate(1px, 1px);
+}
+
+.b50-act-primary {
+  background: linear-gradient(180deg, #008a38 0%, #005c24 100%) !important;
+}
+
+.b50-act-gmail {
+  background: linear-gradient(180deg, #b8333a 0%, #7d1e26 100%) !important;
+}
+
+.b50-act-outlook {
+  background: linear-gradient(180deg, #1b6ec2 0%, #10457d 100%) !important;
+}
+
+.b50-act-instagram {
+  background: linear-gradient(180deg, #a63a72 0%, #682154 100%) !important;
+}
+
+.b50-act-tiktok {
+  background: linear-gradient(180deg, #33384a 0%, #181b26 100%) !important;
+}
+
+.b50-act-facebook {
+  background: linear-gradient(180deg, #2b5cb8 0%, #173a7a 100%) !important;
+}
+
+.b50-act-win95,
+.b50-act-win95:visited {
+  background: #c0c0c0 !important;
+  color: #000080 !important;
+}
+
+/* Tailored Meritocracy Archives Certification Share Modal */
+.b50-share-modal.is-merit-mode {
+  max-width: 660px;
+}
+
+.b50-merit-channel-tabs {
+  display: none;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 9px;
+}
+
+.b50-merit-channel-tabs.is-visible {
+  display: flex;
+}
+
+.b50-merit-tab-btn {
+  flex: 1 1 0;
+  min-width: 96px;
+  padding: 4px 8px;
+  background: #c0c0c0;
+  color: #000080;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.b50-merit-tab-btn:hover {
+  background: #d8d8d8;
+}
+
+.b50-merit-tab-btn.is-active {
+  background: #000080;
+  color: #ffff00;
+  border-top-color: #404040;
+  border-left-color: #404040;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+.b50-merit-cert-panel {
+  display: none;
+  background: linear-gradient(135deg, #070c22 0%, #0d1636 60%, #180b2d 100%);
+  border: 2px inset #808080;
+  padding: 10px;
+  margin-bottom: 10px;
+  color: #e6f4ff;
+  font-family: 'Courier New', monospace;
+}
+
+.b50-merit-cert-panel.is-visible {
+  display: block;
+}
+
+.b50-merit-cert-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.b50-merit-medal-frame {
+  flex: 0 0 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(56, 232, 255, 0.16) 0%, rgba(5, 9, 24, 0.94) 74%);
+  border: 2px solid #ffd84a;
+  padding: 6px;
+  box-shadow: inset 0 0 12px rgba(255, 216, 74, 0.25);
+}
+
+.b50-merit-medal-img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  display: block;
+}
+
+.b50-merit-medal-tier {
+  margin-top: 4px;
+  font-size: 9.5px;
+  font-weight: bold;
+  color: #ffeb70;
+  text-align: center;
+  letter-spacing: 0.4px;
+}
+
+.b50-merit-cert-details {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.b50-merit-subject-line {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.b50-merit-subject-line span {
+  color: #56ff98;
+}
+
+.b50-merit-judgement {
+  background: rgba(8, 42, 24, 0.92);
+  border: 1px solid #48ff94;
+  color: #ffeb70;
+  font-size: 11.5px;
+  font-weight: bold;
+  padding: 5px 8px;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.b50-merit-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.b50-merit-stat-pill {
+  background: #0a1b40;
+  border: 1px solid #38e8ff;
+  color: #9af4ff;
+  padding: 2px 6px;
+  font-size: 10.5px;
+  font-weight: bold;
+}
+
+.b50-merit-stat-pill b {
+  color: #ffff66;
+}
+
+.b50-merit-quote {
+  font-size: 10.5px;
+  color: #ffd8ee;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.b50-merit-card-hero {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  border: 2px solid #38e8ff;
+  background: #070b1f;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.b50-merit-card-hero:hover,
+.b50-merit-card-hero:focus-visible {
+  border-color: #ffff00;
+  box-shadow: 0 0 14px rgba(56, 232, 255, 0.55);
+  outline: none;
+}
+
+.b50-merit-card-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #070b1f;
+}
+
+.b50-merit-card-preview-row {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px dashed #38e8ff;
+  background: rgba(6, 16, 40, 0.85);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.b50-merit-card-preview-row:hover,
+.b50-merit-card-preview-row:focus-visible {
+  border-color: #ffff00;
+  background: rgba(12, 28, 66, 0.96);
+  outline: none;
+}
+
+.b50-merit-card-caption {
+  font-size: 11px;
+  color: #cfeaff;
+  line-height: 1.42;
+}
+
+.b50-merit-card-caption b {
+  color: #ffff00;
+}
+
+.b50-merit-card-open-hint {
+  display: inline-block;
+  margin-top: 4px;
+  color: #56ff98;
+  font-weight: bold;
+  font-size: 10.5px;
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .b50-share-card-preview-wrap {
+    flex-direction: column;
+    text-align: center;
+  }
+  .b50-share-card-preview-img {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+.free-ad-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px inset #38e8ff;
+}
+
+.free-ad-banner-link:hover .free-ad-banner-img {
+  filter: brightness(1.08);
+  border-color: #ffff00;
+}
+
+.free-ad-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.free-ad-badge {
+  flex-shrink: 0;
+  background: #ffff00;
+  color: #990000;
+  border: 2px outset #ffffff;
+  font-family: 'Courier New', monospace;
+  font-size: 10.5px;
+  font-weight: bold;
+  padding: 2px 6px;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.free-ad-sub {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  font-size: 10.5px;
+  font-weight: normal;
+  color: #80f4ff;
+}
+
+.free-ad-cta {
+  flex-shrink: 0;
+  background: #00802b;
+  color: #ffff00;
+  border-top: 2px solid #80ffaa;
+  border-left: 2px solid #80ffaa;
+  border-right: 2px solid #003311;
+  border-bottom: 2px solid #003311;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 9px;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.free-ad-banner-link:hover .free-ad-cta {
+  background: #00aa38;
+  color: #ffffff;
+}
+
+@media (max-width: 780px) {
+  .free-ad-bottom-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+}
+
+/* Sidebar Artsy_2000 Steam Button */
+.sidebar-steam-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #171a21;
+  color: #66c0f4;
+  border: 1px outset #66c0f4;
+  font-family: Impact, 'Arial Narrow', 'Trebuchet MS', Arial, sans-serif;
+  font-size: 13.5px;
+  font-weight: normal;
+  letter-spacing: 0.2px;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 4px 4px;
+}
+
+.sidebar-steam-icon {
+  width: 19px;
+  height: 19px;
+  display: block;
+  flex-shrink: 0;
+  color: #66c0f4;
+}
+
+.steam-cta-svg {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Left Sidebar Navigation */
+.nav-sidebar {
+  width: 220px;
+  vertical-align: top;
+  background-color: #004080;
+  color: #ffffff;
+  padding: 10px;
+  border-right: 3px outset #ffffff;
+}
+
+.nav-box {
+  background-color: #000000;
+  border: 2px inset #ffffff;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+
+.nav-title {
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  text-align: center;
+  font-size: 13px;
+  border-bottom: 1px dashed #00ff00;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.nav-link {
+  display: block;
+  background: #c0c0c0;
+  color: #000000 !important;
+  text-decoration: none;
+  font-family: 'MS Sans Serif', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  text-align: left;
+}
+
+.nav-link:hover, .nav-link.active {
+  background: #000080;
+  color: #ffff00 !important;
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+.nav-link-clipart {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.nav-clipart-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Audio Player Box */
+.audio-player-box {
+  background: #102030;
+  border: 2px inset #c0c0c0;
+  padding: 6px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.audio-btn {
+  background: #008000;
+  color: #ffffff;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 11px;
+  padding: 6px 8px;
+  border: 2px outset #ffffff;
+  cursor: pointer;
+  width: 100%;
+}
+.audio-btn:hover {
+  background: #00aa00;
+}
+
+/* Main Content Cell */
+.content-cell {
+  vertical-align: top;
+  padding: 14px;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Windows 95 Style Content Panel */
+.win95-box {
+  background-color: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  margin-bottom: 16px;
+  padding: 2px;
+}
+
+.win95-titlebar {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  color: #ffffff;
+  font-family: 'MS Sans Serif', Arial, sans-serif;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 3px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.win95-body {
+  padding: 10px;
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px inset #ffffff;
+}
+
+/* Redacted classified text */
+.redacted {
+  background-color: #000000;
+  color: #000000;
+  user-select: none;
+  cursor: help;
+  padding: 0 4px;
+  transition: background-color 0.2s;
+}
+.redacted:hover {
+  background-color: #ffff00;
+  color: #ff0000;
+}
+
+/* Photo Gallery & Callouts */
+.photo-frame {
+  background: #e0e0e0;
+  border: 2px solid #000000;
+  padding: 6px;
+  margin: 8px auto;
+  text-align: center;
+  box-shadow: 4px 4px 0 #888888;
+}
+
+.photo-frame img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #444444;
+  display: block;
+  margin: 0 auto 4px;
+}
+
+.photo-caption {
+  font-size: 12px;
+  font-style: italic;
+  color: #333333;
+}
+
+/* 90s Form Styling */
+.retro-form {
+  background-color: #e0e0e0;
+  border: 3px groove #ffffff;
+  padding: 12px;
+  margin: 10px 0;
+}
+
+.form-group {
+  margin-bottom: 10px;
+}
+
+.form-label {
+  font-family: 'MS Sans Serif', Arial, sans-serif;
+  font-weight: bold;
+  font-size: 13px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  border: 2px inset #ffffff;
+  background: #ffffff;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  padding: 4px;
+}
+
+.btn-retro {
+  background-color: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  font-family: 'MS Sans Serif', Arial, sans-serif;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 5px 14px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+.btn-retro:active {
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  padding: 6px 13px 4px 15px;
+}
+
+/* Rubber Stamp */
+.stamp {
+  display: inline-block;
+  border: 3px double #cc0000;
+  color: #cc0000;
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: 16px;
+  padding: 6px 12px;
+  transform: rotate(-3deg);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 10px 0;
+}
+
+/* Retro CRT Terminal Component */
+.terminal-window {
+  background-color: #001100;
+  border: 3px ridge #00ff00;
+  padding: 10px;
+  font-family: 'Courier New', monospace;
+  color: #00ff66;
+  font-size: 13px;
+  box-shadow: inset 0 0 15px rgba(0, 255, 100, 0.4);
+}
+
+.terminal-output {
+  height: 220px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed #008833;
+  padding-bottom: 6px;
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.terminal-input {
+  background: transparent;
+  border: none;
+  color: #00ff66;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  flex: 1;
+  outline: none;
+}
+
+/* Guestbook Entry Box */
+.guest-entry {
+  background: #f4f4f4;
+  border: 1px solid #999999;
+  padding: 8px;
+  margin-bottom: 10px;
+  border-left: 4px solid #000080;
+}
+
+.guest-header {
+  font-size: 12px;
+  color: #555555;
+  border-bottom: 1px dotted #cccccc;
+  margin-bottom: 4px;
+  padding-bottom: 2px;
+}
+
+/* Footer Badges & Webrings */
+.footer-cell {
+  background-color: #000040;
+  color: #ffff00;
+  border: 3px inset #808080;
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* Sidebar Full-Width Retro Badges */
+.sidebar-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.sidebar-badges a {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+}
+
+.sidebar-badges img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.badge-row img {
+  height: 44px;
+  width: auto;
+  border: 1px outset #888888;
+  display: block;
+}
+
+.webring-box {
+  background: #000000;
+  border: 2px ridge #00ff00;
+  padding: 6px;
+  margin: 10px auto;
+  max-width: 550px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #00ff00;
+}
+
+/* Tab Panels */
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+}
+
+/* POV-Ray Special Edition Cyber Styles */
+.pov-gold-box {
+  border: 3px ridge #ffd700;
+  background: linear-gradient(135deg, #110022 0%, #330044 100%);
+  color: #ffffff;
+  padding: 14px;
+  margin-bottom: 16px;
+  box-shadow: 4px 4px 0 #000000;
+}
+
+.neon-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  background: #ff00ff;
+  color: #ffffff;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  text-shadow: 1px 1px #000;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  background: #000000;
+  color: #00ff66;
+  border: 2px inset #ffffff;
+  margin: 10px 0;
+}
+
+.spec-table th, .spec-table td {
+  border: 1px solid #00aa44;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.spec-table th {
+  background: #003311;
+  color: #ffff00;
+}
+
+.render-terminal {
+  background: #000000;
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  padding: 10px;
+  border: 2px inset #808080;
+  height: 180px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  margin: 10px 0;
+}
+
+.turntable-preview-container {
+  text-align: center;
+  background: #000000;
+  border: 4px ridge #ff00ff;
+  padding: 10px;
+  margin: 12px 0;
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+}
+
+/* Late-90s Comic Print Edition Callout & Old-School Amazon Logo Button */
+.amazon-print-callout {
+  background: linear-gradient(180deg, #241000 0%, #140800 100%);
+  border: 2px dashed #ff9900;
+  padding: 10px 12px;
+  margin: 10px 0 10px 0;
+  text-align: center;
+}
+
+.amazon-retro-btn,
+.amazon-retro-btn:visited {
+  display: inline-block;
+  background: linear-gradient(180deg, #fffdf2 0%, #f7e4b4 62%, #f0c975 100%);
+  color: #111111 !important;
+  text-decoration: none;
+  border-top: 4px solid #ffffff;
+  border-left: 4px solid #ffffff;
+  border-right: 4px solid #5a4218;
+  border-bottom: 4px solid #5a4218;
+  outline: 2px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  padding: 0;
+  margin: 6px auto 4px auto;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.amazon-retro-btn:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #ffefc2 58%, #ffb833 100%);
+  color: #000080 !important;
+  box-shadow: 4px 4px 0 #000000, 0 0 12px rgba(255, 170, 0, 0.85);
+}
+
+.amazon-retro-btn:active {
+  border-top: 4px solid #5a4218;
+  border-left: 4px solid #5a4218;
+  border-right: 4px solid #ffffff;
+  border-bottom: 4px solid #ffffff;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.amazon-retro-chrome {
+  background: #003399;
+  color: #ffff99;
+  font-family: 'MS Sans Serif', Tahoma, Arial, sans-serif;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.6px;
+  padding: 2px 10px;
+  border-bottom: 2px solid #000000;
+  text-align: center;
+}
+
+.amazon-retro-body {
+  padding: 6px 14px 5px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.amazon-retro-cta {
+  background: #ff9900;
+  color: #111111;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border: 2px outset #fff3cc;
+  text-shadow: 1px 1px 0 #ffe6a3;
+  white-space: nowrap;
+}
+
+/* Left Sidebar Old-School 1990s Amazon.com Icon Button */
+.sidebar-amazon-icon,
+.sidebar-amazon-icon:visited {
+  display: block;
+  margin-top: 3px;
+  margin-bottom: 6px;
+  padding: 0;
+  background: linear-gradient(180deg, #fffdf2 0%, #f6e1ae 62%, #edbe63 100%);
+  color: #111111 !important;
+  text-decoration: none;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #5a4218;
+  border-bottom: 2px solid #5a4218;
+  outline: 1px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
+  cursor: pointer;
+}
+
+.sidebar-amazon-icon:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #ffefc2 58%, #ffb833 100%);
+  box-shadow: 2px 2px 0 #000000, 0 0 8px rgba(255, 170, 0, 0.85);
+}
+
+.sidebar-amazon-icon:active {
+  border-top: 2px solid #5a4218;
+  border-left: 2px solid #5a4218;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #000000;
+}
+
+.sidebar-amazon-chrome {
+  background: #003399;
+  color: #ffff99;
+  font-family: 'MS Sans Serif', Tahoma, Arial, sans-serif;
+  font-size: 8.5px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  padding: 2px 4px;
+  border-bottom: 1px solid #000000;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.sidebar-amazon-svg-wrap {
+  padding: 3px 4px 2px 4px;
+}
+
+/* Left Sidebar Prominent 1996 Official Merch Shop Card */
+.sidebar-merch-btn,
+.sidebar-merch-btn:visited {
+  display: block;
+  margin-top: 6px;
+  margin-bottom: 2px;
+  padding: 0;
+  background: linear-gradient(180deg, #1b0038 0%, #100028 55%, #00273c 100%);
+  color: #ffffff !important;
+  text-decoration: none;
+  border-top: 3px solid #66ffff;
+  border-left: 3px solid #66ffff;
+  border-right: 3px solid #7a0066;
+  border-bottom: 3px solid #7a0066;
+  outline: 1px solid #000000;
+  box-shadow: 2px 2px 0 #000000, 0 0 9px rgba(0, 255, 255, 0.45);
+  cursor: pointer;
+}
+
+.sidebar-merch-btn:hover {
+  background: linear-gradient(180deg, #2a0054 0%, #1b0042 55%, #003855 100%);
+  border-top-color: #ffff00;
+  border-left-color: #ffff00;
+  border-right-color: #ff00aa;
+  border-bottom-color: #ff00aa;
+  box-shadow: 2px 2px 0 #000000, 0 0 14px rgba(255, 0, 200, 0.8), 0 0 8px rgba(0, 255, 255, 0.75);
+}
+
+.sidebar-merch-btn:active {
+  border-top: 3px solid #7a0066;
+  border-left: 3px solid #7a0066;
+  border-right: 3px solid #66ffff;
+  border-bottom: 3px solid #66ffff;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #000000;
+}
+
+.sidebar-merch-chrome {
+  background: linear-gradient(90deg, #c2006e 0%, #6d0099 52%, #007799 100%);
+  color: #ffff00;
+  font-family: 'MS Sans Serif', Tahoma, Arial, sans-serif;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 0.55px;
+  padding: 2.5px 4px;
+  border-bottom: 1px solid #000000;
+  text-align: center;
+  text-shadow: 1px 1px #000000;
+  line-height: 1.15;
+}
+
+.sidebar-merch-body {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 6px 5px 6px;
+}
+
+.sidebar-merch-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 0 4px rgba(0, 255, 255, 0.65));
+}
+
+.sidebar-merch-text {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  line-height: 1.15;
+}
+
+.sidebar-merch-title {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: 16px;
+  font-weight: normal;
+  color: #ffff00;
+  letter-spacing: 0.4px;
+  text-shadow: 2px 2px #d4007a, -1px -1px #000000;
+  white-space: nowrap;
+}
+
+.sidebar-merch-sub {
+  font-family: 'Courier New', monospace;
+  font-size: 8.5px;
+  font-weight: bold;
+  color: #00ffff;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.sidebar-merch-brand {
+  font-family: 'Courier New', monospace;
+  font-size: 8px;
+  font-weight: bold;
+  color: #ff99ee;
+  margin-top: 1px;
+  white-space: nowrap;
+}
+
+.sidebar-merch-cta {
+  background: linear-gradient(180deg, #55ffff 0%, #00dddd 55%, #00b8cc 100%);
+  color: #000055;
+  font-family: 'Courier New', monospace;
+  font-size: 9.5px;
+  font-weight: bold;
+  text-align: center;
+  padding: 3.5px 4px;
+  border-top: 2px solid #ffffff;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.sidebar-merch-btn:hover .sidebar-merch-cta {
+  background: linear-gradient(180deg, #ffff77 0%, #ffdd00 100%);
+  color: #660033;
+}
+
+/* Inline Prominent Merch Shop CTA Button (Home & Volunteer Tabs) */
+.merch-cta-btn,
+.merch-cta-btn:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #44ffff 0%, #00cccc 58%, #0099aa 100%);
+  color: #000044 !important;
+  font-family: 'Courier New', monospace;
+  font-size: 14.5px;
+  font-weight: bold;
+  padding: 7px 15px;
+  border-top: 3px solid #ffffff;
+  border-left: 3px solid #ffffff;
+  border-right: 3px solid #004455;
+  border-bottom: 3px solid #004455;
+  outline: 1px solid #000000;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 #000000;
+  cursor: pointer;
+}
+
+.merch-cta-btn:hover {
+  background: linear-gradient(180deg, #ffff88 0%, #ffdd00 100%);
+  color: #660033 !important;
+  box-shadow: 3px 3px 0 #000000, 0 0 12px rgba(0, 255, 255, 0.85);
+}
+
+.merch-cta-btn:active {
+  border-top: 3px solid #004455;
+  border-left: 3px solid #004455;
+  border-right: 3px solid #ffffff;
+  border-bottom: 3px solid #ffffff;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.merch-inline-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* ==========================================================================
+   SITE ALPHA-4 ORBITAL RECONNAISSANCE & SATELLITE CAMOUFLAGE MODULE
+   ========================================================================== */
+.recon-wrapper {
+  background: #020b12;
+  border: 3px ridge #00ff66;
+  padding: 12px;
+  margin-top: 16px;
+  color: #d8ffe8;
+  box-shadow: 4px 4px 0 #000000;
+}
+
+.recon-banner {
+  background: linear-gradient(90deg, #002b18 0%, #004d26 50%, #002b18 100%);
+  color: #ffff00;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 12.5px;
+  padding: 6px 8px;
+  border: 2px solid #00ff66;
+  margin-bottom: 10px;
+  text-align: center;
+  letter-spacing: 0.4px;
+}
+
+.recon-memo {
+  background: #071923;
+  border: 1px dashed #00ffff;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #ddf6ff;
+}
+
+.recon-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.recon-tab-btn {
+  flex: 1 1 170px;
+  background: #1a262e;
+  color: #a8ffd0;
+  font-family: 'Courier New', monospace;
+  font-size: 11.5px;
+  font-weight: bold;
+  padding: 6px 8px;
+  border-top: 2px solid #66cc99;
+  border-left: 2px solid #66cc99;
+  border-right: 2px solid #07140d;
+  border-bottom: 2px solid #07140d;
+  cursor: pointer;
+  text-align: center;
+}
+
+.recon-tab-btn:hover {
+  background: #004422;
+  color: #ffff00;
+}
+
+.recon-tab-btn.active {
+  background: #00aa44;
+  color: #000000;
+  border-top: 2px solid #ccffdd;
+  border-left: 2px solid #ccffdd;
+  border-right: 2px solid #003311;
+  border-bottom: 2px solid #003311;
+}
+
+.recon-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  background: #00140c;
+  border: 1px solid #008844;
+  padding: 5px 8px;
+  margin-bottom: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+}
+
+.recon-tool-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.recon-mini-btn {
+  background: #c0c0c0;
+  color: #000000;
+  font-family: 'MS Sans Serif', Arial, sans-serif;
+  font-size: 10.5px;
+  font-weight: bold;
+  padding: 2px 7px;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  cursor: pointer;
+}
+
+.recon-mini-btn:hover {
+  background: #ffff99;
+  color: #000080;
+}
+
+.recon-mini-btn.active-opt {
+  background: #000080;
+  color: #00ff66;
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+.recon-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #000000;
+  border: 3px inset #00cc66;
+  overflow: hidden;
+  box-shadow: inset 0 0 18px rgba(0, 255, 102, 0.25);
+}
+
+.recon-panel {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.recon-panel.active {
+  display: block;
+}
+
+.recon-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.25s ease;
+}
+
+.recon-viewport.optic-night .recon-photo {
+  filter: grayscale(100%) sepia(100%) hue-rotate(82deg) saturate(310%) contrast(1.18) brightness(0.92);
+}
+
+.recon-viewport.optic-thermal .recon-photo {
+  filter: contrast(1.45) saturate(280%) hue-rotate(195deg) invert(12%) brightness(0.96);
+}
+
+.recon-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 255, 102, 0.04) 0px,
+    rgba(0, 255, 102, 0.04) 1px,
+    rgba(0, 0, 0, 0.14) 2px,
+    rgba(0, 0, 0, 0.14) 3px
+  );
+  z-index: 2;
+}
+
+.recon-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.recon-viewport.labels-hidden .recon-svg {
+  opacity: 0;
+}
+
+@keyframes reconPulse {
+  0%, 49% { stroke: #ffff00; }
+  50%, 100% { stroke: #00ff66; }
+}
+
+.recon-pulse {
+  animation: reconPulse 1s step-start infinite;
+}
+
+.recon-map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #061218;
+}
+
+.recon-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #000000;
+  border: 1px solid #00aa55;
+  padding: 7px 10px;
+  margin-top: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 11.5px;
+}
+
+.recon-gmaps-link,
+.recon-gmaps-link:visited {
+  display: inline-block;
+  background: #004488;
+  color: #ffff00 !important;
+  font-family: 'Courier New', monospace;
+  font-size: 11.5px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-top: 2px solid #88ccff;
+  border-left: 2px solid #88ccff;
+  border-right: 2px solid #001a33;
+  border-bottom: 2px solid #001a33;
+  text-decoration: none;
+}
+
+.recon-gmaps-link:hover {
+  background: #0066cc;
+  color: #ffffff !important;
+}
+
+.recon-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 11.5px;
+}
+
+.recon-spec-card {
+  background: #00130a;
+  border: 1px solid #007744;
+  padding: 7px 9px;
+  color: #c6ffe0;
+  line-height: 1.4;
+}
+
+.recon-spec-card b {
+  color: #ffff00;
+}
+
+.sidebar-coords-box {
+  background: #04140a;
+  border: 2px ridge #00ff66;
+  padding: 7px 6px;
+  text-align: center;
+  margin-top: 12px;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  color: #b8ffd6;
+}
+
+/* ==========================================================================
+   AUDIO STIMULATION DIVISION — 1996 HI-FI RACK / WINAMP / SOUNDBLASTER DECKS
+   ========================================================================== */
+.audio-rack-hero {
+  background: linear-gradient(135deg, #0b0020 0%, #1d0038 52%, #002438 100%);
+  border: 3px ridge #00ffff;
+  padding: 14px;
+  margin-bottom: 16px;
+  box-shadow: 5px 5px 0 #000000;
+  color: #ffffff;
+  text-align: center;
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  padding: 2px 6px;
+  background: #000000;
+  border: 1px inset #666666;
+  vertical-align: middle;
+}
+
+.eq-bar {
+  width: 5px;
+  background: linear-gradient(to top, #00ff66 0%, #ffff00 62%, #ff0055 100%);
+  animation: eqBounce 0.9s ease-in-out infinite alternate;
+}
+
+.eq-bar:nth-child(1) { height: 7px;  animation-delay: 0.00s; }
+.eq-bar:nth-child(2) { height: 15px; animation-delay: 0.14s; }
+.eq-bar:nth-child(3) { height: 11px; animation-delay: 0.28s; }
+.eq-bar:nth-child(4) { height: 17px; animation-delay: 0.08s; }
+.eq-bar:nth-child(5) { height: 9px;  animation-delay: 0.22s; }
+.eq-bar:nth-child(6) { height: 14px; animation-delay: 0.36s; }
+.eq-bar:nth-child(7) { height: 8px;  animation-delay: 0.18s; }
+
+@keyframes eqBounce {
+  0%   { transform: scaleY(0.35); transform-origin: bottom; }
+  50%  { transform: scaleY(1.0);  transform-origin: bottom; }
+  100% { transform: scaleY(0.52); transform-origin: bottom; }
+}
+
+.audio-deck-card {
+  background: #141824;
+  border: 3px outset #c0c0c0;
+  box-shadow: 4px 4px 0 #000000;
+  margin-bottom: 16px;
+  color: #e8f4ff;
+}
+
+.audio-deck-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 10px;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 12px;
+  border-bottom: 2px solid #000000;
+}
+
+.audio-deck-body {
+  padding: 12px;
+}
+
+.winamp-lcd {
+  background: #021208;
+  border: 2px inset #808080;
+  padding: 8px 10px;
+  font-family: 'Courier New', monospace;
+  color: #00ff66;
+  margin-bottom: 10px;
+  box-shadow: inset 0 0 10px rgba(0, 255, 102, 0.22);
+}
+
+.audio-embed-well {
+  background: #000000;
+  border: 3px inset #808080;
+  padding: 4px;
+  margin-top: 8px;
+}
+
+.audio-track-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 12px;
+  background: #060912;
+  border: 1px dashed #00ffff;
+  padding: 8px 10px;
+  margin: 10px 0;
+  font-family: 'Courier New', monospace;
+  font-size: 11.5px;
+  color: #ccf6ff;
+}
+
+.audio-tier-banner {
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 12.5px;
+  padding: 5px 10px;
+  margin: 18px 0 10px 0;
+  border: 2px outset #ffffff;
+  letter-spacing: 0.4px;
+}
+
+/* ==========================================================================
+   HOME STEAM CALLOUT DUAL CTA ROW (STEAM STORE + CUSTOMER TESTIMONIALS)
+   ========================================================================== */
+.steam-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: stretch;
+  margin: 10px 0 8px 0;
+}
+
+.steam-cta-btn,
+.steam-cta-btn:visited {
+  flex: 1 1 240px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: linear-gradient(180deg, #253a52 0%, #1b2838 60%, #121b26 100%);
+  color: #66c0f4 !important;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 8px 10px;
+  border-top: 3px solid #66c0f4;
+  border-left: 3px solid #66c0f4;
+  border-right: 3px solid #0a0f16;
+  border-bottom: 3px solid #0a0f16;
+  outline: 1px solid #000000;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 #000000;
+  cursor: pointer;
+}
+
+.steam-cta-btn:hover {
+  background: linear-gradient(180deg, #2e4b6b 0%, #223952 100%);
+  color: #ffffff !important;
+  border-top-color: #b8e6ff;
+  border-left-color: #b8e6ff;
+  box-shadow: 3px 3px 0 #000000, 0 0 10px rgba(102, 192, 244, 0.8);
+}
+
+.steam-cta-btn:active {
+  border-top: 3px solid #0a0f16;
+  border-left: 3px solid #0a0f16;
+  border-right: 3px solid #66c0f4;
+  border-bottom: 3px solid #66c0f4;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.testimonials-cta-btn,
+.testimonials-cta-btn:visited {
+  flex: 1 1 240px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: linear-gradient(180deg, #7a0099 0%, #4b0066 58%, #2a003d 100%);
+  color: #ffff00 !important;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 8px 10px;
+  border-top: 3px solid #ff88ff;
+  border-left: 3px solid #ff88ff;
+  border-right: 3px solid #1a0024;
+  border-bottom: 3px solid #1a0024;
+  outline: 1px solid #000000;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 #000000;
+  cursor: pointer;
+}
+
+.testimonials-cta-btn:hover {
+  background: linear-gradient(180deg, #a800cc 0%, #6d0091 100%);
+  color: #ffffff !important;
+  border-top-color: #ffff00;
+  border-left-color: #ffff00;
+  box-shadow: 3px 3px 0 #000000, 0 0 12px rgba(255, 0, 220, 0.85);
+}
+
+.testimonials-cta-btn:active {
+  border-top: 3px solid #1a0024;
+  border-left: 3px solid #1a0024;
+  border-right: 3px solid #ff88ff;
+  border-bottom: 3px solid #ff88ff;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+/* ==========================================================================
+   CUSTOMER TESTIMONIALS SECTION — 1996 VERIFIED CITIZEN SATISFACTION ARCHIVE
+   ========================================================================== */
+.testimonials-hero {
+  background: linear-gradient(135deg, #00143d 0%, #240046 52%, #002b36 100%);
+  border: 3px ridge #ffff00;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  box-shadow: 5px 5px 0 #000000;
+  color: #ffffff;
+  text-align: center;
+}
+
+.testimonial-card {
+  background: #f8f7ec;
+  border: 2px outset #ffffff;
+  outline: 2px solid #000080;
+  box-shadow: 4px 4px 0 #333333;
+  margin-bottom: 14px;
+  color: #111111;
+}
+
+.testimonial-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: linear-gradient(90deg, #000080 0%, #004499 100%);
+  color: #ffffff;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-bottom: 2px solid #000000;
+}
+
+.testimonial-stars {
+  color: #ffdd00;
+  text-shadow: 1px 1px #000000;
+  letter-spacing: 1px;
+}
+
+.testimonial-card-body {
+  padding: 10px 12px;
+}
+
+.testimonial-quote {
+  margin: 0 0 8px 0;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 14.5px;
+  line-height: 1.42;
+  color: #111111;
+  background: #ffffff;
+  border-left: 4px solid #cc0055;
+  border-top: 1px dotted #999999;
+  border-right: 1px dotted #999999;
+  border-bottom: 1px dotted #999999;
+  padding: 8px 10px;
+}
+
+.testimonial-specs {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #003366;
+  background: #e6eef8;
+  border: 1px inset #ffffff;
+  padding: 4px 8px;
+}
+
+.testimonial-audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  background: #001022;
+  color: #e6f7ff;
+  border: 2px inset #00ffff;
+  margin-bottom: 14px;
+}
+
+.testimonial-audit-table th,
+.testimonial-audit-table td {
+  border: 1px solid #006688;
+  padding: 6px 8px;
+}
+
+.testimonial-audit-table th {
+  background: #002b55;
+  color: #ffff00;
+  text-align: left;
+}
+
+.testimonial-meter-track {
+  width: 100%;
+  height: 14px;
+  background: #000000;
+  border: 1px inset #666666;
+  overflow: hidden;
+}
+
+.testimonial-meter-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #00ff66 0px,
+    #00ff66 8px,
+    #009944 8px,
+    #009944 10px
+  );
+}
+
+.press-clipping-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.press-clipping {
+  background: #ffffdd;
+  border: 2px dashed #996600;
+  padding: 9px 10px;
+  box-shadow: 3px 3px 0 #554400;
+  color: #221100;
+  font-size: 13px;
+}
+
+.nav-link-testimonials {
+  font-size: 9.5px;
+  letter-spacing: -0.35px;
+  gap: 5px;
+  padding: 4px 5px;
+}
+
+@media (max-width: 720px) {
+  .steam-cta-btn,
+  .testimonials-cta-btn {
+    white-space: normal;
+  }
+}
+
+
+

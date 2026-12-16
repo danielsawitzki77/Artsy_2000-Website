@@ -1,0 +1,180 @@
+================================================================================
+ARTSY_2000 — OFFICIAL PRESS FACT SHEET
+================================================================================
+
+GAME TITLE:        Artsy_2000
+DEVELOPER:         Andrea Schmitz
+PUBLISHER / LABEL: Buck-Fifty Innovation Labs
+LOCATION:          Santa Rosa, CA, USA
+RELEASE DATE:      February 2027
+PRICE:             Free (100% Free — No Microtransactions, Ads, or In-Game Monetization)
+PLATFORM:          Windows 10 / 11 (64-bit) — Steam
+STEAM STORE:       https://store.steampowered.com/app/5641470/
+GENRE:             Multi-Genre Retro Arcade / 1990s Sci-Fi Satire /
+                   Software-Raytraced Anthology & Mystery
+PLAYERS:           Single-Player + Local 2-Player PvP ("Them Apples")
+INPUT SUPPORT:     Full Keyboard, Mouse & Gamepad Support
+ACHIEVEMENTS:      153 Steam Achievements + Steam Cloud Saves
+ENGINE / RENDER:   Custom C++17 & Win32/GDI Multi-Threaded CPU Software Renderer
+                   & Raytracer (Zero GPU / Zero DirectX, OpenGL, or Vulkan)
+SOUNDTRACK:        6 Original Synthwave Tracks by Holon
+                   (https://holon-subatomic-audio.bandcamp.com/)
+WEBSITE:           https://buckfiftylabs.com/
+PRESS KIT:         https://buckfiftylabs.com/press/
+PRESS CONTACT:     info@buckfiftylabs.com
+OFFICIAL TRAILER:  https://youtu.be/hl4ftXtNqVU
+
+--------------------------------------------------------------------------------
+ONE-LINE PITCH
+--------------------------------------------------------------------------------
+A truly free (zero monetization) multi-genre 1990s retro-futuristic arcade escape
+— and a deep rabbit hole of cross-media Buck-Fifty Labs secrets — built entirely
+in pure C++17 CPU software rendering (zero GPU), spanning 11 playable genres, 74
+FMV broadcasts, and one-click POV-Ray 3.7 export of both user-built and live 3D
+scenes into multi-themed MP4 and animated GIF turntables.
+
+--------------------------------------------------------------------------------
+SHORT DESCRIPTION
+--------------------------------------------------------------------------------
+Artsy_2000 casts you as Subject 13 inside Buck-Fifty Innovation Labs' Sub-Level 4
+— a satirical 1996 Salt Lake City cognitive research bunker promising a $1.50 per
+diem and one personal pan pizza voucher. Built from scratch in pure C++17 and
+Win32/GDI with zero GPU dependencies, the game shifts seamlessly across 11
+narratively connected retro genres, 5 high-pressure CRT interrogations, and 74
+archival FMV clips. Beneath its atmospheric arcade gauntlet lies an unusually
+deep well of discoverable secrets reaching far into the Buck-Fifty Labs universe
+— from unlockable archival TV spots to clues concealed across the companion
+1996 website, Volunteer Manual, and graphic novels, including mysteries that can
+only be cracked by pairing the game and website together. Players can also
+export both their own 3D sculptures and live 3D gameplay scenes directly into
+POV-Ray 3.7 scripts and double-click a bundled script to render 360-degree MP4
+videos or animated GIFs across 10 color and lighting schemes.
+
+--------------------------------------------------------------------------------
+KEY FEATURES
+--------------------------------------------------------------------------------
+* 11 Narratively Connected Genres + 5 CRT Interrogations:
+  1. Chase Mode ("Spike the Ball") — CPU-raytraced 3D pursuit & boss fight
+  2. Them Apples (Revenge + Local 2P PvP) — Dual-snake CRT duel vs Daemon 0x0666
+  3. Iso-Lation Ward — 14x14 stepped raytraced isometric sentinel containment
+  4. Brain Surgery ("Just Let Go") — 90s 8-verb point-and-click theater escape
+  5. The Rise ("Fancy a Lift?") — Real-time CPU raytracer & rigid-body physics
+  6. The Labyrinth ("Straight Forward") — Emerald wireframe maze & live ECG HUD
+  7. Edge Computing — High-speed 3D aluminum pipe hypercube key hunt
+  8. Grid-Locked & Pepperoni-Shocked (GPS) — Real Utah USGS aerial triangulation
+  9. Blueprint Mode — Split-screen CAD schematic maze & 3D lobby tour
+  10. Parking Lot Stealth ("Parxing Jordan") — 23s stealth + Dark Ages shift
+  11. Pizza Delivery Race ("Healthful Delivery") — 16-bit 5-lane desert racer
+  + 5 timed CRT dialogue interrogations with facility staff.
+
+* A Deep Well of Secrets & Cross-Media Buck-Fifty Lore:
+  Some discoveries sit just off the main corridor; others require genuine
+  persistence. Players who dig past the primary escape uncover unlockable
+  archival TV spots, anomalous broadcast fragments, and mysteries woven across
+  the game's accompanying artifacts — the 1996 corporate website
+  (buckfiftylabs.com), the 32-page Volunteer Manual, and the graphic novels —
+  including hidden content that can only be accessed by using the game and the
+  website in tandem. How deep Buck-Fifty Labs really goes depends on how far
+  you are willing to look.
+
+* Export User-Created & Live 3D Gameplay Scenes to POV-Ray 3.7 (MP4 & GIF):
+  Pressing X exports both player-sculpted 3D creations in Ascend Mode (complete
+  with Eric Haines' Standard Procedural Database generator) and live 3D gameplay
+  scenes (Chase, The Rise, Edge Computing, Blueprint) straight into genuine
+  POV-Ray 3.7 scripts (scene.pov) paired with a zero-setup render.bat launcher.
+  Double-clicking render.bat opens an interactive picker for output format
+  (MP4, animated GIF, or both) and 10 embedded color/lighting schemes (Original
+  Studio, Creme Brulee, Lavender Haze, Matcha Pistachio, Cherry Blossom,
+  Blueberry Cyanotype, Blood Orange Valenciana, Espresso Sepia, Peppermint Neon,
+  and Midnight Licorice), then runs POV-Ray headless and outputs shareable 360-
+  degree raytraced animations.
+
+* 100% Pure CPU Software Rendering (Zero GPU Required):
+  Every 3D raytraced reflection, Mode-7 ground plane, CRT curvature shader, and
+  scanline filter runs natively on multi-threaded CPU silicon via Win32/GDI —
+  no DirectX, OpenGL, or Vulkan required.
+
+* 74 Archival FMV Clips & 50 In-World TV Breaks:
+  Full-motion video broadcasts starring Clinical Director Dr. Brad Vance,
+  satirical 1990s commercials (Slab-O-Bull, Fissi-Efficient, Omni-Smile, Model
+  B-50), unlockable TV spots, and hidden VHS anomalies.
+
+* Deep Replayability & 153 Steam Achievements:
+  Includes Relive Trauma mode select, Local 2-Player PvP, Perma-Death, 15-minute
+  Speed Run, and 4 full-campaign visual distortion difficulties (Dog Video Wave,
+  Green CRT, Rotating Cube, Hexagonal Tiles).
+
+* Truly Free — Zero In-Game Monetization:
+  100% free on Steam with no ads, no microtransactions, and no paid DLC
+  (all 11 genres, 74 FMVs, and 153 achievements included).
+
+* Original Soundtrack by Holon:
+  6 original synthwave compositions ("Everything Has Its Cost", "From These
+  Ruins", "Point Of Origin", "Coherence Drift", "Initial State", and "Afterlight")
+  streaming seamlessly via XAudio2 with automatic FMV audio ducking.
+
+--------------------------------------------------------------------------------
+LIMITED PHYSICAL COLLECTOR'S BIG-BOX EDITION (10 NUMBERED COPIES WORLDWIDE)
+--------------------------------------------------------------------------------
+Alongside the free Steam release, Andrea Schmitz hand-assembled an
+ultra-limited run of TEN (10) numbered 1996-style rigid PC Big-Box Collector's
+Editions ("Phase-I 'Prime Subject' First-Harvest Collector's Edition", #01/10
+through #10/10). Selected press outlets, reviewers, and retro-PC / unboxing
+YouTubers may inquire about receiving a physical box for coverage or unboxing
+features (subject to remaining allocation; Steam keys available to all press).
+
+Each 12.4" x 8.8" x 3" rigid Collector's Big-Box includes:
+* 1.44 MB 3.5" High-Density Floppy Disk (working retro 1996 Setup Wizard v1.0)
+  + Printed Steam Product Key Authorization Slip
+* Printed "Artsy 2000: Volunteer Survival Manual" Paperback
+* Printed Full-Color "Artsy 2000: The $1.50 Breakout!" Graphic Novel (#1)
+* Full-Size 18" x 24" 1996 Battlestation Wall Poster
+* Official Artsy_2000 & Buck-Fifty Chrome Vinyl Sticker Duo
+* Limited "Spikey" Virtual Daemon Action Figure (zero points of articulation;
+  legally an action figure, definitely not a massage ball)
+* "Subject #13" Cranial Rubber Brain Eraser (with authentic #13 base sticker)
+* Hand-Signed, Numbered 7" x 5" Certificate of Cognitive Authenticity (#01-#10)
+
+Physical press box inquiries: info@buckfiftylabs.com (include outlet/channel,
+link, coverage format, and shipping country). Physical shipments are primarily
+limited to the Continental US (select international outlets considered
+case-by-case); digital Steam review keys are available worldwide.
+
+--------------------------------------------------------------------------------
+SYSTEM REQUIREMENTS (WINDOWS)
+--------------------------------------------------------------------------------
+* OS:         Windows 10 or Windows 11 (64-bit)
+* Processor:  64-bit multi-core CPU with AVX2 support
+              (Intel 4th Gen Core / AMD Ryzen or newer)
+* Graphics:   No dedicated 3D GPU required (pure multi-threaded CPU software
+              renderer; standard desktop display output only)
+* Input:      Keyboard & Mouse, or XInput / standard gamepad
+* Notice:     Contains bright flashing patterns, scanlines, CRT flicker, and
+              rapid screen distortions (photosensitivity advisory).
+
+--------------------------------------------------------------------------------
+STREAMING & MONETIZATION POLICY
+--------------------------------------------------------------------------------
+Andrea Schmitz / Buck-Fifty Innovation Labs explicitly grants press, reviewers,
+YouTubers, Twitch streamers, and content creators permission to record, stream,
+publish, and monetize (via ad revenue, sponsorships, tips, and memberships)
+gameplay footage, reviews, critiques, and videos featuring Artsy_2000 and the
+assets provided in this press kit.
+
+Note on Music: The original soundtrack by Holon is licensed for in-game
+distribution; creators are welcome to include game audio in gameplay coverage
+and streams with credit to Holon (https://holon-subatomic-audio.bandcamp.com/).
+
+--------------------------------------------------------------------------------
+COMPANION MEDIA & LINKS
+--------------------------------------------------------------------------------
+* Steam Store Page:        https://store.steampowered.com/app/5641470/
+* Official 1996 Portal:    https://buckfiftylabs.com/
+* Press Kit:               https://buckfiftylabs.com/press/
+* Official Trailer:        https://youtu.be/hl4ftXtNqVU
+* Book Series (Amazon):    https://www.amazon.com/dp/B0HSFRJ2HQ?binding=paperback&ref=dbs_dp_rwt_sb_pc_tpbk
+* Official Merch Shop:     https://buckfiftyverse.myspreadshop.com/
+* Soundtrack (Holon):      https://holon-subatomic-audio.bandcamp.com/
+* Press & Review Keys:     info@buckfiftylabs.com
+
+Copyright (c) 2026-2027 Andrea Schmitz / Buck-Fifty Innovation Labs.
