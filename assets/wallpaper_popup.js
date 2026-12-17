@@ -557,6 +557,32 @@
 
     // Show initial 3 rows x 3 columns = 9 wallpaper thumbnails
     renderNextPage();
+
+    // Deep-link support: ?wallpaper=<id> or ?wallpaper=<code> opens the enlarged wallpaper lightbox directly!
+    try {
+      const params = new URLSearchParams(window.location.search || "");
+      const wpParam = params.get("wallpaper") || params.get("wp");
+      if (wpParam) {
+        const cleaned = wpParam.trim().replace(/^#/, "");
+        const targetId = parseInt(cleaned, 10);
+        let matchIdx = -1;
+        for (let i = 0; i < manifest.items.length; i++) {
+          const item = manifest.items[i];
+          const itemCode = String(item.code || "").replace(/^#/, "");
+          if (
+            (!isNaN(targetId) && item.id === targetId) ||
+            itemCode.toLowerCase() === cleaned.toLowerCase() ||
+            String(item.title || "").toLowerCase() === cleaned.toLowerCase()
+          ) {
+            matchIdx = i;
+            break;
+          }
+        }
+        if (matchIdx >= 0) {
+          openLightbox(matchIdx);
+        }
+      }
+    } catch (_) {}
   }
 
   if (document.readyState === "loading") {
