@@ -2,7 +2,7 @@
 window.B50_WALLPAPERS_MANIFEST = {
   "themeCount": 48,
   "zipUrl": "press/downloads/Artsy_2000_Wallpapers.zip",
-  "zipBytes": 88164353,
+  "zipBytes": 88166306,
   "zipSizeLabel": "84.1 MB",
   "items": [
     {
@@ -1531,7 +1531,7 @@ window.B50_WALLPAPERS_MANIFEST = {
           "shortLabel": "1920×1200",
           "url": "press/media/wallpapers/1920x1200/42_3MP1RE_Economy_Flow_Schematic_1920x1200.jpg",
           "filename": "42_3MP1RE_Economy_Flow_Schematic_1920x1200.jpg",
-          "sizeLabel": "231 KB"
+          "sizeLabel": "232 KB"
         },
         {
           "key": "2560x1440",
@@ -1547,7 +1547,7 @@ window.B50_WALLPAPERS_MANIFEST = {
           "shortLabel": "3840×2160",
           "url": "press/media/wallpapers/3840x2160/42_3MP1RE_Economy_Flow_Schematic_3840x2160.jpg",
           "filename": "42_3MP1RE_Economy_Flow_Schematic_3840x2160.jpg",
-          "sizeLabel": "607 KB"
+          "sizeLabel": "608 KB"
         },
         {
           "key": "3440x1440",
