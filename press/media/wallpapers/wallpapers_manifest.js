@@ -261,7 +261,7 @@ window.B50_WALLPAPERS_MANIFEST = {
       "id": 7,
       "code": "#07",
       "slug": "13_1996_Battlestation_Desk",
-      "title": "1996 Battlestation Desk",
+      "title": "Battlestation Desk",
       "thumb": "press/media/wallpapers/thumbs/13_1996_Battlestation_Desk_thumb.jpg",
       "preview": "press/media/wallpapers/1920x1200/13_1996_Battlestation_Desk_1920x1200.jpg",
       "formats": [
@@ -1689,7 +1689,7 @@ window.B50_WALLPAPERS_MANIFEST = {
       "id": 41,
       "code": "#41",
       "slug": "07_CorpLab_1996_Blueprint",
-      "title": "CorpLab 1996 Blueprint",
+      "title": "CorpLab Blueprint",
       "thumb": "press/media/wallpapers/thumbs/07_CorpLab_1996_Blueprint_thumb.jpg",
       "preview": "press/media/wallpapers/1920x1200/07_CorpLab_1996_Blueprint_1920x1200.jpg",
       "formats": [

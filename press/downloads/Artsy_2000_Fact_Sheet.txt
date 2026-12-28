@@ -44,7 +44,7 @@ narratively connected retro genres, 5 high-pressure CRT interrogations, and 74
 archival FMV clips. Beneath its atmospheric arcade gauntlet lies an unusually
 deep well of discoverable secrets reaching far into the Buck-Fifty Labs universe
 — from unlockable archival TV spots to clues concealed across the companion
-1996 website, Volunteer Manual, and graphic novels, including mysteries that can
+website, Volunteer Manual, and graphic novels, including mysteries that can
 only be cracked by pairing the game and website together. Players can also
 export both their own 3D sculptures and live 3D gameplay scenes directly into
 POV-Ray 3.7 scripts and double-click a bundled script to render 360-degree MP4
@@ -71,7 +71,7 @@ KEY FEATURES
   Some discoveries sit just off the main corridor; others require genuine
   persistence. Players who dig past the primary escape uncover unlockable
   archival TV spots, anomalous broadcast fragments, and mysteries woven across
-  the game's accompanying artifacts — the 1996 corporate website
+  the game's accompanying artifacts — the corporate website
   (buckfiftylabs.com), the 32-page Volunteer Manual, and the graphic novels —
   including hidden content that can only be accessed by using the game and the
   website in tandem. How deep Buck-Fifty Labs really goes depends on how far
@@ -117,18 +117,18 @@ KEY FEATURES
 LIMITED PHYSICAL COLLECTOR'S BIG-BOX EDITION (10 NUMBERED COPIES WORLDWIDE)
 --------------------------------------------------------------------------------
 Alongside the free Steam release, Andrea Schmitz hand-assembled an
-ultra-limited run of TEN (10) numbered 1996-style rigid PC Big-Box Collector's
+ultra-limited run of TEN (10) numbered rigid PC Big-Box Collector's
 Editions ("Phase-I 'Prime Subject' First-Harvest Collector's Edition", #01/10
 through #10/10). Selected press outlets, reviewers, and retro-PC / unboxing
 YouTubers may inquire about receiving a physical box for coverage or unboxing
 features (subject to remaining allocation; Steam keys available to all press).
 
 Each 12.4" x 8.8" x 3" rigid Collector's Big-Box includes:
-* 1.44 MB 3.5" High-Density Floppy Disk (working retro 1996 Setup Wizard v1.0)
+* 1.44 MB 3.5" High-Density Floppy Disk (working retro Setup Wizard v1.0)
   + Printed Steam Product Key Authorization Slip
 * Printed "Artsy 2000: Volunteer Survival Manual" Paperback
 * Printed Full-Color "Artsy 2000: The $1.50 Breakout!" Graphic Novel (#1)
-* Full-Size 18" x 24" 1996 Battlestation Wall Poster
+* Full-Size 18" x 24" Battlestation Wall Poster
 * Official Artsy_2000 & Buck-Fifty Chrome Vinyl Sticker Duo
 * Limited "Spikey" Virtual Daemon Action Figure (zero points of articulation;
   legally an action figure, definitely not a massage ball)
@@ -169,7 +169,7 @@ and streams with credit to Holon (https://holon-subatomic-audio.bandcamp.com/).
 COMPANION MEDIA & LINKS
 --------------------------------------------------------------------------------
 * Steam Store Page:        https://store.steampowered.com/app/5641470/
-* Official 1996 Portal:    https://buckfiftylabs.com/
+* Official Corporate Site: https://buckfiftylabs.com/
 * Press Kit:               https://buckfiftylabs.com/press/
 * Official Trailer:        https://youtu.be/hl4ftXtNqVU
 * Book Series (Amazon):    https://www.amazon.com/dp/B0HSFRJ2HQ?binding=paperback&ref=dbs_dp_rwt_sb_pc_tpbk
