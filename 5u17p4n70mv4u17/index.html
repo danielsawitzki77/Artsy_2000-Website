@@ -155,7 +155,22 @@
     <!-- =================================================================== -->
     <!-- IN-GAME FLOATING TOP HUD (2-PHASE GAUNTLET EDITION)                 -->
     <!-- =================================================================== -->
-    <header id="top-hud" class="hud-panel hidden">
+    <header id="top-hud" class="hud-panel hidden" data-theme="geopolitics">
+      <div class="ingame-titlebar">
+        <span class="ingame-title-rule" aria-hidden="true"></span>
+        <div class="ingame-title-center">
+          <div class="ingame-title-badge-wide" title="SUIT_PHANTOM // GPPCoSP Breach Trial">
+            <img class="phantom-emblem-wide-img" alt="SUIT_PHANTOM Crest" />
+          </div>
+          <span class="ingame-title-text">GEOPOLITICAL PLANET CASTLES OF SUPREME POWER <span class="ingame-title-code">- GPPCoSP</span></span>
+          <div class="ingame-title-badge-wide" title="SUIT_PHANTOM // GPPCoSP Breach Trial">
+            <img class="phantom-emblem-wide-img" alt="SUIT_PHANTOM Crest" />
+          </div>
+        </div>
+        <span class="ingame-title-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="hud-controls-row">
       <div class="hud-left">
         <div class="turn-badge" id="turn-badge">
           <img id="turn-player-icon" class="turn-player-icon" alt="" />
@@ -165,7 +180,7 @@
           <span class="paused-pill hidden" id="paused-pill">PAUSED</span>
         </div>
         <span id="hud-theme-pill" class="hud-theme-pill">Theme</span>
-        <div id="hud-challenge-pill" class="hud-challenge-pill" title="Active Gauntlet Stage Goal">
+        <div id="hud-challenge-pill" class="hud-challenge-pill" role="button" tabindex="0" title="Click to view full Stage Objectives &amp; Briefing (O)">
           <span id="hud-ch-tag" class="hud-ch-tag">P1 · S1/3</span>
           <span id="hud-ch-goal" class="hud-ch-goal">Goal</span>
         </div>
@@ -214,11 +229,13 @@
       <div class="hud-actions">
         <button id="btn-pass" class="hud-btn hud-btn-accent" title="Do nothing this turn (Space)">Pass</button>
         <button id="btn-undo" class="hud-btn" title="Undo last move (Z)">Undo</button>
+        <button id="btn-objectives" class="hud-btn hud-btn-warn" title="View Stage Objectives &amp; Briefing (O)">Objectives</button>
         <button id="btn-radii" class="hud-btn hud-btn-toggle" title="Show Power-Voronoi influence radii (I)">Radii</button>
         <button id="btn-caps" class="hud-btn hud-btn-toggle" title="Show unit/max capacity in triangles (C)">Max</button>
         <button id="btn-audio" class="hud-btn hud-btn-toggle" title="Toggle background score (M)">♪</button>
-        <button id="btn-help" class="hud-btn" title="Rules & Controls (H)">?</button>
+        <button id="btn-help" class="hud-btn" title="Manual — Rules &amp; Controls (H)">Manual</button>
         <button id="btn-quit" class="hud-btn hud-btn-danger" title="Disconnect and return to Buck-Fifty main website">Quit</button>
+      </div>
       </div>
     </header>
 
@@ -485,6 +502,79 @@
       </div>
     </div>
 
+    <!-- Active Stage Objectives Modal -->
+    <div id="objectives-overlay" class="overlay hidden">
+      <div class="modal-card objectives-card">
+        <div class="phantom-dialog-bar phantom-dialog-bar-tight">
+          <div class="phantom-portrait-frame">
+            <img class="phantom-portrait-img" alt="SUIT_PHANTOM" />
+          </div>
+          <div class="phantom-uplink-body">
+            <div class="phantom-uplink-meta">
+              <span class="phantom-live-dot"></span>
+              <span class="phantom-handle">GPPCoSP // SUIT_PHANTOM</span>
+              <span id="obj-phantom-tag" class="phantom-channel-tag">ACTIVE TRIAL OBJECTIVES</span>
+            </div>
+            <p id="obj-phantom-quote" class="phantom-dialog-quote">Keep your vectors sharp, Subject 13 — here are the active win conditions and live telemetry for this trial.</p>
+          </div>
+        </div>
+
+        <div class="ch-detail-top">
+          <div class="ch-detail-badges">
+            <span id="obj-stage-badge" class="detail-badge">STAGE 1 / 6</span>
+            <span id="obj-type-pill" class="ch-type-pill">Node Dominion</span>
+            <span id="obj-theme-pill" class="detail-badge detail-badge-muted">Geopolitics</span>
+          </div>
+          <span id="obj-streak-pill" class="gauntlet-streak-pill">Phase I · 0 / 3</span>
+        </div>
+
+        <h2 id="obj-title" class="obj-modal-title">Key Capitals</h2>
+
+        <div id="obj-goal-box" class="ch-goal-box">
+          <span class="ch-goal-label">Stage Objective</span>
+          <p id="obj-goal-text"></p>
+        </div>
+
+        <div class="obj-live-box">
+          <span class="obj-live-label">LIVE STATUS</span>
+          <strong id="obj-live-status">In Progress</strong>
+        </div>
+
+        <p id="obj-briefing" class="ch-briefing"></p>
+
+        <div class="gauntlet-matchup">
+          <div class="gauntlet-side gauntlet-side-human">
+            <img id="obj-p0-icon" class="ch-player-icon" alt="" />
+            <div>
+              <span class="ch-meta-sub">YOU (SUBJECT 13)</span>
+              <strong id="obj-p0-name">Player</strong>
+            </div>
+          </div>
+          <span id="obj-vs-badge" class="gauntlet-vs">1V1</span>
+          <div id="obj-rivals-list" class="gauntlet-rivals-list"></div>
+        </div>
+
+        <div class="ch-specs-grid gauntlet-specs">
+          <div class="ch-spec">
+            <span>Map Grid</span>
+            <strong id="obj-spec-grid">4×4</strong>
+          </div>
+          <div class="ch-spec">
+            <span>Prod Scale</span>
+            <strong id="obj-spec-prod">1.15×</strong>
+          </div>
+          <div class="ch-spec">
+            <span>Phase Gate</span>
+            <strong id="obj-spec-reward">KEY #1</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-objectives-close" class="launch-btn">Resume Trial</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Help / Rules Modal -->
     <div id="help-overlay" class="overlay hidden">
       <div class="modal-card help-card">
@@ -522,6 +612,7 @@
             <span><kbd>Space</kbd> Pass</span>
             <span><kbd>P</kbd> Pause / Play</span>
             <span><kbd>1</kbd>–<kbd>5</kbd> Speed</span>
+            <span><kbd>O</kbd> Objectives</span>
             <span><kbd>Z</kbd> Undo</span>
             <span><kbd>I</kbd> Radii</span>
             <span><kbd>C</kbd> Max caps</span>
