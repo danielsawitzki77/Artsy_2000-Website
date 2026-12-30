@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geopolitical Planet Castles of Supreme Power - GPPCoSP // SUIT_PHANTOM Breach Trial</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="gauntlet-edition">
+  <div id="app">
+    <canvas id="gl-canvas"></canvas>
+    <div class="cyber-bezel" aria-hidden="true"></div>
+
+    <!-- =================================================================== -->
+    <!-- 2-PHASE (3 + 3) SUIT_PHANTOM BREACH GAUNTLET BRIEFING OVERLAY       -->
+    <!-- =================================================================== -->
+    <div id="start-screen" class="start-screen">
+      <div class="start-card hud-panel gauntlet-card">
+        <div class="start-header">
+          <div class="start-brand">
+            <div class="phantom-brand-badge" title="SUIT_PHANTOM // Encrypted Breach Terminal">
+              <img class="phantom-emblem-img" alt="SUIT_PHANTOM Crest" />
+            </div>
+            <div>
+              <h1>GEOPOLITICAL PLANET CASTLES OF SUPREME POWER - GPPCoSP</h1>
+              <p id="g-header-tagline" class="start-tagline">3MP1RE // SUIT_PHANTOM BREACH BENCHMARK · PHASE I (KEY #1) &amp; PHASE II (KEY #2)</p>
+            </div>
+          </div>
+
+          <div class="gauntlet-header-actions">
+            <span class="cyber-led-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <button id="btn-open-key1" class="hud-btn gauntlet-code-btn hidden" title="View live 5-minute UTC KEY #1 (Artsy_2000 Rec Room Shortcut)">★ KEY #1</button>
+            <button id="btn-open-key2" class="hud-btn gauntlet-code-btn gauntlet-code-btn-key2 hidden" title="View live 5-minute UTC KEY #2 (Ultimate Road to Freedom in Artsy_2000)">★★ KEY #2</button>
+            <button id="btn-start-audio" class="hud-btn hud-btn-toggle" title="Toggle background score (M)">♪ Sound</button>
+            <button id="btn-start-help" class="hud-btn">Manual</button>
+            <button id="btn-return-buckfifty" class="hud-btn gauntlet-buckfifty-btn" title="Disconnect and return to the Buck-Fifty Labs main website">← Buck-Fifty</button>
+          </div>
+        </div>
+
+        <!-- SUIT_PHANTOM 3MP1RE-Style CRT Terminal Transmission -->
+        <div class="phantom-uplink">
+          <div class="phantom-portrait-frame">
+            <img class="phantom-portrait-img" alt="SUIT_PHANTOM" />
+          </div>
+          <div class="phantom-uplink-body">
+            <div class="phantom-uplink-meta">
+              <span class="phantom-live-dot"></span>
+              <span class="phantom-handle">GPPCoSP // SUIT_PHANTOM</span>
+              <span id="g-phantom-channel" class="phantom-channel-tag">ZERO-DAY UPLINK // SUBJECT 13</span>
+            </div>
+            <p id="g-phantom-welcome" class="phantom-uplink-text">
+              Sharp eyes, <strong>Subject 13</strong> — congrats on catching the front-end website hack I slipped past Buck-Fifty's proxies to reach you. No time for questions right now; their SOC sweeps every ninety seconds. Before I burn a real credential on you, prove you've got quicker <strong>adversarial tradecraft, heuristic velocity, and zero-trust street-smarts</strong> than the rest of the lab cohort. Sweep my three-stage GPPCoSP trial back-to-back, and I just might drop you a live <strong>shortcut inside Artsy_2000</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2-Phase Switcher Bar (Phase I: Key #1 | Phase II: Key #2) -->
+        <div class="gauntlet-phase-bar" role="tablist" aria-label="Gauntlet Phases">
+          <button id="btn-phase-1" class="g-phase-tab active" type="button" role="tab" aria-selected="true">
+            <span class="g-phase-kicker">PHASE I · TEST 01</span>
+            <span class="g-phase-name">Stages 1–3 → KEY #1 (Shortcut)</span>
+            <span id="g-phase1-badge" class="g-phase-status">ACTIVE</span>
+          </button>
+          <button id="btn-phase-2" class="g-phase-tab is-sealed" type="button" role="tab" aria-selected="false">
+            <span class="g-phase-kicker">PHASE II · TEST 02</span>
+            <span class="g-phase-name">Stages 4–6 → KEY #2 (Ultimate Freedom)</span>
+            <span id="g-phase2-badge" class="g-phase-status">SEALED</span>
+          </button>
+        </div>
+
+        <!-- 3-Stage Sequential Stepper for Currently Viewed Phase -->
+        <div class="gauntlet-stepper" id="gauntlet-stepper" aria-label="Phase Stage Progress">
+          <!-- Populated dynamically for Stages 1-3 (Phase I) or 4-6 (Phase II) -->
+        </div>
+
+        <!-- Active Stage Briefing Panel -->
+        <div class="gauntlet-brief-grid">
+          <section class="gauntlet-brief-main">
+            <div class="ch-detail-top">
+              <div class="ch-detail-badges">
+                <span id="g-stage-badge" class="detail-badge">STAGE 1 / 6</span>
+                <span id="g-type-pill" class="ch-type-pill">Node Dominion</span>
+                <span id="g-theme-pill" class="detail-badge detail-badge-muted">Geopolitics</span>
+              </div>
+              <span id="g-streak-pill" class="gauntlet-streak-pill">Phase I Streak: 0 / 3</span>
+            </div>
+
+            <h2 id="g-title" class="gauntlet-stage-title">Key Capitals</h2>
+
+            <div id="g-goal-box" class="ch-goal-box">
+              <span class="ch-goal-label">Stage Objective</span>
+              <p id="g-goal-text"></p>
+            </div>
+
+            <p id="g-briefing" class="ch-briefing"></p>
+
+            <div class="gauntlet-matchup">
+              <div class="gauntlet-side gauntlet-side-human">
+                <img id="g-p0-icon" class="ch-player-icon" alt="" />
+                <div>
+                  <span class="ch-meta-sub">YOU (SUBJECT 13)</span>
+                  <strong id="g-p0-name">Player</strong>
+                </div>
+              </div>
+              <span id="g-vs-badge" class="gauntlet-vs">1V1</span>
+              <div id="g-rivals-list" class="gauntlet-rivals-list">
+                <!-- Populated dynamically with 1..3 AI rivals -->
+              </div>
+            </div>
+          </section>
+
+          <aside class="gauntlet-rules-aside">
+            <h3 id="g-protocol-heading">Phase I Protocol</h3>
+            <ul id="g-protocol-list" class="gauntlet-protocol-list">
+              <!-- Dynamically rendered for Phase I or Phase II -->
+            </ul>
+
+            <div class="ch-specs-grid gauntlet-specs">
+              <div class="ch-spec">
+                <span>Map Grid</span>
+                <strong id="g-spec-grid">4×4</strong>
+              </div>
+              <div class="ch-spec">
+                <span>Start Units</span>
+                <strong id="g-spec-units">0</strong>
+              </div>
+              <div class="ch-spec">
+                <span>Prod Scale</span>
+                <strong id="g-spec-prod">1.15×</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="start-footer">
+          <div class="start-speed-wrap">
+            <span class="start-speed-label">SPEED</span>
+            <div class="seg-group seg-compact" id="cfg-speed">
+              <button class="seg-btn" data-val="1">1</button>
+              <button class="seg-btn active" data-val="2">2</button>
+              <button class="seg-btn" data-val="3">3</button>
+              <button class="seg-btn" data-val="4">4</button>
+              <button class="seg-btn" data-val="5">5</button>
+            </div>
+            <span id="cfg-speed-name" class="start-speed-name">Normal</span>
+          </div>
+          <div class="gauntlet-footer-right">
+            <button id="btn-reset-streak" class="hud-btn hidden" title="Restart current phase streak">Reset Phase</button>
+            <button id="btn-start-stage" class="launch-btn">Start Stage 1 of 3</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- IN-GAME FLOATING TOP HUD (2-PHASE GAUNTLET EDITION)                 -->
+    <!-- =================================================================== -->
+    <header id="top-hud" class="hud-panel hidden">
+      <div class="hud-left">
+        <div class="turn-badge" id="turn-badge">
+          <img id="turn-player-icon" class="turn-player-icon" alt="" />
+          <span class="turn-round" id="turn-round">Turn 1</span>
+          <span class="turn-sep">·</span>
+          <span class="turn-player-name" id="turn-player-name">Faction 1</span>
+          <span class="paused-pill hidden" id="paused-pill">PAUSED</span>
+        </div>
+        <span id="hud-theme-pill" class="hud-theme-pill">Theme</span>
+        <div id="hud-challenge-pill" class="hud-challenge-pill" title="Active Gauntlet Stage Goal">
+          <span id="hud-ch-tag" class="hud-ch-tag">P1 · S1/3</span>
+          <span id="hud-ch-goal" class="hud-ch-goal">Goal</span>
+        </div>
+      </div>
+
+      <div id="mouse-legend" class="mouse-legend" aria-label="Mouse Controls">
+        <span id="mouse-legend-mode" class="ml-mode-pill">2D</span>
+
+        <button id="mouse-legend-lmb" class="ml-item ml-item-btn" type="button" title="Left-Click in 2D to deploy units, or Left-Click in 3D to return to default 2D view">
+          <svg class="ml-svg" viewBox="0 0 36 44" aria-hidden="true">
+            <rect x="6" y="4" width="24" height="36" rx="12" fill="rgba(8,18,16,0.9)" stroke="rgba(44,232,162,0.5)" stroke-width="1.6"/>
+            <path d="M18 4.8 L18 20 L6.8 20 L6.8 16 A11.2 11.2 0 0 1 18 4.8 Z" fill="rgba(240,180,41,0.9)"/>
+            <line x1="18" y1="4" x2="18" y2="20" stroke="rgba(44,232,162,0.55)" stroke-width="1.4"/>
+            <line x1="6" y1="20" x2="30" y2="20" stroke="rgba(44,232,162,0.45)" stroke-width="1.3"/>
+            <rect x="16.4" y="9" width="3.2" height="7" rx="1.6" fill="#06120f" stroke="rgba(210,255,240,0.75)" stroke-width="1"/>
+            <circle cx="18" cy="31" r="2.8" fill="none" stroke="#f0b429" stroke-width="1.4"/>
+          </svg>
+          <span class="ml-key">LMB</span>
+          <span id="mouse-legend-lmb-desc" class="ml-desc">Deploy</span>
+        </button>
+
+        <div class="ml-divider"></div>
+
+        <div class="ml-item" title="Hold Right Mouse Button and drag to tilt &amp; rotate into elevated 3D view (works even during AI turns)">
+          <svg class="ml-svg" viewBox="0 0 36 44" aria-hidden="true">
+            <rect x="6" y="4" width="24" height="36" rx="12" fill="rgba(8,18,16,0.9)" stroke="rgba(44,232,162,0.5)" stroke-width="1.6"/>
+            <path d="M18 4.8 L18 20 L29.2 20 L29.2 16 A11.2 11.2 0 0 0 18 4.8 Z" fill="rgba(44,232,162,0.88)"/>
+            <line x1="18" y1="4" x2="18" y2="20" stroke="rgba(44,232,162,0.55)" stroke-width="1.4"/>
+            <line x1="6" y1="20" x2="30" y2="20" stroke="rgba(44,232,162,0.45)" stroke-width="1.3"/>
+            <rect x="16.4" y="9" width="3.2" height="7" rx="1.6" fill="#06120f" stroke="rgba(210,255,240,0.75)" stroke-width="1"/>
+            <path d="M11 31 Q18 35.5 25 31" fill="none" stroke="#2ce8a2" stroke-width="1.5" stroke-linecap="round"/>
+            <polyline points="22.8,29.5 25.4,31 23.6,33.4" fill="none" stroke="#2ce8a2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="ml-key">RMB Drag</span>
+          <span class="ml-desc">Tilt &amp; Rotate 3D</span>
+        </div>
+
+        <div class="ml-divider ml-3d-only"></div>
+
+        <div class="ml-item ml-3d-only" title="Scroll Mouse Wheel to zoom in/out while in 3D view">
+          <span class="ml-key">Wheel</span>
+          <span class="ml-desc">Zoom</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-pass" class="hud-btn hud-btn-accent" title="Do nothing this turn (Space)">Pass</button>
+        <button id="btn-undo" class="hud-btn" title="Undo last move (Z)">Undo</button>
+        <button id="btn-radii" class="hud-btn hud-btn-toggle" title="Show Power-Voronoi influence radii (I)">Radii</button>
+        <button id="btn-caps" class="hud-btn hud-btn-toggle" title="Show unit/max capacity in triangles (C)">Max</button>
+        <button id="btn-audio" class="hud-btn hud-btn-toggle" title="Toggle background score (M)">♪</button>
+        <button id="btn-help" class="hud-btn" title="Rules & Controls (H)">?</button>
+        <button id="btn-quit" class="hud-btn hud-btn-danger" title="Disconnect and return to Buck-Fifty main website">Quit</button>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- IN-GAME BOTTOM HUD                                                  -->
+    <!-- =================================================================== -->
+    <footer id="bottom-hud" class="hidden">
+      <div id="faction-bar" class="hud-panel faction-bar">
+        <!-- Populated dynamically with the 2..4 active stage factions -->
+      </div>
+
+      <div class="bottom-controls-row">
+        <div class="phase-cluster">
+          <div id="phase-pill" class="hud-panel phase-pill">
+            <span class="phase-step" data-phase="move">Move</span>
+            <span class="phase-arrow">→</span>
+            <span class="phase-step" data-phase="eq1">Equalize</span>
+            <span class="phase-arrow">→</span>
+            <span class="phase-step" data-phase="mix">Clash</span>
+            <span class="phase-arrow">→</span>
+            <span class="phase-step" data-phase="eq2">Equalize</span>
+            <span class="phase-arrow">→</span>
+            <span class="phase-step" data-phase="prod">Produce</span>
+          </div>
+
+          <div class="hud-panel playback-controls">
+            <button id="btn-pause" class="hud-btn hud-btn-play" title="Pause / Resume simulation (P)">⏸ Pause</button>
+            <div class="speed-slider-wrap" title="Simulation playback speed (keys 1-5)">
+              <span class="speed-caption">Speed</span>
+              <input id="speed-slider" type="range" min="1" max="5" step="1" value="2" />
+              <span id="speed-label" class="speed-label">2 · Normal</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="inspector-pill" class="hud-panel inspector-pill">
+          <span id="inspector-text">Hover a triangle to inspect · Click one of your triangles to move all units across its Voronoi edge</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- STAGE OUTCOME MODAL (Between Stages or Phase Defeat Reset)          -->
+    <!-- =================================================================== -->
+    <div id="stage-result-overlay" class="overlay hidden">
+      <div class="modal-card stage-result-card">
+        <div class="phantom-dialog-bar phantom-dialog-bar-tight">
+          <div class="phantom-portrait-frame">
+            <img class="phantom-portrait-img" alt="SUIT_PHANTOM" />
+          </div>
+          <div class="phantom-uplink-body">
+            <div class="phantom-uplink-meta">
+              <span class="phantom-live-dot"></span>
+              <span class="phantom-handle">GPPCoSP // SUIT_PHANTOM</span>
+              <span id="sr-phantom-tag" class="phantom-channel-tag">BENCHMARK TELEMETRY</span>
+            </div>
+            <p id="sr-phantom-quote" class="phantom-dialog-quote">Clean execution, Subject 13. Don't drop your guard yet — next stage is live.</p>
+          </div>
+        </div>
+
+        <span id="sr-badge" class="stats-badge">STAGE CLEARED</span>
+        <h2 id="sr-title">Stage 1 Complete!</h2>
+        <p id="sr-subtitle" class="sr-subtitle"></p>
+
+        <div class="sr-dots" id="sr-dots">
+          <span class="sr-dot" data-dot="0">1</span>
+          <span class="sr-line"></span>
+          <span class="sr-dot" data-dot="1">2</span>
+          <span class="sr-line"></span>
+          <span class="sr-dot" data-dot="2">3</span>
+        </div>
+
+        <div class="sr-metrics">
+          <div class="sr-metric">
+            <span>Turns</span>
+            <strong id="sr-turns">1</strong>
+          </div>
+          <div class="sr-metric">
+            <span>Your Units</span>
+            <strong id="sr-units">0</strong>
+          </div>
+          <div class="sr-metric">
+            <span>Locations</span>
+            <strong id="sr-nodes">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-sr-secondary" class="hud-btn">Gauntlet Menu</button>
+          <button id="btn-sr-primary" class="launch-btn">Continue to Stage 2 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- DUAL-KEY REC ROOM TEMPORAL CODE DISPENSER MODAL (KEY #1 & KEY #2)   -->
+    <!-- =================================================================== -->
+    <div id="code-reward-overlay" class="overlay hidden">
+      <div class="modal-card reward-card">
+        <div class="phantom-dialog-bar phantom-dialog-bar-tight">
+          <div class="phantom-portrait-frame">
+            <img class="phantom-portrait-img" alt="SUIT_PHANTOM" />
+          </div>
+          <div class="phantom-uplink-body">
+            <div class="phantom-uplink-meta">
+              <span class="phantom-live-dot"></span>
+              <span class="phantom-handle">GPPCoSP // SUIT_PHANTOM</span>
+              <span id="reward-phantom-tag" class="phantom-channel-tag">KEY #1 DISPENSED // TEST 01 COMPLETE</span>
+            </div>
+            <p id="reward-phantom-quote" class="phantom-dialog-quote">
+              Impressive heuristic velocity, Subject 13 — here is Key #1 for the Artsy_2000 Rec Room shortcut. Don't walk away yet: that was only the first test. Three harder trials stand behind this gate to unlock the ultimate road to freedom inside Artsy_2000.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dual-Key Switcher (visible when both Key #1 and Key #2 are unlocked) -->
+        <div id="reward-key-tabs" class="reward-key-tabs hidden" role="tablist">
+          <button id="tab-reward-key1" class="g-key-tab active" type="button">★ KEY #1 · REC ROOM SHORTCUT</button>
+          <button id="tab-reward-key2" class="g-key-tab" type="button">★★ KEY #2 · ULTIMATE FREEDOM</button>
+        </div>
+
+        <div class="reward-badge-row">
+          <span id="reward-kicker" class="reward-kicker">PHASE I · 3 / 3 TRIALS CLEARED</span>
+          <span class="reward-tag">5-MIN UTC WINDOW</span>
+        </div>
+
+        <h2 id="reward-title">KEY #1 — Rec Room Security Access Code</h2>
+        <p id="reward-lead" class="reward-lead">
+          Enter this live 4-pair access code into the <strong>Artsy_2000 Rec Room</strong> code panel (<code>TRUTHS BE TOLD</code>) before the window expires.
+        </p>
+
+        <div class="reward-code-box" id="reward-code-box">
+          <div id="reward-code-value" class="reward-code-value" aria-live="polite">-- -- -- --</div>
+          <button id="btn-copy-reward-code" class="hud-btn hud-btn-accent reward-copy-btn">Copy Key</button>
+        </div>
+
+        <div class="reward-timer-wrap">
+          <div class="reward-timer-row">
+            <span>WINDOW TIME REMAINING (UTC)</span>
+            <strong id="reward-countdown">05:00</strong>
+          </div>
+          <div class="reward-progress-track">
+            <div id="reward-progress-bar" class="reward-progress-bar"></div>
+          </div>
+          <p class="reward-grace-note">
+            Auto-refreshes when the 5-minute UTC slot rolls over (previous slot stays valid during rollover for clean entry).
+          </p>
+        </div>
+
+        <!-- Phase II Twist Callout Banner (shown when Key #1 is unlocked and Phase II is not yet cleared) -->
+        <div id="reward-phase2-teaser" class="reward-phase2-teaser hidden">
+          <div class="teaser-kicker">NEXT CLEARANCE GATE // PHASE II — ULTIMATE ROAD TO FREEDOM</div>
+          <p>
+            Phase I was only the warm-up. Clear <strong>Stage 4 (Lightning Blitz · 1v2)</strong>, <strong>Stage 5 (Crown of Power · 1v2)</strong>, and <strong>Stage 6 (Iron Siege · 5×5 1v3)</strong> consecutively to unlock <strong>KEY #2</strong>. Failing Phase II resets only to Stage 4 — Key #1 stays permanently vaulted.
+          </p>
+        </div>
+
+        <div class="modal-actions reward-modal-actions">
+          <button id="btn-reward-replay" class="hud-btn">Replay Phase</button>
+          <button id="btn-reward-close" class="hud-btn">Terminal Menu</button>
+          <button id="btn-reward-phase2" class="launch-btn hidden">Launch Phase II (Stage 4/6) →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- FACTION DETAIL & LORE MODAL (Read-Only, No AI Toggle)               -->
+    <!-- =================================================================== -->
+    <div id="faction-detail-overlay" class="overlay hidden">
+      <div class="modal-card detail-card">
+        <div class="detail-atmo-hero" id="detail-atmo-banner">
+          <button id="btn-detail-close" class="hud-btn detail-close-btn">Close</button>
+          <div class="detail-hero-overlay">
+            <div class="detail-emblem-box" id="detail-emblem-box">
+              <img id="detail-emblem-img" alt="" />
+            </div>
+            <div class="detail-head-meta">
+              <div class="detail-badges">
+                <span id="detail-slot-badge" class="detail-badge">#1</span>
+                <span id="detail-theme-badge" class="detail-badge detail-badge-muted">Theme · Emblem</span>
+                <span id="detail-color-chip" class="detail-color-chip">
+                  <span id="detail-color-dot" class="detail-color-dot"></span>
+                  <span id="detail-color-hex">#1ec8ff</span>
+                </span>
+              </div>
+              <h2 id="detail-name">Faction</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-body">
+          <div class="phantom-dialog-bar phantom-dialog-bar-tight">
+            <div class="phantom-portrait-frame">
+              <img class="phantom-portrait-img" alt="SUIT_PHANTOM" />
+            </div>
+            <div class="phantom-uplink-body">
+              <div class="phantom-uplink-meta">
+                <span class="phantom-live-dot"></span>
+                <span class="phantom-handle">GPPCoSP // SUIT_PHANTOM</span>
+                <span class="phantom-channel-tag">DECRYPTED INTEL DOSSIER</span>
+              </div>
+              <p class="phantom-dialog-quote">Know your adversary, Subject 13 — read the power profile and cut their supply seams.</p>
+            </div>
+          </div>
+
+          <div id="detail-stats-grid" class="detail-stats-grid hidden">
+            <div class="detail-stat">
+              <span>Total Units</span>
+              <strong id="detail-stat-units">0</strong>
+            </div>
+            <div class="detail-stat">
+              <span>Unit Share</span>
+              <strong id="detail-stat-share">0%</strong>
+            </div>
+            <div class="detail-stat">
+              <span>Triangles</span>
+              <strong id="detail-stat-tris">0</strong>
+            </div>
+            <div class="detail-stat">
+              <span>Locations Held</span>
+              <strong id="detail-stat-planets">0</strong>
+            </div>
+            <div class="detail-stat">
+              <span>Est. Prod / Turn</span>
+              <strong id="detail-stat-prod">+0</strong>
+            </div>
+            <div class="detail-stat">
+              <span>Peak Units</span>
+              <strong id="detail-stat-peak">0</strong>
+            </div>
+          </div>
+
+          <div id="detail-lore" class="detail-lore"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quit Confirmation Dialog (YES on LEFT -> Buck-Fifty, NO on RIGHT) -->
+    <div id="quit-confirm-overlay" class="overlay hidden">
+      <div class="modal-card confirm-card">
+        <div class="phantom-dialog-bar">
+          <div class="phantom-portrait-frame">
+            <img class="phantom-portrait-img" alt="SUIT_PHANTOM" />
+          </div>
+          <div class="phantom-uplink-body">
+            <div class="phantom-uplink-meta">
+              <span class="phantom-live-dot"></span>
+              <span class="phantom-handle">GPPCoSP // SUIT_PHANTOM</span>
+              <span class="phantom-channel-tag">DISCONNECT PROTOCOL</span>
+            </div>
+            <p id="quit-phantom-quote" class="phantom-dialog-quote">Bailing back to Buck-Fifty's front page, Subject 13? Cutting the feed scrubs your active phase streak.</p>
+          </div>
+        </div>
+        <div class="modal-header">
+          <h2>Disconnect to Buck-Fifty Labs?</h2>
+        </div>
+        <p id="quit-confirm-msg" class="confirm-msg">
+          Leaving mid-trial forfeits your current phase streak and returns you to the Buck-Fifty Labs main website.
+        </p>
+        <div class="modal-actions">
+          <button id="btn-quit-confirm" class="hud-btn hud-btn-danger">Yes — Return to Buck-Fifty</button>
+          <button id="btn-quit-cancel" class="hud-btn">No — Keep Playing</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help / Rules Modal -->
+    <div id="help-overlay" class="overlay hidden">
+      <div class="modal-card help-card">
+        <div class="phantom-dialog-bar phantom-dialog-bar-tight">
+          <div class="phantom-portrait-frame">
+            <img class="phantom-portrait-img" alt="SUIT_PHANTOM" />
+          </div>
+          <div class="phantom-uplink-body">
+            <div class="phantom-uplink-meta">
+              <span class="phantom-live-dot"></span>
+              <span class="phantom-handle">GPPCoSP // SUIT_PHANTOM</span>
+              <span class="phantom-channel-tag">BREACH MANUAL // 6 TRIALS</span>
+            </div>
+            <p class="phantom-dialog-quote">Read fast, Subject 13. Clear Phase I for Key #1, then sweep Phase II's escalated multi-rival trials to unlock Key #2 — your ultimate road to freedom inside Artsy_2000.</p>
+          </div>
+        </div>
+        <div class="modal-header">
+          <h2>Geopolitical Planet Castles of Supreme Power - GPPCoSP — Breach Manual</h2>
+          <button id="btn-help-close" class="hud-btn">Close</button>
+        </div>
+        <div class="help-body">
+          <ul>
+            <li><strong>Phase I (Stages 1–3 → KEY #1):</strong> Beat 3 introductory 1v1 trials in a row — <em>Key Capitals</em> (Node Dominion), <em>Harvest Muster</em> (Supreme Might), and <em>Border Skirmish</em> (Territory Sweep) — to unlock live 5-minute UTC <strong>KEY #1</strong> (Artsy_2000 Rec Room Shortcut).</li>
+            <li><strong>Phase II (Stages 4–6 → KEY #2):</strong> Unlocks immediately after Phase I! Sweep 3 escalated multi-rival modes consecutively — <em>Dawn Cavalry Charge</em> (Lightning Blitz · 1v2), <em>Battle-Moon Crown</em> (Crown of Power · 1v2, hold the golden Apex Location for 3 turns), and <em>Sanction Siege</em> (Iron Siege · 5×5 1v3, survive 10 turns) — to unlock live 5-minute UTC <strong>KEY #2</strong> (Ultimate Road to Freedom in Artsy_2000). Failing in Phase II resets only to Stage 4; Key #1 stays vaulted.</li>
+            <li><strong>Power-Voronoi Map:</strong> Each location has an <em>Influence</em> radius (shaping its cell &amp; capacity) and a <em>Production</em> value (visualized by node size). Brighter triangle color = higher unit density.</li>
+            <li><strong>Moves, Friendly Reinforce &amp; Evening Out:</strong> Click (or drag from) one of your triangles in 2D view to send units across its shared Voronoi edge, or press <strong>Pass</strong> (<code>Space</code>). When both sides of a shared border belong to you, hover whichever side you want to transfer from (emerald arrow) — surplus units above the neighbor cell's capacity stay safely in place with zero loss. After each move: (1) same-color neighbors equalize, (2) opposing neighbors clash (majority wins, difference stays), and (3) same-color neighbors equalize again.</li>
+            <li><strong>Fill-Scaled Production:</strong> At the end of each round, fuller triangles grow faster: <code>nodeProd × areaShare × (units / maxOcc) × prodScale</code>.</li>
+            <li><strong>3D Inspection View:</strong> Hold <strong>Right Mouse Button</strong> and drag anytime (even during AI turns) to tilt &amp; rotate into an elevated 3D influence view; scroll <strong>Mouse Wheel</strong> to zoom in 3D; <strong>Left-Click</strong> anywhere to snap back to full-screen 2D.</li>
+          </ul>
+          <div class="help-keys">
+            <span><kbd>Click / Drag</kbd> Move units (2D)</span>
+            <span><kbd>RMB Drag</kbd> Tilt &amp; Rotate 3D</span>
+            <span><kbd>Wheel</kbd> Zoom (3D View)</span>
+            <span><kbd>LMB Click</kbd> Full-Screen 2D</span>
+            <span><kbd>Space</kbd> Pass</span>
+            <span><kbd>P</kbd> Pause / Play</span>
+            <span><kbd>1</kbd>–<kbd>5</kbd> Speed</span>
+            <span><kbd>Z</kbd> Undo</span>
+            <span><kbd>I</kbd> Radii</span>
+            <span><kbd>C</kbd> Max caps</span>
+            <span><kbd>M</kbd> Mute score</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="gppcosp_art.js"></script>
+  <script src="gppcosp_challenge.js"></script>
+</body>
+</html>

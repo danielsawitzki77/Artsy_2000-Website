@@ -189,6 +189,142 @@ a:hover {
   transform: scale(1.5);
 }
 
+/* Diagonal 90s Comic-Style Burst Bubble ("Click\nMe!") on Header Hypercubes */
+.cube-burst-bubble {
+  position: absolute;
+  top: -28px;
+  width: 104px;
+  height: 76px;
+  z-index: 65;
+  pointer-events: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  --burst-rot: -15deg;
+  transform: rotate(var(--burst-rot)) scale(0.32);
+  transform-origin: center center;
+  transition: opacity 0.13s ease-out, transform 0.17s cubic-bezier(0.18, 1.42, 0.36, 1);
+  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.92));
+}
+
+.cube-burst-bubble--left {
+  right: -52px;
+  --burst-rot: -15deg;
+}
+
+.cube-burst-bubble--right {
+  left: -52px;
+  --burst-rot: 15deg;
+}
+
+.cube-gif-link.is-burst-visible .cube-burst-bubble {
+  opacity: 1;
+  transform: rotate(var(--burst-rot)) scale(1);
+}
+
+/* Suppress corporate "Click Me!" bubble while SUIT_PHANTOM hijacks the cube */
+.cube-gif-link.is-phantom-glitch .cube-burst-bubble {
+  opacity: 0 !important;
+  transform: rotate(var(--burst-rot)) scale(0.2) !important;
+  transition-duration: 0.06s;
+}
+
+.cube-burst-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cube-burst-bubble--right .cube-burst-svg {
+  transform: scaleX(-1);
+}
+
+.cube-burst-text {
+  position: relative;
+  z-index: 2;
+  font-family: 'Comic Sans MS', 'Arial Black', Impact, sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 1.02;
+  letter-spacing: 0.2px;
+  text-align: center;
+  color: #cc0000;
+  text-shadow:
+    -1px -1px 0 #ffffff,
+     1px -1px 0 #ffffff,
+    -1px  1px 0 #ffffff,
+     1px  1px 0 #ffffff,
+     0    2px 0 rgba(0, 0, 0, 0.35);
+  margin-top: -4px;
+}
+
+.cube-burst-bubble--left .cube-burst-text {
+  margin-left: 4px;
+}
+
+.cube-burst-bubble--right .cube-burst-text {
+  margin-right: 4px;
+}
+
+/* Randomized 2-Second SUIT_PHANTOM Signal Breach State */
+.cube-gif-link.is-phantom-glitch {
+  z-index: 55;
+}
+
+.cube-gif-link.is-phantom-glitch .cube-gif-header {
+  border-color: #33ff66;
+  box-shadow:
+    0 0 14px rgba(51, 255, 102, 0.95),
+    -3px 0 10px rgba(255, 20, 90, 0.85),
+    3px 0 10px rgba(0, 255, 255, 0.85);
+  animation: phantomCubeGlitchJitter 0.16s steps(2, end) infinite;
+}
+
+.cube-gif-link.is-phantom-glitch:hover .cube-gif-header {
+  border-color: #ff2266;
+  box-shadow:
+    0 0 22px rgba(255, 34, 102, 0.95),
+    0 0 14px rgba(51, 255, 102, 0.95),
+    0 6px 18px rgba(0, 0, 0, 0.85);
+  animation: phantomCubeGlitchHoverJitter 0.14s steps(2, end) infinite;
+}
+
+@keyframes phantomCubeGlitchJitter {
+  0%   { transform: translate(0, 0) scale(1.03); border-color: #33ff66; }
+  25%  { transform: translate(-2px, 1px) scale(1.04); border-color: #ff1e56; }
+  50%  { transform: translate(2px, -1px) scale(1.02); border-color: #00ffff; }
+  75%  { transform: translate(-1px, -1px) scale(1.05); border-color: #33ff66; }
+  100% { transform: translate(1px, 1px) scale(1.03); border-color: #ff1e56; }
+}
+
+@keyframes phantomCubeGlitchHoverJitter {
+  0%   { transform: translate(0, 0) scale(1.52); border-color: #ff2266; }
+  33%  { transform: translate(-2px, 1px) scale(1.54); border-color: #33ff66; }
+  66%  { transform: translate(2px, -1px) scale(1.50); border-color: #00ffff; }
+  100% { transform: translate(-1px, 1px) scale(1.52); border-color: #ff2266; }
+}
+
+@media (max-width: 720px) {
+  .cube-burst-bubble {
+    width: 84px;
+    height: 62px;
+    top: -22px;
+  }
+  .cube-burst-bubble--left {
+    right: -34px;
+  }
+  .cube-burst-bubble--right {
+    left: -34px;
+  }
+  .cube-burst-text {
+    font-size: 11px;
+  }
+}
+
 /* Thin Full-Width Free Ad-Supported Edition Promo Banner (under Header) */
 .free-ad-banner-cell {
   background: linear-gradient(90deg, #1b0036 0%, #091d42 35%, #072b3b 68%, #1b0036 100%);
