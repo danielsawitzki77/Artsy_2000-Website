@@ -1,7 +1,7 @@
 // ============================================================================
 // BUCK FIFTY HEADER HYPERCUBE EFFECTS:
 //  1) Synchronized diagonal comic starburst bubbles ("Click\nMe!") every 5s for 1s
-//  2) Randomized (~60s mean) 2-second SUIT_PHANTOM signal breach on one cube
+//  2) Randomized (~30s mean) 2-second SUIT_PHANTOM signal breach on one cube
 //     providing hidden access to the GPPCoSP Breach Trial.
 // ============================================================================
 (function () {
@@ -11,9 +11,9 @@
   var BURST_DURATION_MS = 1000;
 
   var GLITCH_DURATION_MS = 2000;
-  // Triangular-like randomized delay centered strictly at 60,000 ms (range 20s..100s, mean 60s)
-  var GLITCH_MIN_MS = 20000;
-  var GLITCH_MAX_MS = 100000;
+  // Triangular-like randomized delay centered strictly at 30,000 ms (range 10s..50s, mean 30s)
+  var GLITCH_MIN_MS = 10000;
+  var GLITCH_MAX_MS = 50000;
 
   var GLITCH_ASSET_SRC = 'assets/cube_phantom_glitch.gif';
   var GLITCH_TITLE = '0x12 // SIGNAL INTERCEPTED — CLICK TO BREACH';
@@ -34,7 +34,7 @@
   }
 
   function nextGlitchIntervalMs() {
-    // Average of two independent uniforms -> triangular distribution with exact mean 60,000 ms
+    // Average of two independent uniforms -> triangular distribution with exact mean 30,000 ms
     var u = (Math.random() + Math.random()) * 0.5;
     return Math.round(GLITCH_MIN_MS + u * (GLITCH_MAX_MS - GLITCH_MIN_MS));
   }
@@ -161,7 +161,7 @@
     burstIntervalTimer = setInterval(triggerBurstNow, BURST_INTERVAL_MS);
 
     // ------------------------------------------------------------------------
-    // 2. Randomized ~60s Average, 2-Second SUIT_PHANTOM Glitch on One Cube
+    // 2. Randomized ~30s Average, 2-Second SUIT_PHANTOM Glitch on One Cube
     // ------------------------------------------------------------------------
     var glitchNextTimer = null;
     var glitchEndTimer = null;
@@ -196,7 +196,7 @@
       }
       var waitMs = typeof delayOverrideMs === 'number'
         ? delayOverrideMs
-        : Math.max(18000, nextGlitchIntervalMs() - GLITCH_DURATION_MS);
+        : Math.max(8000, nextGlitchIntervalMs() - GLITCH_DURATION_MS);
 
       glitchNextTimer = setTimeout(function () {
         glitchNextTimer = null;
@@ -235,7 +235,7 @@
       }, GLITCH_DURATION_MS);
     }
 
-    // First glitch scheduled with exact 60s randomized average from load
+    // First glitch scheduled with exact 30s randomized average from load
     scheduleNextGlitch(nextGlitchIntervalMs());
 
     // Prevent stale glitches/bubbles if user backgrounds tab or restores via browser Back (bfcache)
