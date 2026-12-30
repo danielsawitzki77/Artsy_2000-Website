@@ -1,7 +1,7 @@
 // ============================================================================
 // BUCK FIFTY HEADER HYPERCUBE EFFECTS:
 //  1) Synchronized diagonal comic starburst bubbles ("Click\nMe!") every 5s for 1s
-//  2) Randomized (~30s mean) 2-second SUIT_PHANTOM signal breach on one cube
+//  2) Randomized (~30s mean) 3-second SUIT_PHANTOM signal breach on one cube
 //     providing hidden access to the GPPCoSP Breach Trial.
 // ============================================================================
 (function () {
@@ -10,7 +10,7 @@
   var BURST_INTERVAL_MS = 5000;
   var BURST_DURATION_MS = 1000;
 
-  var GLITCH_DURATION_MS = 2000;
+  var GLITCH_DURATION_MS = 3000;
   // Triangular-like randomized delay centered strictly at 30,000 ms (range 10s..50s, mean 30s)
   var GLITCH_MIN_MS = 10000;
   var GLITCH_MAX_MS = 50000;
@@ -59,7 +59,7 @@
         '<polygon points="' +
           '62,3 73,17 90,7 91,23 112,18 102,34 118,45 101,53 112,69 90,65 ' +
           '86,82 70,70 55,83 47,68 9,83 28,58 7,49 25,39 12,22 33,24 34,8 50,18' +
-        '" fill="url(#' + gradId + ')" stroke="#000000" stroke-width="3.4" stroke-linejoin="miter"/>' +
+        '" fill="url(#' + gradId + ')" stroke="#000000" stroke-width="2.8" stroke-linejoin="miter"/>' +
       '</svg>' +
       '<span class="cube-burst-text">Click<br>Me!</span>';
 
@@ -161,7 +161,7 @@
     burstIntervalTimer = setInterval(triggerBurstNow, BURST_INTERVAL_MS);
 
     // ------------------------------------------------------------------------
-    // 2. Randomized ~30s Average, 2-Second SUIT_PHANTOM Glitch on One Cube
+    // 2. Randomized ~30s Average, 3-Second SUIT_PHANTOM Glitch on One Cube
     // ------------------------------------------------------------------------
     var glitchNextTimer = null;
     var glitchEndTimer = null;
@@ -196,7 +196,7 @@
       }
       var waitMs = typeof delayOverrideMs === 'number'
         ? delayOverrideMs
-        : Math.max(8000, nextGlitchIntervalMs() - GLITCH_DURATION_MS);
+        : Math.max(7000, nextGlitchIntervalMs() - GLITCH_DURATION_MS);
 
       glitchNextTimer = setTimeout(function () {
         glitchNextTimer = null;

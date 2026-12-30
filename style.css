@@ -192,9 +192,9 @@ a:hover {
 /* Diagonal 90s Comic-Style Burst Bubble ("Click\nMe!") on Header Hypercubes */
 .cube-burst-bubble {
   position: absolute;
-  top: -28px;
-  width: 104px;
-  height: 76px;
+  top: -16px;
+  width: 68px;
+  height: 50px;
   z-index: 65;
   pointer-events: none;
   user-select: none;
@@ -202,25 +202,25 @@ a:hover {
   align-items: center;
   justify-content: center;
   opacity: 0;
-  --burst-rot: -15deg;
+  --burst-rot: -13deg;
   transform: rotate(var(--burst-rot)) scale(0.32);
   transform-origin: center center;
-  transition: opacity 0.13s ease-out, transform 0.17s cubic-bezier(0.18, 1.42, 0.36, 1);
-  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.92));
+  transition: opacity 0.13s ease-out, transform 0.17s cubic-bezier(0.18, 1.38, 0.36, 1);
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.78));
 }
 
 .cube-burst-bubble--left {
-  right: -52px;
-  --burst-rot: -15deg;
+  right: -30px;
+  --burst-rot: -13deg;
 }
 
 .cube-burst-bubble--right {
-  left: -52px;
-  --burst-rot: 15deg;
+  left: -30px;
+  --burst-rot: 13deg;
 }
 
 .cube-gif-link.is-burst-visible .cube-burst-bubble {
-  opacity: 1;
+  opacity: 0.94;
   transform: rotate(var(--burst-rot)) scale(1);
 }
 
@@ -248,26 +248,25 @@ a:hover {
   z-index: 2;
   font-family: 'Comic Sans MS', 'Arial Black', Impact, sans-serif;
   font-weight: 900;
-  font-size: 14px;
-  line-height: 1.02;
-  letter-spacing: 0.2px;
+  font-size: 10px;
+  line-height: 0.98;
+  letter-spacing: 0.1px;
   text-align: center;
-  color: #cc0000;
+  color: #bb0000;
   text-shadow:
     -1px -1px 0 #ffffff,
      1px -1px 0 #ffffff,
     -1px  1px 0 #ffffff,
-     1px  1px 0 #ffffff,
-     0    2px 0 rgba(0, 0, 0, 0.35);
-  margin-top: -4px;
+     1px  1px 0 #ffffff;
+  margin-top: -2px;
 }
 
 .cube-burst-bubble--left .cube-burst-text {
-  margin-left: 4px;
+  margin-left: 3px;
 }
 
 .cube-burst-bubble--right .cube-burst-text {
-  margin-right: 4px;
+  margin-right: 3px;
 }
 
 /* Randomized 2-Second SUIT_PHANTOM Signal Breach State */
@@ -310,18 +309,18 @@ a:hover {
 
 @media (max-width: 720px) {
   .cube-burst-bubble {
-    width: 84px;
-    height: 62px;
-    top: -22px;
+    width: 56px;
+    height: 42px;
+    top: -13px;
   }
   .cube-burst-bubble--left {
-    right: -34px;
+    right: -22px;
   }
   .cube-burst-bubble--right {
-    left: -34px;
+    left: -22px;
   }
   .cube-burst-text {
-    font-size: 11px;
+    font-size: 9px;
   }
 }
 
