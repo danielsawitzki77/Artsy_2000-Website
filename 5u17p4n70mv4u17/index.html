@@ -10,6 +10,8 @@
   <div id="app">
     <canvas id="gl-canvas"></canvas>
     <div class="cyber-bezel" aria-hidden="true"></div>
+    <svg id="hover-callout-svg" class="hover-callout-svg" aria-hidden="true"></svg>
+    <div id="hover-callout-layer" class="hover-callout-layer" aria-hidden="true"></div>
 
     <!-- =================================================================== -->
     <!-- 2-PHASE (3 + 3) SUIT_PHANTOM BREACH GAUNTLET BRIEFING OVERLAY       -->
@@ -231,6 +233,7 @@
         <button id="btn-pass" class="hud-btn hud-btn-accent" title="Do nothing this turn (Space)">Pass</button>
         <button id="btn-undo" class="hud-btn" title="Undo last move (Z)">Undo</button>
         <button id="btn-objectives" class="hud-btn hud-btn-warn" title="View Stage Objectives &amp; Briefing (O)">Objectives</button>
+        <button id="btn-highlight-moves" class="hud-btn hud-btn-toggle hud-btn-switch" aria-pressed="false" title="Highlight selectable moves (V) — turns off automatically next turn"><span class="toggle-led" aria-hidden="true"></span>Moves</button>
         <button id="btn-radii" class="hud-btn hud-btn-toggle" title="Show Power-Voronoi influence radii (I)">Radii</button>
         <button id="btn-caps" class="hud-btn hud-btn-toggle" title="Show unit/max capacity in triangles (C)">Max</button>
         <button id="btn-retry" class="hud-btn" title="Restart this stage from Turn 1 (R)">Retry</button>
@@ -602,12 +605,13 @@
             <li><strong>Phase I (Stages 1–3 → KEY #1):</strong> Beat 3 introductory 1v1 trials in a row — <em>Key Capitals</em> (Node Dominion), <em>Harvest Muster</em> (Supreme Might), and <em>Border Skirmish</em> (Territory Sweep) — to unlock live 5-minute UTC <strong>KEY #1</strong> (Artsy_2000 Rec Room Shortcut).</li>
             <li><strong>Phase II (Stages 4–6 → KEY #2):</strong> Unlocks immediately after Phase I! Sweep 3 escalated multi-rival modes consecutively — <em>Dawn Cavalry Charge</em> (Lightning Blitz · 1v2), <em>Battle-Moon Crown</em> (Crown of Power · 1v2, hold the golden Apex Location for 3 turns), and <em>Sanction Siege</em> (Iron Siege · 5×5 1v3, survive 10 turns) — to unlock live 5-minute UTC <strong>KEY #2</strong> (Ultimate Road to Freedom in Artsy_2000). Failing in Phase II resets only to Stage 4; Key #1 stays vaulted.</li>
             <li><strong>Power-Voronoi Map:</strong> Each location has an <em>Influence</em> radius (shaping its cell &amp; capacity) and a <em>Production</em> value (visualized by node size). Brighter triangle color = higher unit density.</li>
-            <li><strong>Moves, Friendly Reinforce &amp; Evening Out:</strong> Click (or drag from) one of your triangles in 2D view to send units across its shared Voronoi edge, or press <strong>Pass</strong> (<code>Space</code>). When both sides of a shared border belong to you, hover whichever side you want to transfer from (emerald arrow) — surplus units above the neighbor cell's capacity stay safely in place with zero loss. After each move: (1) same-color neighbors equalize, (2) opposing neighbors clash (majority wins, difference stays), and (3) same-color neighbors equalize again.</li>
+            <li><strong>Moves, Two-Step Confirmation &amp; Evening Out:</strong> Click (or drag from) one of your triangles in 2D view to preview post-move unit counts on both participating triangles, then <strong>click the target triangle</strong> to confirm (or <strong>right-click / click outside both</strong> to reset), or press <strong>Pass</strong> (<code>Space</code>). Toggle <strong>Moves</strong> (<code>V</code>) anytime to highlight all selectable moves for the current turn (auto-resets next turn). When both sides of a shared border belong to you, hover whichever side you want to transfer from (emerald arrow) — surplus units above the neighbor cell's capacity stay safely in place with zero loss. After each move: (1) same-color neighbors equalize, (2) opposing neighbors clash (majority wins, difference stays), and (3) same-color neighbors equalize again.</li>
             <li><strong>Fill-Scaled Production:</strong> At the end of each round, fuller triangles grow faster: <code>nodeProd × areaShare × (units / maxOcc) × prodScale</code>.</li>
             <li><strong>3D Inspection View:</strong> Hold <strong>Right Mouse Button</strong> and drag anytime (even during AI turns) to tilt &amp; rotate into an elevated 3D influence view; scroll <strong>Mouse Wheel</strong> to zoom in 3D; <strong>Left-Click</strong> anywhere to snap back to full-screen 2D.</li>
           </ul>
           <div class="help-keys">
-            <span><kbd>Click / Drag</kbd> Move units (2D)</span>
+            <span><kbd>Click / Drag</kbd> Stage &amp; Confirm Move (2D)</span>
+            <span><kbd>V</kbd> Highlight Moves</span>
             <span><kbd>RMB Drag</kbd> Tilt &amp; Rotate 3D</span>
             <span><kbd>Wheel</kbd> Zoom (3D View)</span>
             <span><kbd>LMB Click</kbd> Full-Screen 2D</span>
