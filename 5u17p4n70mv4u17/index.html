@@ -163,11 +163,11 @@
         <span class="ingame-title-rule" aria-hidden="true"></span>
         <div class="ingame-title-center">
           <div class="ingame-title-badge-wide" title="SUIT_PHANTOM // GPPCoSP Breach Trial">
-            <img class="phantom-emblem-wide-img" alt="SUIT_PHANTOM Crest" />
+            <img class="phantom-emblem-img" alt="SUIT_PHANTOM Crest" />
           </div>
           <span class="ingame-title-text">GEOPOLITICAL PLANET CASTLES OF SUPREME POWER <span class="ingame-title-code">- GPPCoSP</span></span>
           <div class="ingame-title-badge-wide" title="SUIT_PHANTOM // GPPCoSP Breach Trial">
-            <img class="phantom-emblem-wide-img" alt="SUIT_PHANTOM Crest" />
+            <img class="phantom-emblem-img" alt="SUIT_PHANTOM Crest" />
           </div>
         </div>
         <span class="ingame-title-rule" aria-hidden="true"></span>
@@ -236,7 +236,6 @@
       <div class="hud-actions">
         <button id="btn-undo" class="hud-btn" title="Undo last move (Z)">Undo</button>
         <button id="btn-objectives" class="hud-btn hud-btn-warn" title="View Stage Objectives &amp; Briefing (O)">Objectives</button>
-        <button id="btn-highlight-moves" class="hud-btn hud-btn-toggle" aria-pressed="false" title="Highlight selectable moves (V) — persists across turns">Moves</button>
         <button id="btn-radii" class="hud-btn hud-btn-toggle" title="Show Realm influence radii (I)">Radii</button>
         <button id="btn-caps" class="hud-btn hud-btn-toggle" title="Show unit/max capacity in districts (C)">Max</button>
         <button id="btn-retry" class="hud-btn" title="Restart this stage from Turn 1 (R)">Retry</button>
@@ -607,14 +606,13 @@
           <ul>
             <li><strong>Phase I (Stages 1–3 → KEY #1):</strong> Beat 3 introductory 1v1 trials in a row — <em>Key Capitals</em> (Realm Dominion), <em>Harvest Muster</em> (Supreme Might), and <em>Border Skirmish</em> (Territory Sweep) — to unlock live 5-minute UTC <strong>KEY #1</strong> (Artsy_2000 Rec Room Shortcut).</li>
             <li><strong>Phase II (Stages 4–6 → KEY #2):</strong> Unlocks immediately after Phase I! Sweep 3 escalated multi-rival modes consecutively — <em>Dawn Cavalry Charge</em> (Lightning Blitz · 1v2), <em>Battle-Moon Crown</em> (Crown of Power · 1v2, hold the golden Apex Realm for 3 turns), and <em>Sanction Siege</em> (Iron Siege · 5×5 1v3, survive 10 turns) — to unlock live 5-minute UTC <strong>KEY #2</strong> (Ultimate Road to Freedom in Artsy_2000). Failing in Phase II resets only to Stage 4; Key #1 stays vaulted.</li>
-            <li><strong>Realms &amp; Districts Map:</strong> Each realm has an <em>Influence</em> radius (shaping its realm &amp; capacity) and a <em>Production</em> value (visualized by realm icon size). Each realm is split into pie-slice <strong>districts</strong> — brighter district color = higher unit density.</li>
-            <li><strong>Strikes, Two-Step Confirmation &amp; Evening Out:</strong> Click (or drag from) one of your districts in 2D view to preview post-strike unit counts on both participating districts, then <strong>click the target district</strong> (<em>Confirm Strike</em>) to launch — or click anywhere else / right-click (<em>Cancel Strike</em>) to abort — or press <strong>Skip Turn</strong> (<code>Space</code>). Toggle <strong>Moves</strong> (<code>V</code>) anytime to highlight all selectable districts on your turns (toggle persists across turns and sessions). When both sides of a shared realm border belong to you, hover whichever side you want to transfer from (emerald arrow) — surplus units above the neighboring realm's capacity stay safely in place with zero loss. After each move: (1) same-color neighboring districts within a realm equalize, (2) opposing districts within a realm clash (majority wins, difference stays), and (3) same-color districts equalize again.</li>
+            <li><strong>Realms &amp; Districts Map:</strong> Each realm has an <em>Influence</em> radius (shaping its realm &amp; capacity) and a <em>Production</em> value (visualized by realm icon size). Hover a realm's center icon to inspect the whole <strong>realm</strong>, or inspect any pie-slice <strong>district</strong> — brighter district color = higher unit density.</li>
+            <li><strong>Strikes, Two-Step Confirmation &amp; Evening Out:</strong> Available moves are subtly highlighted with translucent arrows whenever it is your turn. Click (or drag from) a valid source district — or directly click a target district with a unique attacker — to preview post-strike unit counts on both participating districts, then <strong>click the target district</strong> (<em>Confirm Strike</em>) to launch — or click anywhere else / right-click (<em>Cancel Strike</em>) to abort — or press <strong>Skip Turn</strong> (<code>Space</code>). When both sides of a shared realm border belong to you, hover whichever side you want to transfer from — surplus units above the neighboring realm's capacity stay safely in place with zero loss. After each move: (1) same-color neighboring districts within a realm equalize, (2) opposing districts within a realm clash (majority wins, difference stays), and (3) same-color districts equalize again.</li>
             <li><strong>Fill-Scaled Production:</strong> At the end of each round, fuller districts grow faster: <code>realmProd × areaShare × (units / maxCap) × prodScale</code>.</li>
             <li><strong>3D Inspection View:</strong> Hold <strong>Right Mouse Button</strong> and drag anytime (even during AI turns) to tilt &amp; rotate into an elevated 3D influence view; scroll <strong>Mouse Wheel</strong> to zoom in 3D; <strong>Left-Click</strong> anywhere to snap back to full-screen 2D.</li>
           </ul>
           <div class="help-keys">
             <span><kbd>Click / Drag</kbd> Stage &amp; Confirm Strike (2D)</span>
-            <span><kbd>V</kbd> Highlight Moves</span>
             <span><kbd>RMB Drag</kbd> Tilt &amp; Rotate 3D</span>
             <span><kbd>Wheel</kbd> Zoom (3D View)</span>
             <span><kbd>LMB Click</kbd> Full-Screen 2D</span>
