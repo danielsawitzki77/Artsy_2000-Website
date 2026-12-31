@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Geopolitical Planet Castles of Supreme Power - GPPCoSP // SUIT_PHANTOM Breach Trial</title>
+  <title>SUIT_PHANTOM</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="gauntlet-edition">
@@ -229,13 +229,16 @@
         </div>
       </div>
 
+      <div class="hud-skip-slot" id="hud-skip-slot">
+        <button id="btn-pass" class="hud-btn hud-btn-skip" title="Skip your turn without moving (Space)">Skip Turn</button>
+      </div>
+
       <div class="hud-actions">
-        <button id="btn-pass" class="hud-btn hud-btn-accent" title="Do nothing this turn (Space)">Pass</button>
         <button id="btn-undo" class="hud-btn" title="Undo last move (Z)">Undo</button>
         <button id="btn-objectives" class="hud-btn hud-btn-warn" title="View Stage Objectives &amp; Briefing (O)">Objectives</button>
-        <button id="btn-highlight-moves" class="hud-btn hud-btn-toggle hud-btn-switch" aria-pressed="false" title="Highlight selectable moves (V) — turns off automatically next turn"><span class="toggle-led" aria-hidden="true"></span>Moves</button>
-        <button id="btn-radii" class="hud-btn hud-btn-toggle" title="Show Power-Voronoi influence radii (I)">Radii</button>
-        <button id="btn-caps" class="hud-btn hud-btn-toggle" title="Show unit/max capacity in triangles (C)">Max</button>
+        <button id="btn-highlight-moves" class="hud-btn hud-btn-toggle" aria-pressed="false" title="Highlight selectable moves (V) — persists across turns">Moves</button>
+        <button id="btn-radii" class="hud-btn hud-btn-toggle" title="Show Realm influence radii (I)">Radii</button>
+        <button id="btn-caps" class="hud-btn hud-btn-toggle" title="Show unit/max capacity in districts (C)">Max</button>
         <button id="btn-retry" class="hud-btn" title="Restart this stage from Turn 1 (R)">Retry</button>
         <button id="btn-audio" class="hud-btn hud-btn-toggle" title="Toggle background score (M)">♪</button>
         <button id="btn-help" class="hud-btn" title="Manual — Rules &amp; Controls (H)">Manual</button>
@@ -277,7 +280,7 @@
         </div>
 
         <div id="inspector-pill" class="hud-panel inspector-pill">
-          <span id="inspector-text">Hover a triangle to inspect · Click one of your triangles to move all units across its Voronoi edge</span>
+          <span id="inspector-text">Hover a district to inspect · Click one of your districts to strike across its realm border</span>
         </div>
       </div>
     </footer>
@@ -323,7 +326,7 @@
             <strong id="sr-units">0</strong>
           </div>
           <div class="sr-metric">
-            <span>Locations</span>
+            <span>Realms</span>
             <strong id="sr-nodes">0</strong>
           </div>
         </div>
@@ -456,11 +459,11 @@
               <strong id="detail-stat-share">0%</strong>
             </div>
             <div class="detail-stat">
-              <span>Triangles</span>
+              <span>Districts</span>
               <strong id="detail-stat-tris">0</strong>
             </div>
             <div class="detail-stat">
-              <span>Locations Held</span>
+              <span>Realms Held</span>
               <strong id="detail-stat-planets">0</strong>
             </div>
             <div class="detail-stat">
@@ -602,20 +605,20 @@
         </div>
         <div class="help-body">
           <ul>
-            <li><strong>Phase I (Stages 1–3 → KEY #1):</strong> Beat 3 introductory 1v1 trials in a row — <em>Key Capitals</em> (Node Dominion), <em>Harvest Muster</em> (Supreme Might), and <em>Border Skirmish</em> (Territory Sweep) — to unlock live 5-minute UTC <strong>KEY #1</strong> (Artsy_2000 Rec Room Shortcut).</li>
-            <li><strong>Phase II (Stages 4–6 → KEY #2):</strong> Unlocks immediately after Phase I! Sweep 3 escalated multi-rival modes consecutively — <em>Dawn Cavalry Charge</em> (Lightning Blitz · 1v2), <em>Battle-Moon Crown</em> (Crown of Power · 1v2, hold the golden Apex Location for 3 turns), and <em>Sanction Siege</em> (Iron Siege · 5×5 1v3, survive 10 turns) — to unlock live 5-minute UTC <strong>KEY #2</strong> (Ultimate Road to Freedom in Artsy_2000). Failing in Phase II resets only to Stage 4; Key #1 stays vaulted.</li>
-            <li><strong>Power-Voronoi Map:</strong> Each location has an <em>Influence</em> radius (shaping its cell &amp; capacity) and a <em>Production</em> value (visualized by node size). Brighter triangle color = higher unit density.</li>
-            <li><strong>Moves, Two-Step Confirmation &amp; Evening Out:</strong> Click (or drag from) one of your triangles in 2D view to preview post-move unit counts on both participating triangles, then <strong>click the target triangle</strong> to confirm (or <strong>right-click / click outside both</strong> to reset), or press <strong>Pass</strong> (<code>Space</code>). Toggle <strong>Moves</strong> (<code>V</code>) anytime to highlight all selectable moves for the current turn (auto-resets next turn). When both sides of a shared border belong to you, hover whichever side you want to transfer from (emerald arrow) — surplus units above the neighbor cell's capacity stay safely in place with zero loss. After each move: (1) same-color neighbors equalize, (2) opposing neighbors clash (majority wins, difference stays), and (3) same-color neighbors equalize again.</li>
-            <li><strong>Fill-Scaled Production:</strong> At the end of each round, fuller triangles grow faster: <code>nodeProd × areaShare × (units / maxOcc) × prodScale</code>.</li>
+            <li><strong>Phase I (Stages 1–3 → KEY #1):</strong> Beat 3 introductory 1v1 trials in a row — <em>Key Capitals</em> (Realm Dominion), <em>Harvest Muster</em> (Supreme Might), and <em>Border Skirmish</em> (Territory Sweep) — to unlock live 5-minute UTC <strong>KEY #1</strong> (Artsy_2000 Rec Room Shortcut).</li>
+            <li><strong>Phase II (Stages 4–6 → KEY #2):</strong> Unlocks immediately after Phase I! Sweep 3 escalated multi-rival modes consecutively — <em>Dawn Cavalry Charge</em> (Lightning Blitz · 1v2), <em>Battle-Moon Crown</em> (Crown of Power · 1v2, hold the golden Apex Realm for 3 turns), and <em>Sanction Siege</em> (Iron Siege · 5×5 1v3, survive 10 turns) — to unlock live 5-minute UTC <strong>KEY #2</strong> (Ultimate Road to Freedom in Artsy_2000). Failing in Phase II resets only to Stage 4; Key #1 stays vaulted.</li>
+            <li><strong>Realms &amp; Districts Map:</strong> Each realm has an <em>Influence</em> radius (shaping its realm &amp; capacity) and a <em>Production</em> value (visualized by realm icon size). Each realm is split into pie-slice <strong>districts</strong> — brighter district color = higher unit density.</li>
+            <li><strong>Strikes, Two-Step Confirmation &amp; Evening Out:</strong> Click (or drag from) one of your districts in 2D view to preview post-strike unit counts on both participating districts, then <strong>click the target district</strong> (<em>Confirm Strike</em>) to launch — or click anywhere else / right-click (<em>Cancel Strike</em>) to abort — or press <strong>Skip Turn</strong> (<code>Space</code>). Toggle <strong>Moves</strong> (<code>V</code>) anytime to highlight all selectable districts on your turns (toggle persists across turns and sessions). When both sides of a shared realm border belong to you, hover whichever side you want to transfer from (emerald arrow) — surplus units above the neighboring realm's capacity stay safely in place with zero loss. After each move: (1) same-color neighboring districts within a realm equalize, (2) opposing districts within a realm clash (majority wins, difference stays), and (3) same-color districts equalize again.</li>
+            <li><strong>Fill-Scaled Production:</strong> At the end of each round, fuller districts grow faster: <code>realmProd × areaShare × (units / maxCap) × prodScale</code>.</li>
             <li><strong>3D Inspection View:</strong> Hold <strong>Right Mouse Button</strong> and drag anytime (even during AI turns) to tilt &amp; rotate into an elevated 3D influence view; scroll <strong>Mouse Wheel</strong> to zoom in 3D; <strong>Left-Click</strong> anywhere to snap back to full-screen 2D.</li>
           </ul>
           <div class="help-keys">
-            <span><kbd>Click / Drag</kbd> Stage &amp; Confirm Move (2D)</span>
+            <span><kbd>Click / Drag</kbd> Stage &amp; Confirm Strike (2D)</span>
             <span><kbd>V</kbd> Highlight Moves</span>
             <span><kbd>RMB Drag</kbd> Tilt &amp; Rotate 3D</span>
             <span><kbd>Wheel</kbd> Zoom (3D View)</span>
             <span><kbd>LMB Click</kbd> Full-Screen 2D</span>
-            <span><kbd>Space</kbd> Pass</span>
+            <span><kbd>Space</kbd> Skip Turn</span>
             <span><kbd>P</kbd> Pause / Play</span>
             <span><kbd>1</kbd>–<kbd>5</kbd> Speed</span>
             <span><kbd>O</kbd> Objectives</span>

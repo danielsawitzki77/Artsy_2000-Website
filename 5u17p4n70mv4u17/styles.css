@@ -978,11 +978,7 @@ input[type="range"] {
   border-color: rgba(244, 63, 94, 0.72);
 }
 
-.hud-btn-toggle.active {
-  background: rgba(56, 189, 248, 0.28);
-  border-color: rgba(56, 189, 248, 0.75);
-  color: #ffffff;
-}
+/* Unified toggle buttons use .hud-btn-toggle with left green LED dot (defined below) */
 
 /* ========================================================================= */
 /* BOTTOM HUD: FACTION BUTTON STRIP + PHASE / PLAYBACK / INSPECTOR           */
@@ -2495,11 +2491,11 @@ kbd {
   justify-content: flex-end;
 }
 
-/* When all 3 elements do not fit on one line: keep left + action buttons on Row 1
-   (buttons aligned right) and move the mouse legend centered onto Row 2 below. */
+/* When all elements do not fit on one line: keep left + centered Skip Turn + right action
+   buttons on Row 1, and move the mouse legend centered onto Row 2 below. */
 .hud-controls-row.legend-wrapped {
   display: grid;
-  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  grid-template-columns: minmax(0, auto) minmax(max-content, 1fr) minmax(0, auto);
   align-items: center;
   row-gap: 6px;
   column-gap: 10px;
@@ -2511,8 +2507,15 @@ kbd {
   flex-wrap: wrap;
 }
 
-.hud-controls-row.legend-wrapped .hud-actions {
+.hud-controls-row.legend-wrapped .hud-skip-slot {
   grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  padding: 0 6px;
+}
+
+.hud-controls-row.legend-wrapped .hud-actions {
+  grid-column: 3;
   grid-row: 1;
   justify-self: end;
   justify-content: flex-end;
@@ -2936,9 +2939,8 @@ kbd {
 
 /* Active / Accent — Monochrome Two-Tone Emerald Diagonal Micro-Hatch */
 .hud-btn-accent,
-.hud-btn-toggle.active,
 .seg-btn.active,
-.mini-btn.active,
+.mini-btn.active:not(.timer-toggle-btn),
 .faction-mode button.active-hum {
   background: var(--tex-emerald);
   border-color: var(--accent);
@@ -2946,8 +2948,7 @@ kbd {
   box-shadow: inset 0 1px 0 rgba(167, 255, 224, 0.18);
 }
 
-.hud-btn-accent:hover:not(:disabled),
-.hud-btn-toggle.active:hover:not(:disabled) {
+.hud-btn-accent:hover:not(:disabled) {
   background: var(--tex-emerald-hi);
   border-color: #6ef9c4;
 }
@@ -3100,6 +3101,33 @@ input[type="range"] {
 
 .faction-bar-btn:hover {
   background: #122220;
+}
+
+.faction-bar-btn.active {
+  background: color-mix(in srgb, var(--player-color) 32%, #0a1413);
+  border-color: var(--player-color);
+  border-left-width: 4px;
+  color: #ffffff;
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--player-color) 65%, transparent),
+    inset 0 0 10px color-mix(in srgb, var(--player-color) 30%, transparent);
+}
+
+.faction-bar-btn.active.is-acting {
+  animation: fbar-turn-pulse 1.05s ease-in-out infinite;
+}
+
+@keyframes fbar-turn-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 14px color-mix(in srgb, var(--player-color) 60%, transparent),
+      inset 0 0 10px color-mix(in srgb, var(--player-color) 28%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 24px color-mix(in srgb, var(--player-color) 92%, transparent),
+      inset 0 0 16px color-mix(in srgb, var(--player-color) 46%, transparent);
+  }
 }
 
 /* Segmented Hardware LED Gauge (straight from the 3MP1RE monitor bezel) */
@@ -3596,7 +3624,90 @@ input[type="range"] {
 }
 
 .help-card {
-  max-width: 780px;
+  max-width: calc(100vw - 32px);
+  width: min(980px, calc(100vw - 32px));
+}
+
+.help-card .modal-header {
+  gap: 14px;
+}
+
+.help-card.help-two-col {
+  padding: 16px 24px;
+}
+
+.help-card.help-two-col .phantom-dialog-bar-tight {
+  margin-bottom: 10px;
+  padding: 8px 12px;
+}
+
+.help-card.help-two-col .modal-header {
+  margin-bottom: 10px;
+}
+
+.help-card.help-two-col .help-body {
+  line-height: 1.5;
+}
+
+.help-card.help-two-col .help-body ul {
+  columns: 2;
+  column-gap: 38px;
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+
+.help-card.help-two-col .help-body li {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 8px;
+}
+
+.help-card.help-two-col .help-keys {
+  padding: 9px 12px;
+  gap: 8px 14px;
+}
+
+.help-card.help-compact {
+  padding: 12px 20px;
+}
+
+.help-card.help-compact .phantom-dialog-bar .phantom-portrait-frame {
+  width: 72px;
+  height: 84px;
+}
+
+.help-card.help-compact .phantom-dialog-bar-tight {
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  gap: 12px;
+}
+
+.help-card.help-compact .phantom-dialog-quote {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.help-card.help-compact .modal-header {
+  margin-bottom: 8px;
+}
+
+.help-card.help-compact .modal-header h2 {
+  font-size: 18px;
+}
+
+.help-card.help-compact .help-body {
+  font-size: 13.5px;
+  line-height: 1.44;
+}
+
+.help-card.help-compact .help-body li {
+  margin-bottom: 6px;
+}
+
+.help-card.help-compact .help-keys {
+  font-size: 12px;
+  padding: 7px 10px;
+  gap: 6px 12px;
 }
 
 .confirm-card {
@@ -3742,8 +3853,8 @@ kbd {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 5px 8px;
+  gap: 1px;
+  padding: 2px 8px;
   overflow: hidden;
   pointer-events: auto;
 }
@@ -3756,6 +3867,7 @@ kbd {
   justify-content: center;
   gap: 6px;
   width: 100%;
+  padding: 4px 2px;
   overflow: hidden;
 }
 
@@ -3795,6 +3907,7 @@ kbd {
 }
 
 .bottom-controls-row.inspector-wrapped .inspector-pill {
+  display: block;
   flex: 0 1 auto;
   align-self: flex-end;
   max-width: 100%;
@@ -3807,43 +3920,67 @@ kbd {
 }
 
 /* ========================================================================= */
-/* HARDWARE TOGGLE SWITCH BUTTON (Highlight Available Moves)                 */
+/* UNIFIED ENABLED HARDWARE TOGGLE BUTTONS (GREEN LED DOT ON LEFT)           */
+/* Applies consistently to ALL toggle buttons across every edition & flavor: */
+/* Moves, Radii, Max, Sound (in-game & start menu), and Turn Timer ON/OFF.   */
 /* ========================================================================= */
-.hud-btn-switch {
+.hud-btn-toggle,
+.timer-toggle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 7px;
   padding: 0 10px 0 8px;
-  border-color: #46575a;
-  background: #131b1d;
-  color: #9ec8bc;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.72);
+  border-radius: 1px;
+  border: 1px solid #56686c;
+  background: var(--tex-btn-steel);
+  color: #e2f5ef;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  transition: background 0.12s, border-color 0.12s, color 0.12s, box-shadow 0.12s;
 }
 
-.hud-btn-switch .toggle-led {
+.hud-btn-toggle::before,
+.timer-toggle-btn::before {
+  content: "";
   width: 8px;
   height: 8px;
-  border-radius: 1px;
-  background: #273836;
-  border: 1px solid #48605d;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
-  transition: background 0.14s, border-color 0.14s, box-shadow 0.14s;
+  border-radius: 50%;
   flex-shrink: 0;
+  background: #162622;
+  border: 1px solid #44645c;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85);
+  transition: background 0.14s, border-color 0.14s, box-shadow 0.14s;
 }
 
-.hud-btn-switch.active {
-  background: var(--tex-emerald-hi);
-  border-color: #3ef2b2;
-  color: #effff9;
+.hud-btn-toggle:hover:not(:disabled),
+.timer-toggle-btn:hover:not(:disabled) {
+  background: var(--tex-btn-steel-hi);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.hud-btn-toggle.active,
+.timer-toggle-btn.active {
+  background: var(--tex-btn-steel);
+  border-color: rgba(44, 232, 162, 0.68);
+  color: #f4fffb;
+  box-shadow: inset 0 1px 0 rgba(190, 255, 232, 0.14);
+}
+
+.hud-btn-toggle.active:hover:not(:disabled),
+.timer-toggle-btn.active:hover:not(:disabled) {
+  background: var(--tex-btn-steel-hi);
+  border-color: #5efac0;
+  color: #ffffff;
+}
+
+.hud-btn-toggle.active::before,
+.timer-toggle-btn.active::before {
+  background: #36ff9a;
+  border-color: #d6ffea;
   box-shadow:
-    inset 0 1px 0 rgba(190, 255, 232, 0.28),
-    0 0 12px rgba(44, 232, 162, 0.38);
-}
-
-.hud-btn-switch.active .toggle-led {
-  background: #4effbe;
-  border-color: #d8fff1;
-  box-shadow: 0 0 8px rgba(44, 232, 162, 0.95);
+    0 0 8px rgba(44, 232, 162, 0.98),
+    0 0 3px #ffffff;
 }
 
 /* ========================================================================= */
@@ -3856,20 +3993,10 @@ kbd {
 }
 
 .timer-toggle-btn {
-  min-width: 44px;
+  min-width: 56px;
   font-family: var(--mono);
   font-weight: 800;
   text-transform: uppercase;
-  background: #131b1d;
-  border-color: #46575a;
-  color: #8ab4a8;
-}
-
-.timer-toggle-btn.active {
-  background: var(--tex-emerald);
-  border-color: var(--accent);
-  color: #ebfff7;
-  box-shadow: 0 0 8px rgba(44, 232, 162, 0.28);
 }
 
 .timer-row input[type="range"]:disabled {
@@ -3946,24 +4073,24 @@ kbd {
 
 .hover-callout-card {
   position: fixed;
-  width: 268px;
-  min-height: 196px;
-  padding: 11px 13px;
+  width: 322px;
+  min-height: 204px;
+  padding: 12px 14px;
   border-radius: 1px;
   background:
     repeating-linear-gradient(
       0deg,
-      rgba(44, 232, 162, 0.025) 0px,
-      rgba(44, 232, 162, 0.025) 1px,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
       transparent 1px,
       transparent 3px
     ),
-    rgba(4, 13, 11, 0.94);
-  border: 1.5px solid var(--hc-accent, #2ce8a2);
+    rgba(4, 13, 11, 0.95);
+  border: 1.5px solid var(--hc-accent, #9eb8b2);
   box-shadow:
-    inset 0 0 0 1px rgba(44, 232, 162, 0.14),
+    inset 0 0 0 1px color-mix(in srgb, var(--hc-accent, #9eb8b2) 18%, transparent),
     0 12px 34px rgba(0, 0, 0, 0.82),
-    0 0 18px color-mix(in srgb, var(--hc-accent, #2ce8a2) 22%, transparent);
+    0 0 20px color-mix(in srgb, var(--hc-accent, #9eb8b2) 26%, transparent);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -3991,7 +4118,7 @@ kbd {
   justify-content: space-between;
   gap: 8px;
   padding-bottom: 6px;
-  border-bottom: 1px solid rgba(44, 232, 162, 0.24);
+  border-bottom: 1px solid color-mix(in srgb, var(--hc-accent, #9eb8b2) 34%, transparent);
 }
 
 .hc-title-col {
@@ -4001,15 +4128,15 @@ kbd {
 
 .hc-title {
   font-family: var(--display);
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.04em;
-  line-height: 1.18;
+  line-height: 1.22;
   color: #ecfff8;
-  text-shadow: 0 0 10px rgba(44, 232, 162, 0.24);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--hc-accent, #9eb8b2) 30%, transparent);
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .hc-meta {
@@ -4101,7 +4228,7 @@ kbd {
   gap: 10px;
   padding: 5px 8px;
   background: #071411;
-  border: 1px solid rgba(44, 232, 162, 0.22);
+  border: 1px solid color-mix(in srgb, var(--hc-accent, #9eb8b2) 28%, transparent);
   font-family: var(--mono);
 }
 
@@ -4153,20 +4280,30 @@ kbd {
 }
 
 .hc-action {
-  padding: 6px 8px;
-  border-left: 3px solid var(--hc-accent, #2ce8a2);
-  background: rgba(44, 232, 162, 0.08);
+  padding: 7px 9px;
+  border-left: 3px solid var(--hc-accent, #9eb8b2);
+  background: color-mix(in srgb, var(--hc-accent, #9eb8b2) 10%, rgba(4, 13, 11, 0.85));
   font-family: var(--mono);
+}
+
+.hc-action.hc-tone-win {
+  border-left-color: #2ce8a2;
+  background: rgba(44, 232, 162, 0.11);
+}
+
+.hc-action.hc-tone-reinforce {
+  border-left-color: var(--hc-accent, #2ce8a2);
+  background: color-mix(in srgb, var(--hc-accent, #2ce8a2) 12%, rgba(4, 13, 11, 0.85));
 }
 
 .hc-action.hc-tone-lose {
   border-left-color: #fb7185;
-  background: rgba(244, 63, 94, 0.12);
+  background: rgba(244, 63, 94, 0.13);
 }
 
 .hc-action.hc-tone-tie {
   border-left-color: #f0b429;
-  background: rgba(240, 180, 41, 0.12);
+  background: rgba(240, 180, 41, 0.13);
 }
 
 .hc-action.hc-tone-neutral {
@@ -4174,19 +4311,163 @@ kbd {
   background: rgba(255, 255, 255, 0.03);
 }
 
+.hc-action-outcome {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin-bottom: 3px;
+}
+
+.hc-outcome-win {
+  color: #52ffbf;
+  text-shadow: 0 0 10px rgba(44, 232, 162, 0.42);
+}
+
+.hc-outcome-reinforce {
+  color: color-mix(in srgb, var(--hc-accent, #52ffbf) 55%, #ffffff);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--hc-accent, #2ce8a2) 38%, transparent);
+}
+
+.hc-outcome-lose {
+  color: #ff7e92;
+  text-shadow: 0 0 10px rgba(244, 63, 94, 0.45);
+}
+
+.hc-outcome-tie {
+  color: #ffe078;
+  text-shadow: 0 0 10px rgba(240, 180, 41, 0.42);
+}
+
 .hc-action-head {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   color: #ebfff8;
-  letter-spacing: 0.03em;
-  line-height: 1.25;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.hc-fnum {
+  font-weight: 900;
+}
+
+.hc-arrow {
+  color: #f4fffb;
+  font-weight: 800;
 }
 
 .hc-action-sub {
-  margin-top: 2px;
+  margin-top: 3px;
   font-size: 10.5px;
   line-height: 1.32;
   color: #a9d2c5;
+}
+
+/* Source / Target Role Kicker inside Dual Staged Callouts — colored in current faction color */
+.hc-role-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  align-self: flex-start;
+  border-radius: 1px;
+}
+
+.hc-role-source,
+.hc-role-target {
+  background: color-mix(in srgb, var(--hc-accent, #9eb8b2) 20%, #071411);
+  border: 1px solid var(--hc-accent, #9eb8b2);
+  color: color-mix(in srgb, var(--hc-accent, #9eb8b2) 38%, #ffffff);
+}
+
+/* Centered Confirm Strike / Cancel Strike Floating Prompt Box */
+.staged-strike-prompt {
+  position: fixed;
+  z-index: 19;
+  padding: 7px 18px;
+  border-radius: 1px;
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+  transition: opacity 110ms ease-out, transform 110ms ease-out, background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.staged-strike-prompt.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.staged-strike-prompt.is-exiting {
+  opacity: 0;
+  transform: translateY(-3px) scale(0.96);
+  transition: opacity 115ms ease-in, transform 115ms ease-in;
+}
+
+.staged-strike-prompt.is-confirm {
+  background: var(--tex-emerald-hi);
+  border: 1.5px solid #4effbe;
+  color: #f0fff9;
+  box-shadow:
+    inset 0 1px 0 rgba(200, 255, 236, 0.34),
+    0 10px 28px rgba(0, 0, 0, 0.82),
+    0 0 20px rgba(44, 232, 162, 0.50);
+}
+
+.staged-strike-prompt.is-cancel {
+  background: var(--tex-crimson);
+  border: 1.5px solid #fb7185;
+  color: #ffe4ea;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 220, 0.22),
+    0 10px 28px rgba(0, 0, 0, 0.82),
+    0 0 16px rgba(244, 63, 94, 0.38);
+}
+
+/* ========================================================================= */
+/* STANDALONE CENTERED "SKIP TURN" SLOT BETWEEN TOP-HUD NEIGHBOR BOXES       */
+/* ========================================================================= */
+.hud-skip-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 auto;
+  padding: 0 10px;
+}
+
+.hud-btn-skip {
+  height: 30px;
+  padding: 0 16px;
+  border-radius: 1px;
+  border: 1.5px solid var(--phantom-gold);
+  background: var(--tex-amber);
+  color: #fff2c2;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 165, 0.28),
+    0 0 12px rgba(240, 180, 41, 0.24);
+}
+
+.hud-btn-skip:hover:not(:disabled) {
+  background: var(--tex-amber-hi);
+  border-color: #ffd875;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 190, 0.36),
+    0 0 16px rgba(240, 180, 41, 0.42);
 }
 
 
