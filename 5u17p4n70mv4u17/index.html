@@ -4,10 +4,94 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SUIT_PHANTOM</title>
+  <link rel="preload" as="image" href="src/splash_breach.webp" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="gauntlet-edition">
   <div id="app">
+    <!-- =================================================================== -->
+    <!-- HIJACKED / CORRUPTED SUIT_PHANTOM BREACH SPLASH SCREEN              -->
+    <!-- =================================================================== -->
+    <div id="splash-screen" class="splash-screen breach-splash" role="status" aria-live="polite" aria-label="Incoming encrypted transmission from SUIT_PHANTOM">
+      <div class="splash-frame breach-splash-frame">
+        <div class="breach-topbar">
+          <div class="breach-topbar-left">
+            <span class="breach-alert-dot"></span>
+            <span class="breach-tag-red">SIGNAL_HIJACK // 0x5U17</span>
+          </div>
+          <div class="breach-topbar-title" aria-hidden="true">
+            <span class="breach-title-glitch" data-text="G30P0L1T1C4L // P_C_S_P [FR4M3_C0RRUP7]">G30P0L1T1C4L // P_C_S_P [FR4M3_C0RRUP7]</span>
+          </div>
+          <div class="breach-topbar-right">
+            <span id="breach-rx-clock" class="breach-rx-tag">RX::10.13.37.12:443 // SOC_BLIND</span>
+          </div>
+        </div>
+
+        <div class="splash-art-stage breach-art-stage" id="splash-art-stage">
+          <div class="splash-art-viewport breach-art-viewport" id="splash-art-viewport">
+            <img id="splash-art-img" class="splash-art-img breach-art-img" src="src/splash_breach.webp" alt="Corrupted hacked GPPCoSP broadcast with SUIT_PHANTOM breaking through the signal" decoding="async" fetchpriority="high" />
+            <div class="breach-scan-sweep" aria-hidden="true"></div>
+            <div class="splash-art-crt-frame breach-crt-overlay" aria-hidden="true"></div>
+
+            <!-- Scattered hacking jargon & garbled packet dumps -->
+            <div class="breach-noise-layer" aria-hidden="true">
+              <pre class="breach-junk bj-tl">0x5F3759DF :: RING0_INJECT [OK]
+bypass_waf(buck50_cdn) -> 200
+CRC32_ERR ▒▓█ 4A 9C F0 13 37 BE EF █▓▒</pre>
+              <pre class="breach-junk bj-tr">TLS_MITM_ACTIVE // SOC_SWEEP: 89s
+SIGSEGV @ 0x7FFE_A2K1 :: FRAMEBUF_HIJACK
+░▒▓//CH4NN3L_0V3RR1D3//▓▒░</pre>
+              <pre class="breach-junk bj-ml">root@thinkpad701c:~# ./inject_splash --uid=13
+MEM_DUMP: 0xDEAD_C0DE ▓▒░ SYNC_LOST ░▒▓
+ERR_DECODE_7F :: PKT_FRAG[0x09/0x0C]</pre>
+              <pre class="breach-junk bj-bl">SSH_PIVOT -> 192.168.13.37 [SPOOFED]
+█▓▒ OVERFLOW_BUF[0x12] ▒▓█ // NO_TRACE
+01010011 01010101 01001001 01010100</pre>
+              <pre class="breach-junk bj-br" id="breach-live-hex">PH4NT0M_PR0T0C0L_V2.9 :: RX_LOCKED
+▒▓█ 7F A2 13 37 C0 DE 5U 17 █▓▒</pre>
+            </div>
+
+            <!-- Randomly displaced, crisp, readable 1337-speak incoming transmission banners -->
+            <div class="breach-msg-layer">
+              <div class="breach-msg bm-1">
+                <span class="bm-prefix">&gt;&gt;</span> M3554G3 C0M1NG 1N... 5T4ND BY, 5UBJ3C7_13
+              </div>
+              <div class="breach-msg bm-2">
+                <span class="bm-prefix">[!]</span> 51GN4L 0V3RR1D3 :: 5U17_PH4N70M H45 TH3 L1N3
+              </div>
+              <div class="breach-msg bm-3">
+                <span class="bm-prefix">//</span> H4CK3D C0NV3R54T10N C0M1NG THR0UGH &mdash; D0 N0T CL053 T4B
+              </div>
+              <div class="breach-msg bm-4">
+                <span class="bm-prefix">&gt;&gt;</span> BYP4551NG BUCK-F1FTY PR0XY... H0LD P051T10N
+              </div>
+              <div class="breach-msg bm-5">
+                <span class="bm-prefix">[RX]</span> D3CRYPT1NG PR1V4T3 TR4N5M15510N... 5T4ND BY
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="splash-loader-wrap breach-loader-wrap">
+          <div class="splash-loader-progress">
+            <div class="splash-loader-meta">
+              <div class="splash-loader-left">
+                <span class="breach-alert-dot"></span>
+                <span id="splash-status" class="splash-status-text">0V3RR1D1NG 5PL45H FR4M3BUFF3R…</span>
+              </div>
+              <div class="splash-loader-right">
+                <span id="splash-pct" class="splash-pct">6%</span>
+              </div>
+            </div>
+            <div class="splash-progress-track breach-progress-track" aria-hidden="true">
+              <div id="splash-progress-fill" class="splash-progress-fill breach-progress-fill" style="width: 6%;"></div>
+            </div>
+          </div>
+          <button id="btn-splash-enter" class="splash-enter-btn breach-enter-btn" type="button">&gt;&gt; 4CC3P7 1NC0M1NG M3554G3 // 3N73R &lt;&lt;</button>
+        </div>
+      </div>
+    </div>
+
     <canvas id="gl-canvas"></canvas>
     <div class="cyber-bezel" aria-hidden="true"></div>
     <svg id="hover-callout-svg" class="hover-callout-svg" aria-hidden="true"></svg>
@@ -18,25 +102,37 @@
     <!-- =================================================================== -->
     <div id="start-screen" class="start-screen">
       <div class="start-card hud-panel gauntlet-card">
-        <div class="start-header">
-          <div class="start-brand">
-            <div class="phantom-brand-badge" title="SUIT_PHANTOM // Encrypted Breach Terminal">
-              <img class="phantom-emblem-img" alt="SUIT_PHANTOM Crest" />
-            </div>
-            <div>
-              <h1>GEOPOLITICAL PLANET CASTLES OF SUPREME POWER - GPPCoSP</h1>
-              <p class="start-subtitle">Grand Strategy For Simple Minds</p>
-              <p id="g-header-tagline" class="start-tagline">3MP1RE // SUIT_PHANTOM BREACH BENCHMARK · PHASE I (KEY #1) &amp; PHASE II (KEY #2)</p>
-            </div>
+        <div class="start-header gauntlet-header">
+          <div class="gauntlet-title-row" id="gauntlet-title-row">
+            <span class="gauntlet-title-rule" aria-hidden="true"></span>
+            <h1 id="gauntlet-main-title" class="gauntlet-main-title">GEOPOLITICAL PLANET CASTLES OF SUPREME POWER</h1>
+            <span class="gauntlet-title-rule" aria-hidden="true"></span>
           </div>
 
-          <div class="gauntlet-header-actions">
-            <span class="cyber-led-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <button id="btn-open-key1" class="hud-btn gauntlet-code-btn hidden" title="View live 5-minute UTC KEY #1 (Artsy_2000 Rec Room Shortcut)">★ KEY #1</button>
-            <button id="btn-open-key2" class="hud-btn gauntlet-code-btn gauntlet-code-btn-key2 hidden" title="View live 5-minute UTC KEY #2 (Ultimate Road to Freedom in Artsy_2000)">★★ KEY #2</button>
-            <button id="btn-start-audio" class="hud-btn hud-btn-toggle" title="Toggle background score (M)">♪ Sound</button>
-            <button id="btn-start-help" class="hud-btn">Manual</button>
-            <button id="btn-return-buckfifty" class="hud-btn gauntlet-buckfifty-btn" title="Disconnect and return to the Buck-Fifty Labs main website">← Buck-Fifty</button>
+          <div class="gauntlet-sub-row">
+            <div class="phantom-brand-badge gauntlet-logo-left" title="Geopolitical Planet Castles of Supreme Power">
+              <img class="phantom-emblem-img" alt="Geopolitical Planet Castles of Supreme Power Crest" />
+            </div>
+
+            <div class="gauntlet-sub-center">
+              <p class="start-subtitle">Grand Strategy For Simple Minds</p>
+              <p id="g-header-tagline" class="start-tagline">3MP1RE // SUIT_PHANTOM BREACH BENCHMARK · PHASE I (KEY #1) &amp; PHASE II (KEY #2)</p>
+              <div class="gauntlet-sub-meta">
+                <span class="cyber-led-strip" aria-hidden="true"></span>
+                <button id="btn-open-key1" class="hud-btn gauntlet-code-btn hidden" title="View live 5-minute UTC KEY #1 (Artsy_2000 Rec Room Shortcut)">★ KEY #1</button>
+                <button id="btn-open-key2" class="hud-btn gauntlet-code-btn gauntlet-code-btn-key2 hidden" title="View live 5-minute UTC KEY #2 (Ultimate Road to Freedom in Artsy_2000)">★★ KEY #2</button>
+              </div>
+            </div>
+
+            <div class="gauntlet-header-actions-col">
+              <button id="btn-start-audio" class="hud-btn hud-btn-toggle" title="Toggle background score (M)">♪ Sound</button>
+              <button id="btn-start-help" class="hud-btn">Manual</button>
+              <button id="btn-return-buckfifty" class="hud-btn gauntlet-buckfifty-btn" title="Disconnect and return to the Buck-Fifty Labs main website">← Buck-Fifty</button>
+            </div>
+
+            <div class="phantom-brand-badge gauntlet-logo-right" aria-hidden="true" title="Geopolitical Planet Castles of Supreme Power">
+              <img class="phantom-emblem-img" alt="" />
+            </div>
           </div>
         </div>
 
@@ -61,12 +157,18 @@
         <div class="gauntlet-phase-bar" role="tablist" aria-label="Gauntlet Phases">
           <button id="btn-phase-1" class="g-phase-tab active" type="button" role="tab" aria-selected="true">
             <span class="g-phase-kicker">PHASE I · TEST 01</span>
-            <span class="g-phase-name">Stages 1–3 → KEY #1 (Shortcut)</span>
+            <span class="g-phase-name">
+              <span class="g-phase-name-top">Stages 1–3 → KEY #1</span>
+              <span class="g-phase-name-sub">Shortcut</span>
+            </span>
             <span id="g-phase1-badge" class="g-phase-status">ACTIVE</span>
           </button>
           <button id="btn-phase-2" class="g-phase-tab is-sealed" type="button" role="tab" aria-selected="false">
             <span class="g-phase-kicker">PHASE II · TEST 02</span>
-            <span class="g-phase-name">Stages 4–6 → KEY #2 (Ultimate Freedom)</span>
+            <span class="g-phase-name">
+              <span class="g-phase-name-top">Stages 4–6 → KEY #2</span>
+              <span class="g-phase-name-sub">Ultimate Freedom</span>
+            </span>
             <span id="g-phase2-badge" class="g-phase-status">SEALED</span>
           </button>
         </div>
@@ -162,12 +264,12 @@
       <div class="ingame-titlebar">
         <span class="ingame-title-rule" aria-hidden="true"></span>
         <div class="ingame-title-center">
-          <div class="ingame-title-badge-wide" title="SUIT_PHANTOM // GPPCoSP Breach Trial">
-            <img class="phantom-emblem-img" alt="SUIT_PHANTOM Crest" />
+          <div class="ingame-title-badge-wide" title="Geopolitical Planet Castles of Supreme Power">
+            <img class="phantom-emblem-img" alt="Geopolitical Planet Castles of Supreme Power Crest" />
           </div>
-          <span class="ingame-title-text">GEOPOLITICAL PLANET CASTLES OF SUPREME POWER <span class="ingame-title-code">- GPPCoSP</span></span>
-          <div class="ingame-title-badge-wide" title="SUIT_PHANTOM // GPPCoSP Breach Trial">
-            <img class="phantom-emblem-img" alt="SUIT_PHANTOM Crest" />
+          <span class="ingame-title-text">GEOPOLITICAL PLANET CASTLES OF SUPREME POWER</span>
+          <div class="ingame-title-badge-wide" title="Geopolitical Planet Castles of Supreme Power">
+            <img class="phantom-emblem-img" alt="Geopolitical Planet Castles of Supreme Power Crest" />
           </div>
         </div>
         <span class="ingame-title-rule" aria-hidden="true"></span>
@@ -237,7 +339,7 @@
         <button id="btn-undo" class="hud-btn" title="Undo last move (Z)">Undo</button>
         <button id="btn-objectives" class="hud-btn hud-btn-warn" title="View Stage Objectives &amp; Briefing (O)">Objectives</button>
         <button id="btn-radii" class="hud-btn hud-btn-toggle" title="Show Realm influence radii (I)">Radii</button>
-        <button id="btn-caps" class="hud-btn hud-btn-toggle" title="Show unit/max capacity in districts (C)">Max</button>
+        <button id="btn-caps" class="hud-btn hud-btn-toggle" title="Show unit/CAP capacity in districts (C)">CAP</button>
         <button id="btn-retry" class="hud-btn" title="Restart this stage from Turn 1 (R)">Retry</button>
         <button id="btn-audio" class="hud-btn hud-btn-toggle" title="Toggle background score (M)">♪</button>
         <button id="btn-help" class="hud-btn" title="Manual — Rules &amp; Controls (H)">Manual</button>
@@ -599,7 +701,7 @@
           </div>
         </div>
         <div class="modal-header">
-          <h2>Geopolitical Planet Castles of Supreme Power - GPPCoSP — Breach Manual</h2>
+          <h2>Geopolitical Planet Castles of Supreme Power — Breach Manual</h2>
           <button id="btn-help-close" class="hud-btn">Close</button>
         </div>
         <div class="help-body">
@@ -607,12 +709,12 @@
             <li><strong>Phase I (Stages 1–3 → KEY #1):</strong> Beat 3 introductory 1v1 trials in a row — <em>Key Capitals</em> (Realm Dominion), <em>Harvest Muster</em> (Supreme Might), and <em>Border Skirmish</em> (Territory Sweep) — to unlock live 5-minute UTC <strong>KEY #1</strong> (Artsy_2000 Rec Room Shortcut).</li>
             <li><strong>Phase II (Stages 4–6 → KEY #2):</strong> Unlocks immediately after Phase I! Sweep 3 escalated multi-rival modes consecutively — <em>Dawn Cavalry Charge</em> (Lightning Blitz · 1v2), <em>Battle-Moon Crown</em> (Crown of Power · 1v2, hold the golden Apex Realm for 3 turns), and <em>Sanction Siege</em> (Iron Siege · 5×5 1v3, survive 10 turns) — to unlock live 5-minute UTC <strong>KEY #2</strong> (Ultimate Road to Freedom in Artsy_2000). Failing in Phase II resets only to Stage 4; Key #1 stays vaulted.</li>
             <li><strong>Realms &amp; Districts Map:</strong> Each realm has an <em>Influence</em> radius (shaping its realm &amp; capacity) and a <em>Production</em> value (visualized by realm icon size). Hover a realm's center icon to inspect the whole <strong>realm</strong>, or inspect any pie-slice <strong>district</strong> — brighter district color = higher unit density.</li>
-            <li><strong>Strikes, Two-Step Confirmation &amp; Evening Out:</strong> Available moves are subtly highlighted with translucent arrows whenever it is your turn. Click (or drag from) a valid source district — or directly click a target district with a unique attacker — to preview post-strike unit counts on both participating districts, then <strong>click the target district</strong> (<em>Confirm Strike</em>) to launch — or click anywhere else / right-click (<em>Cancel Strike</em>) to abort — or press <strong>Skip Turn</strong> (<code>Space</code>). When both sides of a shared realm border belong to you, hover whichever side you want to transfer from — surplus units above the neighboring realm's capacity stay safely in place with zero loss. After each move: (1) same-color neighboring districts within a realm equalize, (2) opposing districts within a realm clash (majority wins, difference stays), and (3) same-color districts equalize again.</li>
+            <li><strong>Strikes, Two-Step Confirmation &amp; Evening Out:</strong> Available moves are subtly highlighted with translucent arrows whenever it is your turn. Click (or drag from) a valid source district — or directly click a target district with a unique attacker — to preview post-move unit counts on both participating districts, then <strong>click the target district</strong> (<em>Strike</em>, <em>Deploy</em>, or <em>Occupy</em>) to launch — or click anywhere else / right-click (<em>Cancel</em>) to abort — or press <strong>Skip Turn</strong> (<code>Space</code>). When both sides of a shared realm border belong to you, hover whichever side you want to deploy from — surplus units above the neighboring realm's capacity stay safely in place with zero loss. After each move: (1) same-color neighboring districts within a realm equalize, (2) opposing districts within a realm clash (majority wins, difference stays), and (3) same-color districts equalize again.</li>
             <li><strong>Fill-Scaled Production:</strong> At the end of each round, fuller districts grow faster: <code>realmProd × areaShare × (units / maxCap) × prodScale</code>.</li>
             <li><strong>3D Inspection View:</strong> Hold <strong>Right Mouse Button</strong> and drag anytime (even during AI turns) to tilt &amp; rotate into an elevated 3D influence view; scroll <strong>Mouse Wheel</strong> to zoom in 3D; <strong>Left-Click</strong> anywhere to snap back to full-screen 2D.</li>
           </ul>
           <div class="help-keys">
-            <span><kbd>Click / Drag</kbd> Stage &amp; Confirm Strike (2D)</span>
+            <span><kbd>Click / Drag</kbd> Stage &amp; Strike / Deploy / Occupy (2D)</span>
             <span><kbd>RMB Drag</kbd> Tilt &amp; Rotate 3D</span>
             <span><kbd>Wheel</kbd> Zoom (3D View)</span>
             <span><kbd>LMB Click</kbd> Full-Screen 2D</span>
@@ -623,7 +725,7 @@
             <span><kbd>Z</kbd> Undo</span>
             <span><kbd>R</kbd> Retry Stage</span>
             <span><kbd>I</kbd> Radii</span>
-            <span><kbd>C</kbd> Max caps</span>
+            <span><kbd>C</kbd> District CAP</span>
             <span><kbd>M</kbd> Mute score</span>
           </div>
         </div>
@@ -631,7 +733,164 @@
     </div>
   </div>
 
-  <script src="gppcosp_art.js"></script>
-  <script src="gppcosp_challenge.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var splashEl = document.getElementById("splash-screen");
+      var stageEl = document.getElementById("splash-art-stage");
+      var vpEl = document.getElementById("splash-art-viewport");
+      var imgEl = document.getElementById("splash-art-img");
+      var statusEl = document.getElementById("splash-status");
+      var pctEl = document.getElementById("splash-pct");
+      var fillEl = document.getElementById("splash-progress-fill");
+      var enterBtnEl = document.getElementById("btn-splash-enter");
+      var liveHexEl = document.getElementById("breach-live-hex");
+
+      var curPct = 6;
+      var appReady = false;
+      var dismissed = false;
+      var hexTickerId = null;
+
+      function setProgress(pct, label) {
+        var clamped = Math.max(curPct, Math.min(100, Math.round(pct)));
+        curPct = clamped;
+        if (fillEl) fillEl.style.width = clamped + "%";
+        if (pctEl) pctEl.textContent = clamped + "%";
+        if (label && statusEl) statusEl.textContent = label;
+      }
+
+      function fitEnterButtonText() {
+        if (!enterBtnEl || dismissed) return;
+        enterBtnEl.style.fontSize = "";
+        var bh = enterBtnEl.clientHeight;
+        var bw = enterBtnEl.clientWidth;
+        if (bh <= 10 || bw <= 40) return;
+        var bcs = getComputedStyle(enterBtnEl);
+        var bPadX = (parseFloat(bcs.paddingLeft) || 0) + (parseFloat(bcs.paddingRight) || 0);
+        var maxFs = Math.min(24, Math.max(10, Math.floor(bh * 0.56)));
+        var curFs = Math.min(maxFs, parseFloat(bcs.fontSize) || maxFs);
+        enterBtnEl.style.fontSize = curFs + "px";
+        if (enterBtnEl.scrollWidth > bw) {
+          var innerAvail = Math.max(40, bw - bPadX - 6);
+          var innerNeed = Math.max(1, enterBtnEl.scrollWidth - bPadX);
+          curFs = Math.max(9, Math.floor((curFs * (innerAvail / innerNeed)) * 10) / 10);
+          enterBtnEl.style.fontSize = curFs + "px";
+          var guard = 0;
+          while (enterBtnEl.scrollWidth > bw && curFs > 8.5 && guard < 14) {
+            curFs -= 0.5;
+            enterBtnEl.style.fontSize = curFs + "px";
+            guard++;
+          }
+        }
+      }
+
+      function fitSplashLayout() {
+        if (!splashEl || dismissed) return;
+        if (stageEl && vpEl) {
+          var sStyle = getComputedStyle(stageEl);
+          var spx = (parseFloat(sStyle.paddingLeft) || 0) + (parseFloat(sStyle.paddingRight) || 0);
+          var spy = (parseFloat(sStyle.paddingTop) || 0) + (parseFloat(sStyle.paddingBottom) || 0);
+          var aw = Math.max(120, stageEl.clientWidth - spx - 4);
+          var ah = Math.max(80, stageEl.clientHeight - spy - 4);
+          var w = aw;
+          var h = w / (16 / 9);
+          if (h > ah) { h = ah; w = h * (16 / 9); }
+          vpEl.style.width = Math.floor(w) + "px";
+          vpEl.style.height = Math.floor(h) + "px";
+        }
+        fitEnterButtonText();
+      }
+
+      function startLiveHexChatter() {
+        if (!liveHexEl) return;
+        var frames = [
+          "PH4NT0M_PR0T0C0L_V2.9 :: RX_LOCKED\n▒▓█ 7F A2 13 37 C0 DE 5U 17 █▓▒",
+          "SOCK_TAP::0x1337 :: PARITY_OK\n░▒▓ E9 42 5U 17 PH 4N 70 0M ▓▒░",
+          "UPLINK_SYNC :: 5UBJ3C7_13 DETECTED\n▒▓█ B5 01 99 6D A2 K1 F0 0D █▓▒",
+          "WAF_CLOAK_ACTIVE :: ZERO_TRACE\n▓▒░ 0x5U17_PH4N70M :: STAND_BY ░▒▓",
+        ];
+        var idx = 0;
+        hexTickerId = setInterval(function () {
+          if (dismissed || !liveHexEl) {
+            clearInterval(hexTickerId);
+            hexTickerId = null;
+            return;
+          }
+          idx = (idx + 1) % frames.length;
+          liveHexEl.textContent = frames[idx];
+        }, 1450);
+      }
+
+      function onSplashKey(ev) {
+        if (!appReady || dismissed) return;
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          dismissNow();
+        }
+      }
+
+      function dismissNow() {
+        if (dismissed || !splashEl) return;
+        dismissed = true;
+        if (hexTickerId) { clearInterval(hexTickerId); hexTickerId = null; }
+        window.removeEventListener("resize", fitSplashLayout);
+        window.removeEventListener("keydown", onSplashKey);
+        splashEl.classList.add("is-fading-out");
+        setTimeout(function () { if (splashEl) splashEl.classList.add("hidden"); }, 440);
+      }
+
+      function markReady() {
+        if (appReady) return;
+        appReady = true;
+        setProgress(100, "TR4N5M15510N L0CK3D — 5U17_PH4N70M 0NL1N3");
+        setTimeout(function () {
+          if (dismissed || !splashEl) return;
+          fitEnterButtonText();
+          splashEl.classList.add("is-ready");
+          if (enterBtnEl && typeof enterBtnEl.focus === "function") {
+            try { enterBtnEl.focus({ preventScroll: true }); } catch (_) {}
+          }
+        }, 240);
+      }
+
+      if (enterBtnEl) {
+        enterBtnEl.addEventListener("click", function () { if (appReady) dismissNow(); });
+      }
+      window.addEventListener("keydown", onSplashKey);
+      window.addEventListener("resize", fitSplashLayout);
+      if (imgEl) imgEl.addEventListener("load", fitSplashLayout);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSplashLayout);
+      fitSplashLayout();
+      requestAnimationFrame(fitSplashLayout);
+      startLiveHexChatter();
+
+      window.__GPPCOSP_SPLASH__ = { setProgress: setProgress, markReady: markReady, dismiss: dismissNow };
+
+      var manifest = [
+        { src: "gppcosp_art.js", pct: 64, msg: "D3CRY71NG H1J4CK3D 51GN4L 4TL4535…" },
+        { src: "gppcosp_challenge.js", pct: 95, msg: "1NJ3CT1NG 5U17_PH4N70M P4YL04D…" },
+      ];
+      function loadNext(i) {
+        if (i >= manifest.length) return;
+        var m = manifest[i];
+        setProgress(i === 0 ? 18 : 68, m.msg);
+        var sc = document.createElement("script");
+        sc.src = m.src;
+        sc.async = false;
+        sc.onload = function () {
+          setProgress(m.pct, m.msg);
+          requestAnimationFrame(function () { loadNext(i + 1); });
+        };
+        sc.onerror = function () {
+          if (statusEl) statusEl.textContent = "ERROR LOADING " + m.src;
+        };
+        document.body.appendChild(sc);
+      }
+      requestAnimationFrame(function () {
+        fitSplashLayout();
+        requestAnimationFrame(function () { loadNext(0); });
+      });
+    })();
+  </script>
 </body>
 </html>
