@@ -1459,11 +1459,19 @@ input[type="range"] {
   inset: 0;
   z-index: 65;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
   background: rgba(5, 8, 14, 0.76);
   backdrop-filter: blur(8px);
+}
+
+#achievements-overlay {
+  align-items: center;
+  overflow-y: hidden;
 }
 
 #faction-detail-overlay {
@@ -1482,15 +1490,18 @@ input[type="range"] {
   box-shadow: 0 22px 64px rgba(0, 0, 0, 0.72);
   max-width: 600px;
   width: calc(100vw - 32px);
-  max-height: calc(100vh - 32px);
-  overflow-y: auto;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  margin: auto 0;
+  flex-shrink: 0;
 }
 
 /* Faction Detail & Lore Modal with Atmospheric Header Artwork */
 .detail-card {
   max-width: 660px;
   padding: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .detail-atmo-hero {
@@ -1499,6 +1510,7 @@ input[type="range"] {
   padding: 16px 20px 18px;
   background-size: cover;
   background-position: center;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -2458,10 +2470,10 @@ kbd {
   font-size: 11.5px;
   font-weight: 700;
   color: #fef3c7;
-  max-width: 340px;
+  flex-shrink: 0;
+  max-width: none;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
 }
 
 .hud-ch-tag {
@@ -3660,7 +3672,7 @@ input[type="range"] {
 }
 
 .detail-card {
-  overflow-y: auto;
+  overflow: visible;
 }
 
 .theme-bar-wrap {
@@ -4910,7 +4922,8 @@ kbd {
   line-height: 1;
 }
 
-body.platform-android #btn-open-folder {
+body.platform-android #btn-open-folder,
+body.is-mobile-ui #btn-open-folder {
   display: none !important;
 }
 
@@ -4943,6 +4956,17 @@ body.platform-android #btn-open-folder {
   text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
+}
+
+.staged-strike-prompt.is-touch-prompt.is-settling {
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.staged-strike-prompt.is-touch-prompt .ssp-btn:disabled {
+  opacity: 0.55;
+  filter: saturate(0.55);
+  cursor: default;
 }
 
 .staged-strike-prompt.is-touch-prompt .ssp-confirm {
@@ -5017,10 +5041,11 @@ body.is-compact-landscape .turn-player-icon {
 }
 
 body.is-compact-landscape .hud-challenge-pill {
-  max-width: clamp(110px, 23vw, 220px);
+  max-width: none;
+  overflow: visible;
+  flex-shrink: 0;
   padding: 2px 7px;
   font-size: 10.5px;
-  text-overflow: ellipsis;
 }
 
 body.is-compact-landscape .hud-skip-slot {
@@ -5776,16 +5801,26 @@ body.is-mobile-ui .start-subtitle {
   color: #ffd978;
 }
 
+.mobile-nav-break {
+  display: none;
+}
+
 body.is-mobile-ui .start-nav-row {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+  justify-content: center;
+  gap: 4px 6px;
   width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+  overflow: visible;
+}
+
+body.is-mobile-ui .mobile-nav-break {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 0;
 }
 
 body.is-mobile-ui .start-nav-row::-webkit-scrollbar {
@@ -5818,15 +5853,18 @@ body.is-mobile-ui .mobile-back-btn {
 }
 
 body.is-mobile-ui .mode-tabs,
-body.is-mobile-ui .start-header-actions,
-body.is-mobile-ui .start-nav-primary,
-body.is-mobile-ui .start-utility-col {
+body.is-mobile-ui .start-header-actions {
   display: flex;
   flex-direction: row;
   align-items: center;
   flex-shrink: 0;
   flex-wrap: nowrap;
   gap: 4px;
+}
+
+body.is-mobile-ui .start-nav-primary,
+body.is-mobile-ui .start-utility-col {
+  display: contents;
 }
 
 body.is-mobile-ui .mode-tab {
@@ -6062,8 +6100,10 @@ body.is-mobile-ui .start-footer {
   flex-shrink: 0;
   padding: 5px 8px;
   margin-top: 2px;
-  gap: 8px;
-  flex-wrap: nowrap;
+  gap: 6px 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   background: #071210;
   border: 1px solid rgba(44, 232, 162, 0.30);
   border-radius: 1px;
@@ -6115,40 +6155,42 @@ body.is-mobile-ui #panel-challenges[data-mobile-ch-tab="detail"] .ch-toolbar {
 }
 
 body.is-mobile-ui .ch-toolbar {
-  gap: 5px;
+  gap: 4px 6px;
   padding: 3px 5px;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  overflow: visible;
+  justify-content: space-between;
   flex-shrink: 0;
 }
 
-body.is-mobile-ui .ch-toolbar::-webkit-scrollbar {
-  display: none;
-}
-
 body.is-mobile-ui .ch-toolbar .seg-tiers {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
 }
 
 body.is-mobile-ui .ch-toolbar .seg-btn {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
   white-space: nowrap;
-  padding: 0 7px;
+  padding: 0 6px;
   height: 24px;
   min-height: 24px;
-  font-size: 10px;
+  font-size: 9.5px;
 }
 
 body.is-mobile-ui .ch-filters-right {
-  flex: 0 0 auto;
-  gap: 5px;
+  flex: 1 0 100%;
+  display: flex;
+  gap: 6px;
 }
 
 body.is-mobile-ui .ch-select {
-  height: 24px;
-  font-size: 10px;
-  padding: 0 6px;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 26px;
+  font-size: 10.5px;
+  padding: 0 8px;
 }
 
 body.is-mobile-ui .ch-layout {
@@ -6226,13 +6268,22 @@ body.is-mobile-ui .ch-detail-footer .launch-btn {
 
 /* Modals (Stats, Lore, Objectives, Help, Confirm, Fast-Forward) in Compact Landscape */
 body.is-compact-landscape .overlay {
-  padding: max(6px, var(--sat)) max(10px, var(--sar)) max(6px, var(--sab)) max(10px, var(--sal));
+  padding: max(8px, var(--sat)) max(10px, var(--sar)) max(14px, var(--sab)) max(10px, var(--sal));
+  align-items: flex-start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.is-compact-landscape #achievements-overlay {
+  align-items: center;
+  overflow-y: hidden;
 }
 
 body.is-compact-landscape .modal-card {
-  max-height: calc(100dvh - max(14px, var(--sat) + var(--sab)));
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+  max-height: none;
+  overflow: visible;
+  margin: auto 0;
 }
 
 body.is-compact-landscape .ff-card {
@@ -7194,6 +7245,7 @@ body:not(.is-mobile-ui) .start-grid {
 }
 
 body:not(.is-mobile-ui) .start-screen,
+body:not(.is-mobile-ui) .overlay,
 body:not(.is-mobile-ui) .start-card,
 body:not(.is-mobile-ui) .start-section,
 body:not(.is-mobile-ui) .start-section-factions,
@@ -7215,8 +7267,9 @@ body:not(.is-mobile-ui) .start-section-factions {
   scrollbar-gutter: stable;
 }
 
-/* Wide Green Hacker CRT Scrollbar for Start Menus & Scrollable Sub-Boxes */
+/* Wide Green Hacker CRT Scrollbar for Start Menus, Modal Overlays & Scrollable Sub-Boxes */
 body:not(.is-mobile-ui) .start-screen::-webkit-scrollbar,
+body:not(.is-mobile-ui) .overlay::-webkit-scrollbar,
 body:not(.is-mobile-ui) .start-card::-webkit-scrollbar,
 body:not(.is-mobile-ui) .start-section::-webkit-scrollbar,
 body:not(.is-mobile-ui) .start-section-factions::-webkit-scrollbar,
@@ -7227,6 +7280,7 @@ body:not(.is-mobile-ui) .ach-list::-webkit-scrollbar {
 }
 
 body:not(.is-mobile-ui) .start-screen::-webkit-scrollbar-track,
+body:not(.is-mobile-ui) .overlay::-webkit-scrollbar-track,
 body:not(.is-mobile-ui) .start-card::-webkit-scrollbar-track,
 body:not(.is-mobile-ui) .start-section::-webkit-scrollbar-track,
 body:not(.is-mobile-ui) .start-section-factions::-webkit-scrollbar-track,
@@ -7245,6 +7299,7 @@ body:not(.is-mobile-ui) .ach-list::-webkit-scrollbar-track {
 }
 
 body:not(.is-mobile-ui) .start-screen::-webkit-scrollbar-thumb,
+body:not(.is-mobile-ui) .overlay::-webkit-scrollbar-thumb,
 body:not(.is-mobile-ui) .start-card::-webkit-scrollbar-thumb,
 body:not(.is-mobile-ui) .start-section::-webkit-scrollbar-thumb,
 body:not(.is-mobile-ui) .start-section-factions::-webkit-scrollbar-thumb,
@@ -7266,6 +7321,7 @@ body:not(.is-mobile-ui) .ach-list::-webkit-scrollbar-thumb {
 }
 
 body:not(.is-mobile-ui) .start-screen::-webkit-scrollbar-thumb:hover,
+body:not(.is-mobile-ui) .overlay::-webkit-scrollbar-thumb:hover,
 body:not(.is-mobile-ui) .start-card::-webkit-scrollbar-thumb:hover,
 body:not(.is-mobile-ui) .start-section::-webkit-scrollbar-thumb:hover,
 body:not(.is-mobile-ui) .start-section-factions::-webkit-scrollbar-thumb:hover,
@@ -7282,12 +7338,12 @@ body:not(.is-mobile-ui) .ach-list::-webkit-scrollbar-thumb:hover {
 }
 
 /* ========================================================================= */
-/* CRT SCROLL-TO-TOP / SCROLL-TO-BOTTOM ARROW BUBBLE BUTTONS (Web Start Menu)*/
+/* CRT SCROLL-TO-TOP / SCROLL-TO-BOTTOM ARROW BUBBLE BUTTONS (Menus & Modals)*/
 /* ========================================================================= */
 .scroll-bubbles-host {
   position: fixed;
   inset: 0;
-  z-index: 44;
+  z-index: 89;
   pointer-events: none;
 }
 
@@ -7706,9 +7762,9 @@ body:not(.is-mobile-ui) .speed-label {
 }
 
 body:not(.is-mobile-ui) .inspector-pill {
-  font-size: 23px;
+  font-size: 18.4px;
   height: auto;
-  min-height: 42px;
+  min-height: 38px;
   padding: 5px 14px;
   line-height: 1.3;
 }
@@ -8574,6 +8630,831 @@ body:not(.is-mobile-ui) .ach-toast-desc {
     min-width: 44px;
     min-height: 44px;
   }
+}
+
+/* ========================================================================= */
+/* SETTINGS MODAL, RESUME MATCH CTA & MOBILE TITLE RESUME PILL               */
+/* ========================================================================= */
+#settings-overlay {
+  z-index: 82;
+}
+
+.settings-card {
+  max-width: 720px;
+}
+
+.settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid rgba(44, 232, 162, 0.24);
+  background: rgba(5, 16, 13, 0.72);
+}
+
+.settings-group-title {
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: #f0b429;
+  margin-bottom: 2px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 0;
+  border-top: 1px solid rgba(44, 232, 162, 0.10);
+}
+
+.settings-row:first-of-type {
+  border-top: none;
+  padding-top: 2px;
+}
+
+.settings-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.settings-row-info strong {
+  font-size: 14px;
+  color: #e8fff6;
+}
+
+.settings-row-info span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #9ec8ba;
+  line-height: 1.35;
+}
+
+body:not(.is-touch):not(.is-mobile-ui) .settings-row-touch-only {
+  display: none;
+}
+
+.settings-ingame-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.settings-about-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 14px;
+  border: 1px solid rgba(240, 180, 41, 0.26);
+  background: rgba(14, 16, 12, 0.65);
+}
+
+.settings-about-text {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.48;
+  color: #b7d7cc;
+}
+
+.settings-about-text code {
+  color: #5cf5bc;
+  font-size: 11.5px;
+}
+
+.settings-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.start-launch-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.launch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1;
+}
+
+.btn-with-svg {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.tut-btn-icon {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  display: block;
+  filter: drop-shadow(0 0 6px rgba(92, 245, 188, 0.45));
+}
+
+.tut-btn-icon-sm {
+  width: 17px;
+  height: 17px;
+}
+
+.tut-btn-label {
+  display: inline-block;
+  line-height: 1;
+}
+
+.launch-btn-tut {
+  background: linear-gradient(180deg, #165e54, #0a342f) !important;
+  border-color: #5cf5bc !important;
+  color: #ecfff8 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(190, 255, 234, 0.28),
+    0 0 16px rgba(44, 232, 162, 0.26) !important;
+}
+
+.launch-btn-tut:hover {
+  background: linear-gradient(180deg, #1d7a6c, #0f463f) !important;
+  border-color: #82fbd0 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(210, 255, 240, 0.36),
+    0 0 22px rgba(44, 232, 162, 0.44) !important;
+}
+
+.launch-btn-resume {
+  background: linear-gradient(180deg, #b67e13, #7c5107) !important;
+  border-color: #ffd978 !important;
+  color: #fff8e2 !important;
+  box-shadow: 0 0 16px rgba(240, 180, 41, 0.32) !important;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: auto !important;
+  padding: 5px 16px !important;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.launch-btn-resume:hover {
+  filter: brightness(1.12);
+}
+
+.resume-btn-main {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.resume-btn-sub {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.66em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: #ffefc4;
+  opacity: 0.94;
+  line-height: 1.18;
+}
+
+.resume-btn-sub:empty {
+  display: none;
+}
+
+.ch-select-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.ch-select-btn.is-open {
+  border-color: #5cf5bc !important;
+  box-shadow: 0 0 10px rgba(92, 245, 188, 0.28);
+}
+
+.ch-select-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.ch-select-caret {
+  flex: 0 0 auto;
+  color: #5cf5bc;
+  font-size: 0.9em;
+  line-height: 1;
+}
+
+.ch-combo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 10px;
+  background: var(--opt-color, #5cf5bc);
+  box-shadow: 0 0 6px var(--opt-color, #5cf5bc);
+}
+
+.ch-combo-badge {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.78em;
+  color: #96c8b8;
+  white-space: nowrap;
+}
+
+body.is-mobile-ui .settings-card {
+  max-width: min(640px, calc(100vw - 24px));
+  padding: 12px 14px;
+}
+
+body.is-mobile-ui .settings-row-info strong {
+  font-size: 12.5px;
+}
+
+body.is-mobile-ui .settings-row-info span {
+  font-size: 10.5px;
+}
+
+body.is-mobile-ui .start-launch-group {
+  display: contents;
+}
+
+body.is-mobile-ui .start-speed-wrap {
+  order: 1;
+}
+
+body.is-mobile-ui #btn-start-tutorial {
+  order: 2;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 12px !important;
+  font-size: 11px !important;
+  gap: 6px;
+}
+
+body.is-mobile-ui #btn-start-tutorial .tut-btn-icon {
+  width: 16px;
+  height: 16px;
+}
+
+body.is-mobile-ui #btn-start-game {
+  order: 3;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  min-height: 30px;
+}
+
+body.is-mobile-ui #btn-resume-match {
+  order: 4;
+  flex: 1 0 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 4px 10px !important;
+  font-size: 11px;
+  gap: 2px;
+}
+
+body.is-mobile-ui #btn-resume-match .resume-btn-main {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+body.is-mobile-ui #btn-resume-match .resume-btn-sub {
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+}
+
+body:not(.is-mobile-ui) .launch-btn-resume {
+  min-height: 46px;
+  padding: 4px 18px !important;
+  max-width: 390px;
+}
+
+body:not(.is-mobile-ui) .launch-btn-resume .resume-btn-main {
+  font-size: 17px;
+}
+
+body:not(.is-mobile-ui) .launch-btn-resume .resume-btn-sub {
+  font-size: 12.5px;
+}
+
+/* ============================================================================
+   Touch-Only 2D Zoom Reset Pill & Pass-and-Play Turn Handoff Overlay (Batch B)
+   ============================================================================ */
+
+.touch-reset-zoom-btn {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  top: 78px;
+  z-index: 26;
+  padding: 6px 12px;
+  border-radius: 2px;
+  border: 1.5px solid #5cf5bc;
+  background: rgba(5, 16, 13, 0.92);
+  color: #e6fff5;
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), 0 0 12px rgba(92, 245, 188, 0.30);
+}
+
+body:not(.is-touch):not(.is-mobile-ui) .touch-reset-zoom-btn {
+  display: none !important;
+}
+
+.handoff-card {
+  width: min(440px, calc(100vw - 28px));
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.handoff-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f0b429;
+  text-transform: uppercase;
+}
+
+.handoff-emblem-wrap {
+  width: 82px;
+  height: 82px;
+  border-radius: 4px;
+  border: 2px solid #5cf5bc;
+  background: rgba(4, 12, 10, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.handoff-emblem-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.handoff-sub {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9dc8ba;
+}
+
+.handoff-faction-name {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.handoff-ready-btn {
+  margin-top: 6px;
+  width: 100%;
+  max-width: 300px;
+}
+
+body.is-mobile-ui .handoff-card {
+  width: min(390px, calc(100vw - 28px));
+  padding: 14px 16px;
+  gap: 6px;
+}
+
+body.is-mobile-ui .handoff-emblem-wrap {
+  width: 56px;
+  height: 56px;
+}
+
+body.is-mobile-ui .handoff-faction-name {
+  font-size: 17px;
+}
+
+/* ============================================================================
+   Batch C: Unobtrusive Daily Operation Bar, 3-Turn Tutorial Banner,
+   Career Dossier Tab & Share Victory Card Controls
+   ============================================================================ */
+
+.daily-op-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  margin-bottom: 6px;
+  border: 1px solid rgba(240, 180, 41, 0.42);
+  background: linear-gradient(90deg, rgba(36, 26, 7, 0.85), rgba(8, 20, 16, 0.82));
+  box-shadow: inset 0 0 12px rgba(240, 180, 41, 0.08);
+}
+
+.daily-op-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.daily-op-badge {
+  padding: 2px 7px;
+  border: 1px solid rgba(240, 180, 41, 0.72);
+  background: rgba(240, 180, 41, 0.16);
+  color: #ffd978;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.daily-op-title {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 800;
+  color: #f3fff9;
+  letter-spacing: 0.03em;
+}
+
+.daily-op-meta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #9ec8ba;
+}
+
+.daily-op-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.daily-op-stat {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #ffd978;
+  padding: 2px 7px;
+  border: 1px solid rgba(240, 180, 41, 0.28);
+  background: rgba(12, 16, 10, 0.6);
+  white-space: nowrap;
+}
+
+.daily-op-status {
+  color: #5cf5bc;
+  border-color: rgba(92, 245, 188, 0.45);
+}
+
+.daily-op-btn {
+  padding: 4px 11px !important;
+  font-size: 11.5px !important;
+}
+
+.help-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Non-blocking floating 3-Turn Tutorial Banner */
+.tutorial-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%);
+  z-index: 28;
+  width: min(680px, calc(100vw - 24px));
+  pointer-events: none;
+}
+
+.tutorial-banner-inner {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1.5px solid #5cf5bc;
+  background: rgba(4, 15, 12, 0.94);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65), 0 0 18px rgba(92, 245, 188, 0.22);
+}
+
+.tutorial-avatar-wrap {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 1px solid rgba(92, 245, 188, 0.55);
+  overflow: hidden;
+  background: #030b09;
+}
+
+.tutorial-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tutorial-text-col {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tutorial-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tutorial-step-badge {
+  padding: 1px 6px;
+  border: 1px solid rgba(240, 180, 41, 0.65);
+  background: rgba(240, 180, 41, 0.14);
+  color: #ffd978;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.tutorial-head strong {
+  font-family: var(--display);
+  font-size: 13px;
+  color: #e8fff6;
+}
+
+.tutorial-step-desc {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.35;
+  color: #b4ddd0;
+}
+
+.tutorial-skip-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Career Dossier Tab Inside Achievements Modal */
+.ach-modal-tabs {
+  flex-shrink: 0;
+}
+
+.dossier-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 4px 2px 8px;
+  align-content: start;
+}
+
+.dossier-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 13px;
+  border: 1px solid rgba(92, 245, 188, 0.25);
+  background: rgba(5, 16, 13, 0.78);
+}
+
+.dossier-card-accent {
+  border-color: rgba(240, 180, 41, 0.42);
+  background: rgba(22, 18, 7, 0.68);
+}
+
+.dossier-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8ab8a8;
+}
+
+.dossier-value {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 900;
+  color: #ebfff7;
+  line-height: 1.15;
+}
+
+.dossier-card-accent .dossier-value {
+  color: #ffd978;
+}
+
+.dossier-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #96c2b3;
+}
+
+body.is-mobile-ui .daily-op-bar {
+  padding: 4px 8px;
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+body.is-mobile-ui .daily-op-badge {
+  font-size: 9.5px;
+  padding: 1px 5px;
+}
+
+body.is-mobile-ui .daily-op-title {
+  font-size: 11px;
+}
+
+body.is-mobile-ui .daily-op-meta {
+  font-size: 9.5px;
+}
+
+body.is-mobile-ui .daily-op-stat {
+  font-size: 9.5px;
+  padding: 1px 5px;
+}
+
+body.is-mobile-ui .daily-op-btn {
+  padding: 3px 8px !important;
+  font-size: 10px !important;
+}
+
+body.is-mobile-ui .tutorial-banner {
+  bottom: 58px;
+  width: min(540px, calc(100vw - 18px));
+}
+
+body.is-mobile-ui .tutorial-avatar-wrap {
+  width: 32px;
+  height: 32px;
+  flex-basis: 32px;
+}
+
+body.is-mobile-ui .tutorial-head strong {
+  font-size: 11.5px;
+}
+
+body.is-mobile-ui .tutorial-step-desc {
+  font-size: 10.5px;
+}
+
+body.is-mobile-ui .dossier-panel {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+body.is-mobile-ui .dossier-card {
+  padding: 8px 10px;
+}
+
+body.is-mobile-ui .dossier-value {
+  font-size: 16px;
+}
+
+/* Desktop 1.5x typography alignment for Batch A/B/C panels & modals */
+body:not(.is-mobile-ui) .settings-card {
+  max-width: min(880px, calc(100vw - 32px));
+  width: min(880px, calc(100vw - 32px));
+}
+
+body:not(.is-mobile-ui) .settings-group-title {
+  font-size: 16px;
+}
+
+body:not(.is-mobile-ui) .settings-row-info strong {
+  font-size: 19px;
+}
+
+body:not(.is-mobile-ui) .settings-row-info span {
+  font-size: 15.5px;
+}
+
+body:not(.is-mobile-ui) .settings-about-text {
+  font-size: 15.5px;
+}
+
+body:not(.is-mobile-ui) .daily-op-bar {
+  padding: 8px 14px;
+}
+
+body:not(.is-mobile-ui) .daily-op-badge {
+  font-size: 15px;
+}
+
+body:not(.is-mobile-ui) .daily-op-title {
+  font-size: 18px;
+}
+
+body:not(.is-mobile-ui) .daily-op-meta,
+body:not(.is-mobile-ui) .daily-op-stat {
+  font-size: 15.5px;
+}
+
+body:not(.is-mobile-ui) .daily-op-btn {
+  font-size: 16px !important;
+  min-height: 34px !important;
+  padding: 4px 14px !important;
+}
+
+body:not(.is-mobile-ui) .dossier-label {
+  font-size: 14px;
+}
+
+body:not(.is-mobile-ui) .dossier-value {
+  font-size: 27px;
+}
+
+body:not(.is-mobile-ui) .dossier-sub {
+  font-size: 14.5px;
+}
+
+body:not(.is-mobile-ui) .tutorial-banner {
+  bottom: 112px;
+  width: min(860px, calc(100vw - 32px));
+}
+
+body:not(.is-mobile-ui) .tutorial-step-badge {
+  font-size: 14px;
+}
+
+body:not(.is-mobile-ui) .tutorial-head strong {
+  font-size: 18px;
+}
+
+body:not(.is-mobile-ui) .tutorial-step-desc {
+  font-size: 16px;
+}
+
+body:not(.is-mobile-ui) .handoff-card {
+  width: min(560px, calc(100vw - 32px));
+  padding: 26px 30px;
+}
+
+body:not(.is-mobile-ui) .handoff-kicker {
+  font-size: 15px;
+}
+
+body:not(.is-mobile-ui) .handoff-sub {
+  font-size: 16px;
+}
+
+body:not(.is-mobile-ui) .handoff-faction-name {
+  font-size: 29px;
 }
 
 
