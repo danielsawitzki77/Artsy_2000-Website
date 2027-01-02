@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SUIT_PHANTOM</title>
   <link rel="preload" as="image" href="src/splash_breach.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="src/splash_bf_pattern_green.webp" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="gauntlet-edition">
@@ -125,7 +126,7 @@ ERR_DECODE_7F :: PKT_FRAG[0x09/0x0C]</pre>
             </div>
 
             <div class="gauntlet-header-actions-col">
-              <button id="btn-start-audio" class="hud-btn hud-btn-toggle" title="Toggle background score (M)">♪ Sound</button>
+              <button id="btn-start-audio" class="hud-btn hud-btn-toggle" title="Toggle background score (M)"><span class="audio-note-wrap" aria-hidden="true"><svg class="audio-note-svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h5V3h-7z"/></svg></span><span class="audio-btn-label">Sound</span></button>
               <button id="btn-start-help" class="hud-btn">Manual</button>
               <button id="btn-return-buckfifty" class="hud-btn gauntlet-buckfifty-btn" title="Disconnect and return to the Buck-Fifty Labs main website">← Buck-Fifty</button>
             </div>
@@ -340,7 +341,7 @@ ERR_DECODE_7F :: PKT_FRAG[0x09/0x0C]</pre>
         <button id="btn-objectives" class="hud-btn hud-btn-warn" title="View Stage Objectives &amp; Briefing (O)">Objectives</button>
         <button id="btn-caps" class="hud-btn hud-btn-toggle" title="Show unit/CAP capacity in districts (C)">CAP</button>
         <button id="btn-retry" class="hud-btn" title="Restart this stage from Turn 1 (R)">Retry</button>
-        <button id="btn-audio" class="hud-btn hud-btn-toggle" title="Toggle background score (M)">♪</button>
+        <button id="btn-audio" class="hud-btn hud-btn-toggle" title="Toggle background score (M)"><span class="audio-note-wrap" aria-hidden="true"><svg class="audio-note-svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h5V3h-7z"/></svg></span><span class="audio-mute-x hidden" aria-hidden="true">✕</span></button>
         <button id="btn-help" class="hud-btn" title="Manual — Rules &amp; Controls (H)">Manual</button>
         <button id="btn-quit" class="hud-btn hud-btn-danger" title="Disconnect and return to Buck-Fifty main website">Quit</button>
       </div>
@@ -821,10 +822,17 @@ ERR_DECODE_7F :: PKT_FRAG[0x09/0x0C]</pre>
 
       function onSplashKey(ev) {
         if (!appReady || dismissed) return;
-        if (ev.key === "Enter" || ev.key === " ") {
-          ev.preventDefault();
-          dismissNow();
-        }
+        if (ev.key === "Shift" || ev.key === "Control" || ev.key === "Alt" || ev.key === "Meta") return;
+        if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        ev.preventDefault();
+        dismissNow();
+      }
+
+      function onSplashTap(ev) {
+        if (!appReady || dismissed) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        dismissNow();
       }
 
       function dismissNow() {
@@ -833,6 +841,7 @@ ERR_DECODE_7F :: PKT_FRAG[0x09/0x0C]</pre>
         if (hexTickerId) { clearInterval(hexTickerId); hexTickerId = null; }
         window.removeEventListener("resize", fitSplashLayout);
         window.removeEventListener("keydown", onSplashKey);
+        splashEl.removeEventListener("click", onSplashTap);
         splashEl.classList.add("is-fading-out");
         setTimeout(function () { if (splashEl) splashEl.classList.add("hidden"); }, 440);
       }
@@ -851,8 +860,11 @@ ERR_DECODE_7F :: PKT_FRAG[0x09/0x0C]</pre>
         }, 240);
       }
 
+      if (splashEl) {
+        splashEl.addEventListener("click", onSplashTap);
+      }
       if (enterBtnEl) {
-        enterBtnEl.addEventListener("click", function () { if (appReady) dismissNow(); });
+        enterBtnEl.addEventListener("click", onSplashTap);
       }
       window.addEventListener("keydown", onSplashKey);
       window.addEventListener("resize", fitSplashLayout);
