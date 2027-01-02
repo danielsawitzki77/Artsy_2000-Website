@@ -256,21 +256,63 @@ html, body {
   box-shadow: 0 10px 32px rgba(0, 0, 0, 0.48);
 }
 
-/* Custom subtle dark scrollbars */
+/* Global Prominent Green Hacker CRT Scrollbars (Desktop, Web, Gauntlet & Mobile Android WebView) */
+* {
+  scrollbar-color: #2ce8a2 #030d0a;
+  scrollbar-width: auto;
+}
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 18px;
+  height: 18px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 99px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(44, 232, 162, 0.08) 0 1px,
+      transparent 1px 4px
+    ),
+    #030d0a;
+  border-left: 1.5px solid rgba(44, 232, 162, 0.52);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.85);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(160, 190, 240, 0.25);
-  border-radius: 99px;
+  background:
+    repeating-linear-gradient(
+      -55deg,
+      rgba(255, 255, 255, 0.16) 0 6px,
+      transparent 6px 12px
+    ),
+    linear-gradient(180deg, #38f4ae 0%, #19a874 100%);
+  border: 2px solid #030d0a;
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 1px rgba(175, 255, 226, 0.55),
+    0 0 10px rgba(44, 232, 162, 0.45);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(160, 190, 240, 0.45);
+  background:
+    repeating-linear-gradient(
+      -55deg,
+      rgba(255, 255, 255, 0.24) 0 6px,
+      transparent 6px 12px
+    ),
+    linear-gradient(180deg, #6efbc5 0%, #2ce8a2 100%);
+}
+::-webkit-scrollbar-corner {
+  background: #030d0a;
+}
+
+body.is-mobile-ui ::-webkit-scrollbar,
+body.is-compact-landscape ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+body.is-compact-landscape #btn-view-3d {
+  min-width: 38px;
+  justify-content: center;
+  text-align: center;
 }
 
 /* ========================================================================= */
@@ -5007,6 +5049,11 @@ body.is-compact-landscape #top-hud {
   top: max(4px, var(--sat));
   left: max(6px, var(--sal));
   right: max(6px, var(--sar));
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(7, 18, 16, 0.96);
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 body.is-compact-landscape .ingame-titlebar,
@@ -5025,6 +5072,7 @@ body.is-compact-landscape .hud-controls-row {
 body.is-compact-landscape .hud-left {
   flex: 0 1 auto;
   min-width: 0;
+  max-width: min(280px, 40vw);
   overflow: hidden;
 }
 
@@ -5032,7 +5080,17 @@ body.is-compact-landscape .turn-badge {
   padding: 2px 8px 2px 4px;
   gap: 5px;
   font-size: 11px;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+body.is-compact-landscape #turn-player-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 body.is-compact-landscape .turn-player-icon {
@@ -7267,7 +7325,7 @@ body:not(.is-mobile-ui) .start-section-factions {
   scrollbar-gutter: stable;
 }
 
-/* Wide Green Hacker CRT Scrollbar for Start Menus, Modal Overlays & Scrollable Sub-Boxes */
+/* Wide 20px Green Hacker CRT Scrollbar Enhancement on Desktop Menus & Modals */
 body:not(.is-mobile-ui) .start-screen::-webkit-scrollbar,
 body:not(.is-mobile-ui) .overlay::-webkit-scrollbar,
 body:not(.is-mobile-ui) .start-card::-webkit-scrollbar,
@@ -7275,66 +7333,11 @@ body:not(.is-mobile-ui) .start-section::-webkit-scrollbar,
 body:not(.is-mobile-ui) .start-section-factions::-webkit-scrollbar,
 body:not(.is-mobile-ui) .ch-grid::-webkit-scrollbar,
 body:not(.is-mobile-ui) .ch-detail-pane::-webkit-scrollbar,
-body:not(.is-mobile-ui) .ach-list::-webkit-scrollbar {
+body:not(.is-mobile-ui) .ach-list::-webkit-scrollbar,
+body:not(.is-mobile-ui) .dossier-panel::-webkit-scrollbar,
+body:not(.is-mobile-ui) .stats-table-wrap::-webkit-scrollbar {
   width: 20px;
-}
-
-body:not(.is-mobile-ui) .start-screen::-webkit-scrollbar-track,
-body:not(.is-mobile-ui) .overlay::-webkit-scrollbar-track,
-body:not(.is-mobile-ui) .start-card::-webkit-scrollbar-track,
-body:not(.is-mobile-ui) .start-section::-webkit-scrollbar-track,
-body:not(.is-mobile-ui) .start-section-factions::-webkit-scrollbar-track,
-body:not(.is-mobile-ui) .ch-grid::-webkit-scrollbar-track,
-body:not(.is-mobile-ui) .ch-detail-pane::-webkit-scrollbar-track,
-body:not(.is-mobile-ui) .ach-list::-webkit-scrollbar-track {
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(44, 232, 162, 0.08) 0 1px,
-      transparent 1px 4px
-    ),
-    #030d0a;
-  border-left: 1.5px solid rgba(44, 232, 162, 0.52);
-  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.85);
-}
-
-body:not(.is-mobile-ui) .start-screen::-webkit-scrollbar-thumb,
-body:not(.is-mobile-ui) .overlay::-webkit-scrollbar-thumb,
-body:not(.is-mobile-ui) .start-card::-webkit-scrollbar-thumb,
-body:not(.is-mobile-ui) .start-section::-webkit-scrollbar-thumb,
-body:not(.is-mobile-ui) .start-section-factions::-webkit-scrollbar-thumb,
-body:not(.is-mobile-ui) .ch-grid::-webkit-scrollbar-thumb,
-body:not(.is-mobile-ui) .ch-detail-pane::-webkit-scrollbar-thumb,
-body:not(.is-mobile-ui) .ach-list::-webkit-scrollbar-thumb {
-  background:
-    repeating-linear-gradient(
-      -55deg,
-      rgba(255, 255, 255, 0.16) 0 6px,
-      transparent 6px 12px
-    ),
-    linear-gradient(180deg, #38f4ae 0%, #19a874 100%);
-  border: 2px solid #030d0a;
-  border-radius: 2px;
-  box-shadow:
-    inset 0 0 0 1px rgba(175, 255, 226, 0.55),
-    0 0 10px rgba(44, 232, 162, 0.45);
-}
-
-body:not(.is-mobile-ui) .start-screen::-webkit-scrollbar-thumb:hover,
-body:not(.is-mobile-ui) .overlay::-webkit-scrollbar-thumb:hover,
-body:not(.is-mobile-ui) .start-card::-webkit-scrollbar-thumb:hover,
-body:not(.is-mobile-ui) .start-section::-webkit-scrollbar-thumb:hover,
-body:not(.is-mobile-ui) .start-section-factions::-webkit-scrollbar-thumb:hover,
-body:not(.is-mobile-ui) .ch-grid::-webkit-scrollbar-thumb:hover,
-body:not(.is-mobile-ui) .ch-detail-pane::-webkit-scrollbar-thumb:hover,
-body:not(.is-mobile-ui) .ach-list::-webkit-scrollbar-thumb:hover {
-  background:
-    repeating-linear-gradient(
-      -55deg,
-      rgba(255, 255, 255, 0.24) 0 6px,
-      transparent 6px 12px
-    ),
-    linear-gradient(180deg, #6efbc5 0%, #2ce8a2 100%);
+  height: 20px;
 }
 
 /* ========================================================================= */
