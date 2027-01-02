@@ -386,6 +386,9 @@ ERR_DECODE_7F :: PKT_FRAG[0x09/0x0C]</pre>
       </div>
     </footer>
 
+    <!-- 2D Zoom Reset Pill (auto-shown when zoomed in via mouse wheel) -->
+    <button id="btn-touch-reset-zoom" type="button" class="touch-reset-zoom-btn hidden" title="Reset 2D zoom to full board (0)">1× Reset View</button>
+
     <!-- =================================================================== -->
     <!-- STAGE OUTCOME MODAL (Between Stages or Phase Defeat Reset)          -->
     <!-- =================================================================== -->
@@ -402,6 +405,15 @@ ERR_DECODE_7F :: PKT_FRAG[0x09/0x0C]</pre>
               <span id="sr-phantom-tag" class="phantom-channel-tag">BENCHMARK TELEMETRY</span>
             </div>
             <p id="sr-phantom-quote" class="phantom-dialog-quote">Clean execution, Subject 13. Don't drop your guard yet — next stage is live.</p>
+          </div>
+        </div>
+
+        <div id="sr-outcome-banner" class="outcome-art-banner gauntlet-outcome-banner hidden">
+          <img id="sr-outcome-img" class="outcome-art-img" alt="" />
+          <div class="outcome-art-vignette" aria-hidden="true"></div>
+          <div class="outcome-art-overlay">
+            <span id="sr-outcome-stamp" class="outcome-art-stamp">FIREWALL BREACHED</span>
+            <span id="sr-outcome-tag" class="outcome-art-theme">SUIT_PHANTOM // 3MP1RE</span>
           </div>
         </div>
 
@@ -457,6 +469,15 @@ ERR_DECODE_7F :: PKT_FRAG[0x09/0x0C]</pre>
             <p id="reward-phantom-quote" class="phantom-dialog-quote">
               Impressive heuristic velocity, Subject 13 — here is Key #1 for the Artsy_2000 Rec Room shortcut. Don't walk away yet: that was only the first test. Three harder trials stand behind this gate to unlock the ultimate road to freedom inside Artsy_2000.
             </p>
+          </div>
+        </div>
+
+        <div id="reward-outcome-banner" class="outcome-art-banner gauntlet-outcome-banner is-win hidden">
+          <img id="reward-outcome-img" class="outcome-art-img" alt="" />
+          <div class="outcome-art-vignette" aria-hidden="true"></div>
+          <div class="outcome-art-overlay">
+            <span id="reward-outcome-stamp" class="outcome-art-stamp">FIREWALL SHATTERED // CIPHER UNSEALED</span>
+            <span id="reward-outcome-tag" class="outcome-art-theme">SUIT_PHANTOM // KEY VAULT</span>
           </div>
         </div>
 
